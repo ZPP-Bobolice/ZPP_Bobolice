@@ -2,21 +2,9 @@
 
 ## Annual reports (sprawozdania)
 
-Reports live in [`data/reports`](../data/reports). Follow the step-by-step
-guide in [`data/reports/README.md`](../data/reports/README.md). In short:
-
-1. Add the PDF as `data/reports/<year>-sprawozdanie-z-dzialalnosci.pdf`.
-2. Add an entry at the top of `reports.json`, then run
-   `npm run reports:verify -- --fix` to fill in size, checksum and page count.
-3. If the PDF is a scan without selectable text, set `"accessibleText": false`.
-   The site then flags it and offers an accessible copy by e-mail, and the
-   accessibility statement lists it automatically. Prefer publishing a
-   text-based (ideally tagged) PDF instead.
-4. After merging, tag the archive and bump `archive.ref`:
-   `git tag -a reports-<year> -m "…" && git push origin reports-<year>`.
-
-The website serves each file at `/sprawozdania/<file>` and also links to the
-permanent GitHub copy pinned to the tag.
+See [Adding an annual report](../README.md#adding-an-annual-report) in the
+main README: link to a file hosted elsewhere (easy way), or commit the PDF and
+archive it with a git tag (hard way).
 
 ## Gallery photos
 

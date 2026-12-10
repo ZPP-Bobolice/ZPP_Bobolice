@@ -1,31 +1,12 @@
 # Sprawozdania roczne / Annual reports
 
-This directory is the **single source of truth** for the foundation's annual
-reports. The files are:
+This directory holds the foundation's annual reports and
+[`reports.json`](reports.json), the list shown on the website.
 
-- copied into the website build and served at `/sprawozdania/<file>`;
-- permanently archived in git: every report is also linked from the website to
-  an immutable tag (`reports-<latest year>`), e.g.
-  `https://github.com/ZPP-Bobolice/ZPP_Bobolice/blob/reports-2021/data/reports/2021-sprawozdanie-z-dzialalnosci.pdf`.
+How to add a report, either by linking to a file hosted elsewhere (easy way)
+or by committing the PDF and archiving it with a git tag (hard way), is
+described in the main README:
+[Adding an annual report](../../README.md#adding-an-annual-report).
 
-## Adding a new report
-
-1. Copy the PDF here as `<year>-sprawozdanie-z-dzialalnosci.pdf`
-   (lowercase, no spaces or Polish characters).
-2. Add an entry at the **top** of `reports.json`. Run
-   `npm run reports:verify -- --fix` to fill in `bytes`, `pages` (when
-   `pdfinfo` is installed) and `sha256` automatically.
-3. Set `accessibleText` to `false` if the PDF is a scan without a text layer
-   (it will be marked on the website and covered by the accessibility statement).
-4. Merge to `master`, then create and push the archive tag and bump
-   `archive.ref` in a follow-up commit:
-
-   ```sh
-   git tag -a reports-2022 -m "Sprawozdania roczne do 2022 r."
-   git push origin reports-2022
-   ```
-
-   Older tags keep working, so links shared earlier never break.
-
-`npm run reports:verify` runs in CI and fails when the manifest and the files
-disagree (missing file, size or checksum mismatch, unknown file).
+`npm run reports:verify` runs in CI and fails when the list and the files
+disagree (missing file, size or checksum mismatch, unlisted PDF, wrong order).
