@@ -15,6 +15,13 @@ updates:
       # Angular majors need `ng update` migrations; do them deliberately.
       - dependency-name: '@angular/*'
         update-types: ['version-update:semver-major']
+      # Angular only supports one TypeScript minor at a time (see the
+      # `typescript` peer range of @angular/build). A newer one fails to install.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      # Type definitions must match the Node.js version in .nvmrc / engines.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /

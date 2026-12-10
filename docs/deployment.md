@@ -58,9 +58,34 @@ npm run build && npm run serve:dist     # http://localhost:4300
 npx wrangler pages dev dist/zpp-bobolice/browser
 ```
 
-## Switching to Netlify instead
+## Hosting through the host's own Git integration (Netlify, Cloudflare)
 
-Everything except `_headers` syntax is portable: Netlify reads `_redirects`
-and `404.html` the same way. Replace the `deploy` job with
-`netlify deploy --dir=dist/zpp-bobolice/browser --prod` and move headers to
-`netlify.toml`.
+Instead of deploying from GitHub Actions, you can connect the repository
+directly in Netlify or Cloudflare Pages. Pick **one** deployment path per
+site; running both against the same project causes confusing double deploys.
+
+The build is the same everywhere:
+
+| Setting           | Value                       |
+| ----------------- | --------------------------- |
+| Build command     | `npm run build`             |
+| Publish directory | `dist/zpp-bobolice/browser` |
+| Node.js version   | 22 (read from `.nvmrc`)     |
+
+- **Netlify** reads [`netlify.toml`](../netlify.toml), so nothing needs to be
+  set in its UI. Leave the UI fields empty or identical to the table.
+  Netlify's automatic Angular plugin **fails the build** if the publish
+  directory is anything else (for example `/` left over from the old static
+  site). Use `npm run build`, not a bare `ng build`: the script also
+  generates the images, the `404.html` page and the CSP hashes.
+  `_headers` and `_redirects` work on Netlify unchanged.
+- **Cloudflare Pages** takes the build command and output directory from the
+  dashboard (Settings → Builds); `wrangler.toml` only supplies the output
+  directory.
+
+### Dependency updates fail to install
+
+Angular supports exactly one TypeScript minor version at a time (see
+`typescript` in the peer dependencies of `@angular/build`). Dependabot is told
+to skip TypeScript major and minor updates and `@types/node` major updates for
+that reason; bump them together with Angular using `ng update`.

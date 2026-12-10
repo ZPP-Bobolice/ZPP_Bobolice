@@ -1,0 +1,16 @@
+# Netlify build settings. Declared here so the site builds the same way
+# regardless of what is configured in the Netlify UI (which may still hold
+# settings from the previous static site). See docs/deployment.md.
+
+[build]
+  # Runs `npm run images`, `ng build` and scripts/postbuild.mjs (404 page and
+  # CSP hashes). Do not replace it with a bare `ng build`.
+  command = "npm run build"
+  # Netlify's Angular plugin requires exactly this directory.
+  publish = "dist/zpp-bobolice/browser"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Security headers and redirects are read by Netlify from `_headers` and
+# `_redirects` in the publish directory (they come from public/).
