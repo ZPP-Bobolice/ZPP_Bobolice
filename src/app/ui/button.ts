@@ -1,0 +1,85 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'icon';
+
+/**
+ * Styles a native `<a>` or `<button>`; semantics and keyboard behaviour stay
+ * native. Usage: `<a ui-button variant="secondary" href="…">…</a>`.
+ * Icon-only buttons must carry an accessible name (`aria-label` or
+ * visually hidden text).
+ */
+@Component({
+  selector: 'a[ui-button], button[ui-button]',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'ui-button',
+    '[class]': '"ui-button--" + variant()',
+  },
+  template: '<ng-content />',
+  styles: `
+    :host {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-block-size: var(--target-min);
+      min-inline-size: var(--target-min);
+      padding: var(--space-2) var(--space-4);
+      border: 2px solid transparent;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition:
+        background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out);
+    }
+    :host(.ui-button--primary) {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+    }
+    :host(.ui-button--primary:hover) {
+      background: var(--color-text);
+      color: var(--color-on-accent);
+    }
+    :host(.ui-button--secondary) {
+      border-color: currentColor;
+      background: transparent;
+      color: var(--color-link);
+    }
+    :host(.ui-button--secondary:hover) {
+      color: var(--color-link-hover);
+    }
+    :host(.ui-button--ghost),
+    :host(.ui-button--icon) {
+      background: transparent;
+      color: inherit;
+    }
+    :host(.ui-button--ghost:hover),
+    :host(.ui-button--icon:hover) {
+      background: color-mix(in srgb, currentColor 15%, transparent);
+    }
+    :host(.ui-button--icon) {
+      padding: var(--space-2);
+      border-radius: var(--radius-pill);
+      --icon-size: 1.5rem;
+    }
+    :host([disabled]) {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    @media (forced-colors: active) {
+      :host {
+        border-color: ButtonText;
+      }
+    }
+  `,
+})
+export class Button {
+  readonly variant = input<ButtonVariant>('primary');
+}

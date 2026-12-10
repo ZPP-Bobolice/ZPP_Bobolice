@@ -1,0 +1,59 @@
+{
+  "name": "zpp-bobolice",
+  "version": "2.0.0",
+  "description": "Website of Fundacja Zesp\u00f3\u0142 Pa\u0142acowo-Parkowy w Bobolicach",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "npm@10.9.9",
+  "scripts": {
+    "ng": "ng",
+    "images": "node scripts/build-images.mjs",
+    "prestart": "npm run images",
+    "start": "ng serve",
+    "prebuild": "npm run images",
+    "build": "ng build && node scripts/postbuild.mjs",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "test:e2e": "playwright test",
+    "lint": "ng lint && prettier --check .",
+    "format": "prettier --write .",
+    "i18n:extract": "ng extract-i18n",
+    "reports:verify": "node scripts/verify-reports.mjs",
+    "verify": "npm run reports:verify && node scripts/build-images.mjs --check",
+    "serve:dist": "node scripts/serve-dist.mjs"
+  },
+  "dependencies": {
+    "@angular/cdk": "^22.3.3",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-server": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@angular/ssr": "^22.3.1",
+    "@fontsource-variable/roboto": "^5.3.1",
+    "@fontsource/calistoga": "^5.3.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.1",
+    "@angular/cli": "^22.3.1",
+    "@angular/compiler-cli": "^22.3.0",
+    "@angular/localize": "^22.3.3",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.12.0",
+    "angular-eslint": "22.8.0",
+    "eslint": "^10.14.0",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.8.1",
+    "sharp": "^0.35.6",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.0.0"
+  }
+}

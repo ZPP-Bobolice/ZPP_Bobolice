@@ -1,0 +1,1197 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="pl">
+  <file id="ngi18n" original="ng.template">
+    <unit id="home.description">
+      <notes>
+        <note category="location">src/app/app.routes.ts:9</note>
+      </notes>
+      <segment>
+        <source>Fundacja Zespół Pałacowo-Parkowy w Bobolicach chroni i odnawia zabytkowy pałac i park w Bobolicach na Dolnym Śląsku. Misja, galeria i sprawozdania roczne.</source>
+      </segment>
+    </unit>
+    <unit id="privacy.title">
+      <notes>
+        <note category="location">src/app/app.routes.ts:14</note>
+      </notes>
+      <segment>
+        <source>Polityka prywatności</source>
+      </segment>
+    </unit>
+    <unit id="privacy.description">
+      <notes>
+        <note category="location">src/app/app.routes.ts:17</note>
+      </notes>
+      <segment>
+        <source>Jak Fundacja Pałac Bobolice przetwarza dane osobowe.</source>
+      </segment>
+    </unit>
+    <unit id="a11y.title">
+      <notes>
+        <note category="location">src/app/app.routes.ts:22</note>
+      </notes>
+      <segment>
+        <source>Deklaracja dostępności</source>
+      </segment>
+    </unit>
+    <unit id="a11y.description">
+      <notes>
+        <note category="location">src/app/app.routes.ts:26</note>
+      </notes>
+      <segment>
+        <source>Deklaracja dostępności strony internetowej Fundacji Pałac Bobolice.</source>
+      </segment>
+    </unit>
+    <unit id="notFound.title">
+      <notes>
+        <note category="location">src/app/app.routes.ts:32</note>
+        <note category="location">src/app/app.routes.ts:37</note>
+      </notes>
+      <segment>
+        <source>Nie znaleziono strony</source>
+      </segment>
+    </unit>
+    <unit id="app.skipToContent">
+      <notes>
+        <note category="location">src/app/app.ts:12,13</note>
+      </notes>
+      <segment>
+        <source>Przejdź do treści</source>
+      </segment>
+    </unit>
+    <unit id="site.name">
+      <notes>
+        <note category="location">src/app/core/site.ts:8</note>
+      </notes>
+      <segment>
+        <source>Fundacja Zespół Pałacowo-Parkowy w Bobolicach</source>
+      </segment>
+    </unit>
+    <unit id="site.shortName">
+      <notes>
+        <note category="location">src/app/core/site.ts:9</note>
+      </notes>
+      <segment>
+        <source>Fundacja Pałac Bobolice</source>
+      </segment>
+    </unit>
+    <unit id="gallery.03.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:19</note>
+      </notes>
+      <segment>
+        <source>Wieża zegarowa pałacu</source>
+      </segment>
+    </unit>
+    <unit id="gallery.03.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:20</note>
+      </notes>
+      <segment>
+        <source>Wieża pałacu z zegarem i baniastym hełmem, widziana z dziedzińca na tle błękitnego nieba.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.04.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:24</note>
+      </notes>
+      <segment>
+        <source>Dawne napisy na ścianie</source>
+      </segment>
+    </unit>
+    <unit id="gallery.04.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:25</note>
+      </notes>
+      <segment>
+        <source>Fragment spękanego tynku z napisami wykonanymi zieloną farbą, wśród nich data 1914.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.05.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:29</note>
+      </notes>
+      <segment>
+        <source>Tarcza zegara</source>
+      </segment>
+    </unit>
+    <unit id="gallery.05.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:30</note>
+      </notes>
+      <segment>
+        <source>Drewniana tarcza zegara z rzymskimi cyframi i złoconymi wskazówkami.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.06.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:34</note>
+      </notes>
+      <segment>
+        <source>Park pałacowy latem</source>
+      </segment>
+    </unit>
+    <unit id="gallery.06.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:35</note>
+      </notes>
+      <segment>
+        <source>Rozłożyste drzewa liściaste i trawnik w parku pałacowym w słoneczny dzień.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.07.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:39</note>
+      </notes>
+      <segment>
+        <source>Figura w parku</source>
+      </segment>
+    </unit>
+    <unit id="gallery.07.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:40</note>
+      </notes>
+      <segment>
+        <source>Kamienna kolumna zwieńczona rzeźbą, stojąca pośród starych drzew w parku.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.08.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:44</note>
+      </notes>
+      <segment>
+        <source>Park jesienią</source>
+      </segment>
+    </unit>
+    <unit id="gallery.08.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:45</note>
+      </notes>
+      <segment>
+        <source>Park pałacowy jesienią – drzewa o pomarańczowych i czerwonych liściach, w tle mgła.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.09.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:49</note>
+      </notes>
+      <segment>
+        <source>Aleja starych drzew</source>
+      </segment>
+    </unit>
+    <unit id="gallery.09.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:50</note>
+      </notes>
+      <segment>
+        <source>Wąska ścieżka biegnąca aleją starych drzew o grubych, rozgałęzionych pniach.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.10.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:54</note>
+      </notes>
+      <segment>
+        <source>Dachy i wieża pałacu</source>
+      </segment>
+    </unit>
+    <unit id="gallery.10.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:55</note>
+      </notes>
+      <segment>
+        <source>Dachy pałacu kryte czerwoną dachówką i fragment jasnej wieży, widok z bliska.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.11.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:59</note>
+      </notes>
+      <segment>
+        <source>Pałac od strony drogi</source>
+      </segment>
+    </unit>
+    <unit id="gallery.11.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:60</note>
+      </notes>
+      <segment>
+        <source>Pałac z wieżą widziany zza kamiennego muru przy drodze, otoczony jesiennymi drzewami.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.13.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:64</note>
+      </notes>
+      <segment>
+        <source>Pałac na archiwalnej fotografii</source>
+      </segment>
+    </unit>
+    <unit id="gallery.13.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:65</note>
+      </notes>
+      <segment>
+        <source>Czarno-biała fotografia fasady pałacu z wieżą; na pierwszym planie dwie kamienne kolumny z figurami.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.14.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:69</note>
+      </notes>
+      <segment>
+        <source>Pocztówka „Schräbsdorf bei Frankenstein”</source>
+      </segment>
+    </unit>
+    <unit id="gallery.14.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:70</note>
+      </notes>
+      <segment>
+        <source>Archiwalna czarno-biała pocztówka z frontem pałacu i podjazdem, podpisana po niemiecku „Schräbsdorf bei Frankenstein – Schloß”.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.15.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:74</note>
+      </notes>
+      <segment>
+        <source>Pocztówka „Gruss aus Schräbsdorf” z 1899 r.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.15.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:75</note>
+      </notes>
+      <segment>
+        <source>Kolorowa litografia pocztowa z widokami pałacu, zabudowań folwarku i kościoła oraz odręcznym pozdrowieniem w języku niemieckim.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.16.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:79</note>
+      </notes>
+      <segment>
+        <source>Pocztówka „Kaubitz – Schloß Schrebsdorf”</source>
+      </segment>
+    </unit>
+    <unit id="gallery.16.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:80</note>
+      </notes>
+      <segment>
+        <source>Kolorowa pocztówka z fasadą pałacu o trzech szczytach i czerwonym dachu.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.17.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:84</note>
+      </notes>
+      <segment>
+        <source>Rycina z widokiem pałacu i ogrodu</source>
+      </segment>
+    </unit>
+    <unit id="gallery.17.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:85</note>
+      </notes>
+      <segment>
+        <source>Kolorowa rycina: pałac z wieżą, zabudowania gospodarcze i ogród z kwitnącymi rabatami, w ramie z gałęzi drzew.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.18.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:89</note>
+      </notes>
+      <segment>
+        <source>Pocztówka „Schloss Schräbsdorf”</source>
+      </segment>
+    </unit>
+    <unit id="gallery.18.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:90</note>
+      </notes>
+      <segment>
+        <source>Czarno-biała pocztówka z pałacem widocznym zza drzew, podpisana „Schloss Schräbsdorf”.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.19.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:94</note>
+      </notes>
+      <segment>
+        <source>Zespół pałacowy z lotu ptaka</source>
+      </segment>
+    </unit>
+    <unit id="gallery.19.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:95</note>
+      </notes>
+      <segment>
+        <source>Barwna rycina z lotu ptaka przedstawiająca pałac, ogrody, zabudowania folwarku i okoliczne pola.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.20.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:99</note>
+      </notes>
+      <segment>
+        <source>Archiwalne zdjęcie pałacu</source>
+      </segment>
+    </unit>
+    <unit id="gallery.20.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:100</note>
+      </notes>
+      <segment>
+        <source>Mała, wyblakła fotografia pałacu z wieżą, podpisana „Schräbsdorf”.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.02.caption">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:104</note>
+      </notes>
+      <segment>
+        <source>Europejskie Dni Dziedzictwa – pokaz dokumentacji cyfrowej</source>
+      </segment>
+    </unit>
+    <unit id="gallery.02.alt">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-items.ts:105</note>
+      </notes>
+      <segment>
+        <source>Stół w sali pałacu z dronem, laptopem, projektorem i skanerem; obok plansza Europejskich Dni Dziedzictwa.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.lightbox.title">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-lightbox.ts:25,28</note>
+      </notes>
+      <segment>
+        <source> Galeria – powiększenie </source>
+      </segment>
+    </unit>
+    <unit id="gallery.previous">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-lightbox.ts:48,50</note>
+        <note category="location">src/app/features/gallery/gallery.ts:55,57</note>
+      </notes>
+      <segment>
+        <source>Poprzednie zdjęcie</source>
+      </segment>
+    </unit>
+    <unit id="gallery.next">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-lightbox.ts:65,67</note>
+        <note category="location">src/app/features/gallery/gallery.ts:66,68</note>
+      </notes>
+      <segment>
+        <source>Następne zdjęcie</source>
+      </segment>
+    </unit>
+    <unit id="gallery.lightbox.close">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-lightbox.ts:76,78</note>
+      </notes>
+      <segment>
+        <source>Zamknij powiększenie</source>
+      </segment>
+    </unit>
+    <unit id="gallery.position">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery-state.ts:10</note>
+      </notes>
+      <segment>
+        <source>Zdjęcie <ph id="0" equiv="current" disp="this.index() + 1"/> z <ph id="1" equiv="total" disp="this.items.length"/></source>
+      </segment>
+    </unit>
+    <unit id="gallery.roledescription">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery.ts:25,26</note>
+      </notes>
+      <segment>
+        <source>karuzela</source>
+      </segment>
+    </unit>
+    <unit id="gallery.slideRoledescription">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery.ts:35</note>
+      </notes>
+      <segment>
+        <source>slajd</source>
+      </segment>
+    </unit>
+    <unit id="gallery.expand">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery.ts:77,79</note>
+      </notes>
+      <segment>
+        <source>Powiększ zdjęcie</source>
+      </segment>
+    </unit>
+    <unit id="gallery.thumbs">
+      <notes>
+        <note category="location">src/app/features/gallery/gallery.ts:95,97</note>
+      </notes>
+      <segment>
+        <source>Wybierz zdjęcie</source>
+      </segment>
+    </unit>
+    <unit id="hero.alt">
+      <notes>
+        <note category="location">src/app/features/home/hero.ts:21,24</note>
+      </notes>
+      <segment>
+        <source>Dawna rycina przedstawiająca pałac w Bobolicach z wieżą zegarową, otoczony drzewami, oraz sąsiednie zabudowania folwarku.</source>
+      </segment>
+    </unit>
+    <unit id="gallery.heading">
+      <notes>
+        <note category="location">src/app/features/home/home.page.ts:23</note>
+      </notes>
+      <segment>
+        <source>Galeria</source>
+      </segment>
+    </unit>
+    <unit id="gallery.label">
+      <notes>
+        <note category="location">src/app/features/home/home.page.ts:27,28</note>
+      </notes>
+      <segment>
+        <source>Zdjęcia pałacu i parku</source>
+      </segment>
+    </unit>
+    <unit id="map.heading">
+      <notes>
+        <note category="location">src/app/features/home/map-section.ts:21,22</note>
+      </notes>
+      <segment>
+        <source>Lokalizacja</source>
+      </segment>
+    </unit>
+    <unit id="map.iframeTitle">
+      <notes>
+        <note category="location">src/app/features/home/map-section.ts:29,31</note>
+      </notes>
+      <segment>
+        <source>Mapa OpenStreetMap z lokalizacją zespołu pałacowo-parkowego w Bobolicach</source>
+      </segment>
+    </unit>
+    <unit id="map.open">
+      <notes>
+        <note category="location">src/app/features/home/map-section.ts:34,36</note>
+      </notes>
+      <segment>
+        <source> Zespół pałacowo-parkowy w Bobolicach, gm. Ząbkowice Śląskie – otwórz większą mapę </source>
+      </segment>
+    </unit>
+    <unit id="mission.heading">
+      <notes>
+        <note category="location">src/app/features/home/mission-section.ts:11</note>
+      </notes>
+      <segment>
+        <source>Misja</source>
+      </segment>
+    </unit>
+    <unit id="mission.lead">
+      <notes>
+        <note category="location">src/app/features/home/mission-section.ts:12,14</note>
+      </notes>
+      <segment>
+        <source>Celem fundacji jest:</source>
+      </segment>
+    </unit>
+    <unit id="mission.a">
+      <notes>
+        <note category="location">src/app/features/home/mission-section.ts:15,21</note>
+      </notes>
+      <segment>
+        <source> działalność w zakresie kultury, sztuki, ochrony dóbr kultury i dziedzictwa narodowego, a w szczególności renowacja, rewitalizacja, adaptacja na cele kulturalne, promocja i ochrona zabytkowego zespołu pałacowo-parkowego w Bobolicach, gm. Ząbkowice Śląskie, pow. ząbkowicki, woj. dolnośląskie, znajdującego się pod ścisłą ochroną konserwatorską ze strony Dolnośląskiego Wojewódzkiego Konserwatora Zabytków. W skład zespołu wchodzi park wpisany do rejestru zabytków decyzją z dnia 8 listopada 1980 roku pod numerem A/3594/756/Wł oraz zamek/pałac wpisany do rejestru zabytków decyzją z dnia 8 października 1966 roku pod numerem A/3593/1830; </source>
+      </segment>
+    </unit>
+    <unit id="mission.b">
+      <notes>
+        <note category="location">src/app/features/home/mission-section.ts:25,28</note>
+      </notes>
+      <segment>
+        <source> działalność naukowa, kulturalna oraz oświatowa, polegająca w szczególności na organizacji oraz prowadzeniu przedsięwzięć kulturalnych, społecznych, naukowych i edukacyjnych, realizowanych w zabytkowym zespole pałacowo-parkowym w Bobolicach, opisanym w pkt a powyżej, oraz w innych miejscach w Polsce i na świecie; </source>
+      </segment>
+    </unit>
+    <unit id="mission.c">
+      <notes>
+        <note category="location">src/app/features/home/mission-section.ts:31,33</note>
+      </notes>
+      <segment>
+        <source> renowacja, rewitalizacja i ochrona innych obiektów zabytkowych i historycznych w Polsce i na świecie; </source>
+      </segment>
+    </unit>
+    <unit id="mission.d">
+      <notes>
+        <note category="location">src/app/features/home/mission-section.ts:35,39</note>
+      </notes>
+      <segment>
+        <source> promocja regionu w Polsce oraz promocja Rzeczypospolitej Polskiej za granicą, w tym promocja obiektów zabytkowych i historycznych zlokalizowanych w Polsce, a także podtrzymywanie i upowszechnianie tradycji narodowej, pielęgnowanie polskości oraz rozwój świadomości narodowej, obywatelskiej i kulturowej, działalność na rzecz integracji europejskiej oraz rozwijania kontaktów i współpracy między społeczeństwami; </source>
+      </segment>
+    </unit>
+    <unit id="mission.e">
+      <notes>
+        <note category="location">src/app/features/home/mission-section.ts:42,45</note>
+      </notes>
+      <segment>
+        <source> pobudzanie zainteresowania historią, kulturą, sztuką, techniką oraz architekturą w środowiskach nieprofesjonalnych, a także wspieranie inicjatyw, w szczególności lokalnych, związanych z upowszechnianiem zagadnień związanych z historią, kulturą, sztuką, techniką oraz architekturą; </source>
+      </segment>
+    </unit>
+    <unit id="mission.f">
+      <notes>
+        <note category="location">src/app/features/home/mission-section.ts:48,50</note>
+      </notes>
+      <segment>
+        <source> działalność wspomagająca rozwój wspólnot i społeczności lokalnych, nauki, szkolnictwa wyższego, edukacji, oświaty i wychowania; </source>
+      </segment>
+    </unit>
+    <unit id="mission.g">
+      <notes>
+        <note category="location">src/app/features/home/mission-section.ts:52,54</note>
+      </notes>
+      <segment>
+        <source> działalność charytatywna oraz działalność na rzecz osób niepełnosprawnych, seniorów, dzieci i młodzieży, w tym wypoczynku dzieci i młodzieży; </source>
+      </segment>
+    </unit>
+    <unit id="mission.h">
+      <notes>
+        <note category="location">src/app/features/home/mission-section.ts:56,58</note>
+      </notes>
+      <segment>
+        <source> działalność wspomagająca rozwój techniki, wynalazczości i innowacyjności oraz rozpowszechnianie i wdrażanie nowych rozwiązań technicznych w praktyce gospodarczej; </source>
+      </segment>
+    </unit>
+    <unit id="mission.i">
+      <notes>
+        <note category="location">src/app/features/home/mission-section.ts:60,62</note>
+      </notes>
+      <segment>
+        <source> działalność w zakresie ekologii i ochrony roślin i zwierząt oraz ochrony dziedzictwa przyrodniczego. </source>
+      </segment>
+    </unit>
+    <unit id="mission.signatureRole">
+      <notes>
+        <note category="location">src/app/features/home/mission-section.ts:68,69</note>
+      </notes>
+      <segment>
+        <source>Prezes Fundacji</source>
+      </segment>
+    </unit>
+    <unit id="a11y.heading">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:17</note>
+      </notes>
+      <segment>
+        <source>Deklaracja dostępności</source>
+      </segment>
+    </unit>
+    <unit id="a11y.intro">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:20,25</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span id=&quot;a11y-podmiot&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ site.name }}"/></pc> zobowiązuje się zapewnić dostępność swojej strony internetowej zgodnie z ustawą z dnia 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych. Deklaracja dostępności dotyczy strony internetowej <pc id="2" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a id=&quot;a11y-url&quot; [href]=&quot;site.url&quot;&gt;" dispEnd="&lt;/a&gt;"><ph id="3" equiv="INTERPOLATION_1" disp="{{ site.url }}"/></pc>. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.published">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:27,32</note>
+      </notes>
+      <segment>
+        <source> Data publikacji strony internetowej: <pc id="0" equivStart="START_TAG_TIME" equivEnd="CLOSE_TAG_TIME" type="other" dispStart="&lt;time id=&quot;a11y-data-publikacja&quot; [attr.datetime]=&quot;dates.published&quot;&gt;" dispEnd="&lt;/time&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{
+              dates.published | date: &apos;longDate&apos;
+            }}"/></pc>. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.updated">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:33,38</note>
+      </notes>
+      <segment>
+        <source> Data ostatniej istotnej aktualizacji: <pc id="0" equivStart="START_TAG_TIME" equivEnd="CLOSE_TAG_TIME" type="other" dispStart="&lt;time id=&quot;a11y-data-aktualizacja&quot; [attr.datetime]=&quot;dates.updated&quot;&gt;" dispEnd="&lt;/time&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{
+              dates.updated | date: &apos;longDate&apos;
+            }}"/></pc>. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.status.heading">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:40,41</note>
+      </notes>
+      <segment>
+        <source>Stan dostępności cyfrowej</source>
+      </segment>
+    </unit>
+    <unit id="a11y.status.body">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:42,44</note>
+      </notes>
+      <segment>
+        <source> Strona internetowa jest <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;">częściowo zgodna</pc> z wymaganiami standardu WCAG 2.2 na poziomie AA z powodu niezgodności wymienionych poniżej. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.issues.heading">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:46,48</note>
+      </notes>
+      <segment>
+        <source>Treści niedostępne</source>
+      </segment>
+    </unit>
+    <unit id="a11y.issues.scans">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:49,51</note>
+      </notes>
+      <segment>
+        <source> Sprawozdania za lata <ph id="0" equiv="INTERPOLATION" disp="{{ scannedYears }}"/> są skanami bez warstwy tekstowej i nie mogą zostać odczytane przez czytniki ekranu. Na prośbę przygotujemy ich wersję dostępną. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.issues.postcards">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:53,55</note>
+      </notes>
+      <segment>
+        <source> Archiwalne pocztówki i ryciny w galerii zawierają napisy w języku niemieckim utrwalone na obrazie; ich treść opisaliśmy w tekstach alternatywnych. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.issues.map">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:57,59</note>
+      </notes>
+      <segment>
+        <source> Mapa pochodzi z zewnętrznego serwisu OpenStreetMap, na którego dostępność nie mamy wpływu. Adres i opis lokalizacji są dostępne w formie tekstu pod mapą. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.features.heading">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:62,64</note>
+      </notes>
+      <segment>
+        <source>Ułatwienia na stronie</source>
+      </segment>
+    </unit>
+    <unit id="a11y.features.keyboard">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:65,67</note>
+      </notes>
+      <segment>
+        <source> Wszystkie funkcje są dostępne z klawiatury; pierwszy element strony pozwala przejść bezpośrednio do treści. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.features.zoom">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:69,71</note>
+      </notes>
+      <segment>
+        <source> Tekst można powiększyć do 200% i więcej bez utraty treści; strona dostosowuje się do szerokości ekranu. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.features.motion">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:73,75</note>
+      </notes>
+      <segment>
+        <source> Galeria nie przewija się samoczynnie, a animacje są wyłączane, gdy system operacyjny ma ustawione ograniczenie ruchu. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.features.alt">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:76,79</note>
+      </notes>
+      <segment>
+        <source>Wszystkie zdjęcia mają teksty alternatywne.</source>
+      </segment>
+    </unit>
+    <unit id="a11y.prepared.heading">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:79,80</note>
+      </notes>
+      <segment>
+        <source>Przygotowanie deklaracji</source>
+      </segment>
+    </unit>
+    <unit id="a11y.prepared.body">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:81,86</note>
+      </notes>
+      <segment>
+        <source> Deklarację sporządzono <pc id="0" equivStart="START_TAG_TIME" equivEnd="CLOSE_TAG_TIME" type="other" dispStart="&lt;time id=&quot;a11y-data-sporzadzenie&quot; [attr.datetime]=&quot;dates.prepared&quot;&gt;" dispEnd="&lt;/time&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{
+            dates.prepared | date: &apos;longDate&apos;
+          }}"/></pc> na podstawie samooceny przeprowadzonej przez fundację, obejmującej automatyczne testy narzędziem axe-core oraz ręczne sprawdzenie obsługi klawiaturą. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.contact.heading">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:90,92</note>
+      </notes>
+      <segment>
+        <source> Informacje zwrotne i dane kontaktowe </source>
+      </segment>
+    </unit>
+    <unit id="a11y.contact.body">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:93,96</note>
+      </notes>
+      <segment>
+        <source> Problemy z dostępnością strony internetowej prosimy zgłaszać na adres e-mail <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a id=&quot;a11y-email&quot; [href]=&quot;&apos;mailto:&apos; + site.email&quot;&gt;" dispEnd="&lt;/a&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ site.email }}"/></pc>. Tą samą drogą można składać wnioski o udostępnienie informacji niedostępnej oraz skargi na brak zapewnienia dostępności. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.procedure.heading">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:99,100</note>
+      </notes>
+      <segment>
+        <source>Procedura wnioskowo-skargowa</source>
+      </segment>
+    </unit>
+    <unit id="a11y.procedure.request">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:101,105</note>
+      </notes>
+      <segment>
+        <source> Każdy ma prawo wystąpić z żądaniem zapewnienia dostępności cyfrowej strony internetowej lub jej elementu. Żądanie powinno zawierać dane osoby zgłaszającej, wskazanie strony lub elementu, o który chodzi, oraz sposób kontaktu. Jeżeli osoba żądająca potrzebuje informacji w alternatywnej formie, np. odczytania niedostępnego dokumentu, powinna ją określić. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.procedure.deadline">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:108,111</note>
+      </notes>
+      <segment>
+        <source> Żądanie zrealizujemy niezwłocznie, nie później niż w ciągu 7 dni. Jeżeli nie będzie to możliwe, poinformujemy o tym i wskażemy termin realizacji, nie dłuższy niż 2 miesiące. Jeżeli zapewnienie dostępności nie będzie możliwe, zaproponujemy alternatywny sposób dostępu do informacji. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.procedure.complaint">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:114,118</note>
+      </notes>
+      <segment>
+        <source> Po wyczerpaniu powyższej procedury można złożyć wniosek do <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://bip.brpo.gov.pl/&quot;&gt;" dispEnd="&lt;/a&gt;">Rzecznika Praw Obywatelskich</pc>. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.architecture.heading">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:119,121</note>
+      </notes>
+      <segment>
+        <source> Dostępność architektoniczna </source>
+      </segment>
+    </unit>
+    <unit id="a11y.architecture.body">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:122,125</note>
+      </notes>
+      <segment>
+        <source> Fundacja nie prowadzi biura obsługi interesantów. Zabytkowy zespół pałacowo-parkowy w Bobolicach jest w trakcie prac konserwatorskich; informacje o możliwości i warunkach jego zwiedzania, w tym przez osoby z niepełnosprawnościami, udzielamy mailowo. </source>
+      </segment>
+    </unit>
+    <unit id="a11y.apps.heading">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:127,128</note>
+      </notes>
+      <segment>
+        <source>Aplikacje mobilne</source>
+      </segment>
+    </unit>
+    <unit id="a11y.apps.body">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:128,130</note>
+      </notes>
+      <segment>
+        <source>Fundacja nie udostępnia aplikacji mobilnych.</source>
+      </segment>
+    </unit>
+    <unit id="common.backHome">
+      <notes>
+        <note category="location">src/app/features/legal/accessibility.page.ts:130,132</note>
+        <note category="location">src/app/features/not-found/not-found.page.ts:16,18</note>
+      </notes>
+      <segment>
+        <source>Wróć na stronę główną</source>
+      </segment>
+    </unit>
+    <unit id="privacy.heading">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:10</note>
+      </notes>
+      <segment>
+        <source>Polityka prywatności</source>
+      </segment>
+    </unit>
+    <unit id="privacy.controller.heading">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:12,13</note>
+      </notes>
+      <segment>
+        <source>Administrator danych</source>
+      </segment>
+    </unit>
+    <unit id="privacy.controller.body">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:14,20</note>
+      </notes>
+      <segment>
+        <source> Administratorem danych osobowych jest <ph id="0" equiv="INTERPOLATION" disp="{{ site.name }}"/>, <ph id="1" equiv="INTERPOLATION_1" disp="{{ site.correspondenceAddress.street }}"/>, <ph id="2" equiv="INTERPOLATION_2" disp="{{ site.correspondenceAddress.postalCode }}"/> <ph id="3" equiv="INTERPOLATION_3" disp="{{ site.correspondenceAddress.city }}"/>, KRS <ph id="4" equiv="INTERPOLATION_4" disp="{{ site.registry.krs }}"/>. Kontakt w sprawach danych osobowych: <pc id="5" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [href]=&quot;&apos;mailto:&apos; + site.email&quot;&gt;" dispEnd="&lt;/a&gt;"><ph id="6" equiv="INTERPOLATION_5" disp="{{ site.email }}"/></pc>. </source>
+      </segment>
+    </unit>
+    <unit id="privacy.scope.heading">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:20,22</note>
+      </notes>
+      <segment>
+        <source>Jakie dane przetwarzamy i w jakim celu</source>
+      </segment>
+    </unit>
+    <unit id="privacy.scope.mail">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:23,25</note>
+      </notes>
+      <segment>
+        <source> Korespondencja e-mail: adres e-mail i treść wiadomości, które nam wysyłasz – w celu udzielenia odpowiedzi i realizacji celów statutowych fundacji (art. 6 ust. 1 lit. f RODO). Podanie danych jest dobrowolne, ale niezbędne do kontaktu. </source>
+      </segment>
+    </unit>
+    <unit id="privacy.scope.logs">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:28,30</note>
+      </notes>
+      <segment>
+        <source> Dane techniczne: dostawca hostingu (Cloudflare) automatycznie przetwarza adres IP i informacje o przeglądarce w logach serwera, w celu zapewnienia bezpieczeństwa i działania strony. </source>
+      </segment>
+    </unit>
+    <unit id="privacy.cookies.heading">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:34,35</note>
+      </notes>
+      <segment>
+        <source>Pliki cookies i narzędzia analityczne</source>
+      </segment>
+    </unit>
+    <unit id="privacy.cookies.body">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:36,40</note>
+      </notes>
+      <segment>
+        <source> Strona nie używa plików cookies, narzędzi analitycznych ani reklamowych. Czcionki są serwowane bezpośrednio z naszego serwera. </source>
+      </segment>
+    </unit>
+    <unit id="privacy.thirdParty.heading">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:40,41</note>
+      </notes>
+      <segment>
+        <source>Treści zewnętrzne</source>
+      </segment>
+    </unit>
+    <unit id="privacy.thirdParty.body">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:42,45</note>
+      </notes>
+      <segment>
+        <source> Na stronie głównej osadzona jest mapa z serwisu OpenStreetMap. Podczas jej wyświetlania Twoja przeglądarka łączy się z serwerami OpenStreetMap Foundation, która przetwarza adres IP zgodnie z własną polityką prywatności. Odnośnik do profilu na Facebooku jest zwykłym linkiem i nie przekazuje danych przed jego kliknięciem. </source>
+      </segment>
+    </unit>
+    <unit id="privacy.rights.heading">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:48,49</note>
+      </notes>
+      <segment>
+        <source>Twoje prawa</source>
+      </segment>
+    </unit>
+    <unit id="privacy.rights.intro">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:49,51</note>
+      </notes>
+      <segment>
+        <source>Każda osoba, której dane dotyczą, ma prawo do:</source>
+      </segment>
+    </unit>
+    <unit id="privacy.rights.access">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:51,52</note>
+      </notes>
+      <segment>
+        <source>dostępu do swoich danych,</source>
+      </segment>
+    </unit>
+    <unit id="privacy.rights.rectify">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:52,53</note>
+      </notes>
+      <segment>
+        <source>ich sprostowania,</source>
+      </segment>
+    </unit>
+    <unit id="privacy.rights.erase">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:53,54</note>
+      </notes>
+      <segment>
+        <source>żądania ich usunięcia,</source>
+      </segment>
+    </unit>
+    <unit id="privacy.rights.restrict">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:54,55</note>
+      </notes>
+      <segment>
+        <source>ograniczenia przetwarzania,</source>
+      </segment>
+    </unit>
+    <unit id="privacy.rights.object">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:55,56</note>
+      </notes>
+      <segment>
+        <source>wniesienia sprzeciwu wobec przetwarzania,</source>
+      </segment>
+    </unit>
+    <unit id="privacy.rights.complaint">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:57,59</note>
+      </notes>
+      <segment>
+        <source> wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych. </source>
+      </segment>
+    </unit>
+    <unit id="privacy.retention">
+      <notes>
+        <note category="location">src/app/features/legal/privacy.page.ts:61,63</note>
+      </notes>
+      <segment>
+        <source> Korespondencję przechowujemy tak długo, jak jest to potrzebne do załatwienia sprawy lub wymagają tego przepisy prawa. </source>
+      </segment>
+    </unit>
+    <unit id="notFound.heading">
+      <notes>
+        <note category="location">src/app/features/not-found/not-found.page.ts:10</note>
+      </notes>
+      <segment>
+        <source>Nie znaleziono strony</source>
+      </segment>
+    </unit>
+    <unit id="notFound.body">
+      <notes>
+        <note category="location">src/app/features/not-found/not-found.page.ts:13,16</note>
+      </notes>
+      <segment>
+        <source> Strona, której szukasz, nie istnieje lub została przeniesiona. Sprawozdania roczne znajdziesz na <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/&quot; fragment=&quot;sprawozdania&quot;&gt;" dispEnd="&lt;/a&gt;">stronie głównej</pc>. </source>
+      </segment>
+    </unit>
+    <unit id="reports.meta">
+      <notes>
+        <note category="location">src/app/features/reports/report-card.ts:16,26</note>
+      </notes>
+      <segment>
+        <source> PDF · <ph id="0" equiv="ICU" disp="{r.pages, plural,
+          =1 {1 strona}
+          few {{{ r.pages }} strony}
+          many {{{ r.pages }} stron}
+          other {{{ r.pages }} strony}
+        }" subFlows="2005542705306475836"/> · <ph id="1" equiv="INTERPOLATION_1" disp="{{ r.bytes | fileSize }}"/> </source>
+      </segment>
+    </unit>
+    <unit id="8223860964517342465">
+      <notes>
+        <note category="location">src/app/features/reports/report-card.ts:17,21</note>
+      </notes>
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {1 strona} few {<ph id="0" equiv="INTERPOLATION"/> strony} many {<ph id="1" equiv="INTERPOLATION"/> stron} other {<ph id="2" equiv="INTERPOLATION"/> strony}}</source>
+      </segment>
+    </unit>
+    <unit id="reports.scanNote">
+      <notes>
+        <note category="location">src/app/features/reports/report-card.ts:30,32</note>
+      </notes>
+      <segment>
+        <source> Skan bez warstwy tekstowej – może być nieczytelny dla czytników ekranu. <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [href]=&quot;accessibleCopyHref()&quot;&gt;" dispEnd="&lt;/a&gt;">Poproś o wersję dostępną</pc>. </source>
+      </segment>
+    </unit>
+    <unit id="reports.download">
+      <notes>
+        <note category="location">src/app/features/reports/report-card.ts:40,43</note>
+      </notes>
+      <segment>
+        <source> Pobierz<pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visually-hidden&quot;&gt;" dispEnd="&lt;/span
+            &gt;"> sprawozdanie za <ph id="1" equiv="INTERPOLATION" disp="{{ r.year }}"/> r. (PDF, <ph id="2" equiv="INTERPOLATION_1" disp="{{ r.bytes | fileSize }}"/>)</pc></source>
+      </segment>
+    </unit>
+    <unit id="reports.archive">
+      <notes>
+        <note category="location">src/app/features/reports/report-card.ts:48,50</note>
+      </notes>
+      <segment>
+        <source> Kopia archiwalna<pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visually-hidden&quot;&gt;" dispEnd="&lt;/span&gt;"> sprawozdania za <ph id="1" equiv="INTERPOLATION" disp="{{ r.year }}"/> r.</pc> w GitHub </source>
+      </segment>
+    </unit>
+    <unit id="reports.accessibleCopySubject">
+      <notes>
+        <note category="location">src/app/features/reports/report-card.ts:129</note>
+      </notes>
+      <segment>
+        <source>Prośba o dostępną wersję sprawozdania za <ph id="0" equiv="year" disp="this.report().year"/> r.</source>
+      </segment>
+    </unit>
+    <unit id="reports.heading">
+      <notes>
+        <note category="location">src/app/features/reports/reports-section.ts:14,15</note>
+      </notes>
+      <segment>
+        <source>Sprawozdania roczne</source>
+      </segment>
+    </unit>
+    <unit id="reports.intro">
+      <notes>
+        <note category="location">src/app/features/reports/reports-section.ts:18,21</note>
+      </notes>
+      <segment>
+        <source> Sprawozdania z działalności fundacji za kolejne lata. Każdy dokument możesz pobrać z tej strony lub z trwałej kopii archiwalnej w serwisie GitHub. </source>
+      </segment>
+    </unit>
+    <unit id="footer.heading">
+      <notes>
+        <note category="location">src/app/layout/site-footer.ts:13,15</note>
+      </notes>
+      <segment>
+        <source>Kontakt</source>
+      </segment>
+    </unit>
+    <unit id="footer.email">
+      <notes>
+        <note category="location">src/app/layout/site-footer.ts:20,21</note>
+      </notes>
+      <segment>
+        <source>E-mail: </source>
+      </segment>
+    </unit>
+    <unit id="footer.address">
+      <notes>
+        <note category="location">src/app/layout/site-footer.ts:35,37</note>
+      </notes>
+      <segment>
+        <source>Adres korespondencyjny</source>
+      </segment>
+    </unit>
+    <unit id="footer.krsTitle">
+      <notes>
+        <note category="location">src/app/layout/site-footer.ts:45</note>
+      </notes>
+      <segment>
+        <source>Krajowy Rejestr Sądowy</source>
+      </segment>
+    </unit>
+    <unit id="footer.nipTitle">
+      <notes>
+        <note category="location">src/app/layout/site-footer.ts:54</note>
+      </notes>
+      <segment>
+        <source>Numer identyfikacji podatkowej</source>
+      </segment>
+    </unit>
+    <unit id="footer.bankAccount">
+      <notes>
+        <note category="location">src/app/layout/site-footer.ts:59,60</note>
+      </notes>
+      <segment>
+        <source>Konto bankowe (<ph id="0" equiv="INTERPOLATION" disp="{{ site.bankAccount.bank }}"/>)</source>
+      </segment>
+    </unit>
+    <unit id="footer.privacy">
+      <notes>
+        <note category="location">src/app/layout/site-footer.ts:66,68</note>
+      </notes>
+      <segment>
+        <source>Polityka prywatności</source>
+      </segment>
+    </unit>
+    <unit id="footer.accessibility">
+      <notes>
+        <note category="location">src/app/layout/site-footer.ts:70,72</note>
+      </notes>
+      <segment>
+        <source> Deklaracja dostępności </source>
+      </segment>
+    </unit>
+    <unit id="footer.source">
+      <notes>
+        <note category="location">src/app/layout/site-footer.ts:74,76</note>
+      </notes>
+      <segment>
+        <source>Kod źródłowy strony</source>
+      </segment>
+    </unit>
+    <unit id="footer.credit">
+      <notes>
+        <note category="location">src/app/layout/site-footer.ts:79,81</note>
+      </notes>
+      <segment>
+        <source> Projekt i wykonanie: <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://github.com/Adikko&quot;&gt;" dispEnd="&lt;/a&gt;">Adrian Kulik</pc></source>
+      </segment>
+    </unit>
+    <unit id="nav.label">
+      <notes>
+        <note category="location">src/app/layout/site-header.ts:41,42</note>
+      </notes>
+      <segment>
+        <source>Główna</source>
+      </segment>
+    </unit>
+    <unit id="nav.toggle">
+      <notes>
+        <note category="location">src/app/layout/site-header.ts:52,53</note>
+      </notes>
+      <segment>
+        <source>Menu</source>
+      </segment>
+    </unit>
+    <unit id="nav.logoAlt">
+      <notes>
+        <note category="location">src/app/layout/site-header.ts:161</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="name" disp="SITE.name"/> – strona główna</source>
+      </segment>
+    </unit>
+    <unit id="nav.home">
+      <notes>
+        <note category="location">src/app/layout/site-header.ts:163</note>
+      </notes>
+      <segment>
+        <source>Strona główna</source>
+      </segment>
+    </unit>
+    <unit id="nav.mission">
+      <notes>
+        <note category="location">src/app/layout/site-header.ts:164</note>
+      </notes>
+      <segment>
+        <source>Misja</source>
+      </segment>
+    </unit>
+    <unit id="nav.gallery">
+      <notes>
+        <note category="location">src/app/layout/site-header.ts:165</note>
+      </notes>
+      <segment>
+        <source>Galeria</source>
+      </segment>
+    </unit>
+    <unit id="nav.reports">
+      <notes>
+        <note category="location">src/app/layout/site-header.ts:166</note>
+      </notes>
+      <segment>
+        <source>Sprawozdania</source>
+      </segment>
+    </unit>
+    <unit id="nav.contact">
+      <notes>
+        <note category="location">src/app/layout/site-header.ts:167</note>
+      </notes>
+      <segment>
+        <source>Kontakt</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

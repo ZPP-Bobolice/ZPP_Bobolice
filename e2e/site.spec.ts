@@ -1,0 +1,119 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('home page', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+  });
+
+  test('is prerendered Polish HTML with metadata', async ({ page, request }) => {
+    const html = await (await request.get('/')).text();
+    expect(html).toContain('<html lang="pl"');
+    expect(html).toContain('Sprawozdania roczne'); // content present without JavaScript
+    await expect(page).toHaveTitle('Fundacja Zespół Pałacowo-Parkowy w Bobolicach');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://zpp-bobolice.pages.dev/',
+    );
+  });
+
+  test('skip link moves focus to the main content', async ({ page }) => {
+    await page.keyboard.press('Tab');
+    const skip = page.getByRole('link', { name: 'Przejdź do treści' });
+    await expect(skip).toBeFocused();
+    await skip.press('Enter');
+    await expect(page.locator('main')).toBeFocused();
+  });
+
+  test('menu is a keyboard-operable disclosure', async ({ page }) => {
+    const toggle = page.getByRole('button', { name: 'Menu' });
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(toggle).toBeFocused();
+
+    await toggle.click();
+    await page.getByRole('navigation').getByRole('link', { name: 'Sprawozdania' }).click();
+    await expect(page).toHaveURL(/#sprawozdania$/);
+    await expect(page.locator('#sprawozdania')).toBeFocused();
+  });
+
+  test('every report links to a local PDF and a permanent GitHub copy', async ({
+    page,
+    request,
+  }) => {
+    const cards = page.locator('#sprawozdania article');
+    await expect(cards).toHaveCount(4);
+    for (const card of await cards.all()) {
+      const pdf = await card
+        .getByRole('link', { name: /^Pobierz sprawozdanie za/ })
+        .getAttribute('href');
+      const response = await request.get(pdf!);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toBe('application/pdf');
+      await expect(card.getByRole('link', { name: /Kopia archiwalna/ })).toHaveAttribute(
+        'href',
+        /^https:\/\/github\.com\/ZPP-Bobolice\/ZPP_Bobolice\/blob\/reports-\d{4}\/data\/reports\/.+\.pdf$/,
+      );
+    }
+  });
+
+  test('gallery is operable with buttons, thumbnails and a lightbox', async ({ page }) => {
+    const gallery = page.locator('app-gallery');
+    const caption = gallery.locator('.caption');
+    await expect(caption).toContainText('Zdjęcie 1 z 18');
+
+    await gallery.getByRole('button', { name: 'Następne zdjęcie' }).click();
+    await expect(caption).toContainText('Zdjęcie 2 z 18');
+    await gallery.getByRole('button', { name: 'Poprzednie zdjęcie' }).click();
+    await gallery.getByRole('button', { name: 'Poprzednie zdjęcie' }).click();
+    await expect(caption).toContainText('Zdjęcie 18 z 18'); // wraps around
+
+    await gallery.getByRole('button', { name: /^5\. / }).click();
+    await expect(caption).toContainText('Zdjęcie 5 z 18');
+    await expect(gallery.getByRole('button', { name: /^5\. / })).toHaveAttribute(
+      'aria-current',
+      'true',
+    );
+
+    const expand = gallery.getByRole('button', { name: 'Powiększ zdjęcie' });
+    await expand.click();
+    const dialog = page.getByRole('dialog', { name: 'Galeria – powiększenie' });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog).toContainText('Zdjęcie 6 z 18');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(expand).toBeFocused();
+    await expect(caption).toContainText('Zdjęcie 6 z 18');
+  });
+
+  test('every image has a text alternative', async ({ page }) => {
+    const missing = await page.locator('img:not([alt])').count();
+    expect(missing).toBe(0);
+  });
+
+  test('runs without console errors or CSP violations', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('/');
+    await page.goto('/deklaracja-dostepnosci');
+    // The OpenStreetMap embed may be unreachable in sandboxed CI networks.
+    expect(errors.filter((e) => !e.includes('openstreetmap'))).toEqual([]);
+  });
+});
+
+test('client-side navigation moves focus to the new page heading', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Deklaracja dostępności' }).click();
+  await expect(page).toHaveTitle('Deklaracja dostępności – Fundacja Pałac Bobolice');
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+});
+
+test('unknown URLs return the 404 page', async ({ page }) => {
+  const response = await page.goto('/to-nie-istnieje');
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nie znaleziono strony');
+});
