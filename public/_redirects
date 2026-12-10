@@ -1,0 +1,13 @@
+# Cloudflare Pages redirects: keep every URL of the previous site working.
+# https://developers.cloudflare.com/pages/configuration/redirects/
+
+/index.htm                    /                          301
+/example.htm                  /#sprawozdania             301
+/polityka-prywatnosci.html    /polityka-prywatnosci/     301
+/deklaracja-dostepnosci.html  /deklaracja-dostepnosci/   301
+
+/sprawozdania/2018_sprawozdanie_merytoryczne.pdf                           /sprawozdania/2018-sprawozdanie-merytoryczne.pdf      301
+/sprawozdania/Roczne_sprawozdanie_z_dzialalnosci_fundacji_za%202019.pdf    /sprawozdania/2019-sprawozdanie-z-dzialalnosci.pdf    301
+/sprawozdania/2020_Roczne_sprawozdanie_z_dzialalnosci_fundacji.pdf         /sprawozdania/2020-sprawozdanie-z-dzialalnosci.pdf    301
+/sprawozdania/2021_Roczne_sprawozdanie_z_dzialalnosci_fundacji.pdf         /sprawozdania/2021-sprawozdanie-z-dzialalnosci.pdf    301
+/sprawozdania                 /#sprawozdania             301
