@@ -979,30 +979,25 @@
         <source> Strona, której szukasz, nie istnieje lub została przeniesiona. Sprawozdania roczne znajdziesz na <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/&quot; fragment=&quot;sprawozdania&quot;&gt;" dispEnd="&lt;/a&gt;">stronie głównej</pc>. </source>
       </segment>
     </unit>
-    <unit id="reports.meta">
+    <unit id="reports.pages">
       <notes>
-        <note category="location">src/app/features/reports/report-card.ts:16,26</note>
-      </notes>
-      <segment>
-        <source> PDF · <ph id="0" equiv="ICU" disp="{r.pages, plural,
-          =1 {1 strona}
-          few {{{ r.pages }} strony}
-          many {{{ r.pages }} stron}
-          other {{{ r.pages }} strony}
-        }" subFlows="2005542705306475836"/> · <ph id="1" equiv="INTERPOLATION_1" disp="{{ r.bytes | fileSize }}"/> </source>
-      </segment>
-    </unit>
-    <unit id="8223860964517342465">
-      <notes>
-        <note category="location">src/app/features/reports/report-card.ts:17,21</note>
+        <note category="location">src/app/features/reports/report-card.ts:25,29</note>
       </notes>
       <segment>
         <source>{VAR_PLURAL, plural, =1 {1 strona} few {<ph id="0" equiv="INTERPOLATION"/> strony} many {<ph id="1" equiv="INTERPOLATION"/> stron} other {<ph id="2" equiv="INTERPOLATION"/> strony}}</source>
       </segment>
     </unit>
+    <unit id="reports.externalHost">
+      <notes>
+        <note category="location">src/app/features/reports/report-card.ts:36,37</note>
+      </notes>
+      <segment>
+        <source>na stronie <ph id="0" equiv="INTERPOLATION" disp="{{ r.externalHost }}"/></source>
+      </segment>
+    </unit>
     <unit id="reports.scanNote">
       <notes>
-        <note category="location">src/app/features/reports/report-card.ts:30,32</note>
+        <note category="location">src/app/features/reports/report-card.ts:44,46</note>
       </notes>
       <segment>
         <source> Skan bez warstwy tekstowej – może być nieczytelny dla czytników ekranu. <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a [href]=&quot;accessibleCopyHref()&quot;&gt;" dispEnd="&lt;/a&gt;">Poproś o wersję dostępną</pc>. </source>
@@ -1010,24 +1005,32 @@
     </unit>
     <unit id="reports.download">
       <notes>
-        <note category="location">src/app/features/reports/report-card.ts:40,43</note>
+        <note category="location">src/app/features/reports/report-card.ts:60,63</note>
       </notes>
       <segment>
         <source> Pobierz<pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visually-hidden&quot;&gt;" dispEnd="&lt;/span
-            &gt;"> sprawozdanie za <ph id="1" equiv="INTERPOLATION" disp="{{ r.year }}"/> r. (PDF, <ph id="2" equiv="INTERPOLATION_1" disp="{{ r.bytes | fileSize }}"/>)</pc></source>
+            &gt;"> sprawozdanie za <ph id="1" equiv="INTERPOLATION" disp="{{ r.year }}"/> r. (<ph id="2" equiv="INTERPOLATION_1" disp="{{ formatLabel() }}"/>)</pc></source>
       </segment>
     </unit>
     <unit id="reports.archive">
       <notes>
-        <note category="location">src/app/features/reports/report-card.ts:48,50</note>
+        <note category="location">src/app/features/reports/report-card.ts:69,71</note>
       </notes>
       <segment>
         <source> Kopia archiwalna<pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visually-hidden&quot;&gt;" dispEnd="&lt;/span&gt;"> sprawozdania za <ph id="1" equiv="INTERPOLATION" disp="{{ r.year }}"/> r.</pc> w GitHub </source>
       </segment>
     </unit>
+    <unit id="reports.externalLabel">
+      <notes>
+        <note category="location">src/app/features/reports/report-card.ts:167</note>
+      </notes>
+      <segment>
+        <source>plik w serwisie <ph id="0" equiv="host" disp="externalHost"/></source>
+      </segment>
+    </unit>
     <unit id="reports.accessibleCopySubject">
       <notes>
-        <note category="location">src/app/features/reports/report-card.ts:129</note>
+        <note category="location">src/app/features/reports/report-card.ts:171</note>
       </notes>
       <segment>
         <source>Prośba o dostępną wersję sprawozdania za <ph id="0" equiv="year" disp="this.report().year"/> r.</source>

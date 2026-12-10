@@ -1,4 +1,6 @@
 // Verifies that data/reports/reports.json matches the PDF files next to it.
+// Entries with "file" are checked against the committed PDF; entries with "url"
+// (reports hosted elsewhere) must use https and are reported as not archived.
 //
 //   node scripts/verify-reports.mjs        check (used in CI)
 //   node scripts/verify-reports.mjs --fix  rewrite bytes / sha256 / pages from the files
@@ -30,12 +32,23 @@ function pageCount(path) {
 const years = new Set();
 let previousYear = Infinity;
 for (const report of manifest.reports) {
-  const label = `${report.year} (${report.file})`;
+  const label = `${report.year} (${report.file ?? report.url})`;
   if (years.has(report.year)) errors.push(`${label}: duplicate year`);
   if (report.year >= previousYear) errors.push(`${label}: reports must be sorted newest first`);
   years.add(report.year);
   previousYear = report.year;
 
+  if (report.url) {
+    if (report.file) errors.push(`${label}: use either "file" or "url", not both`);
+    else if (!report.url.startsWith('https://'))
+      errors.push(`${label}: url must start with https://`);
+    else console.warn(`⚠ ${report.year}: hosted externally (${report.url}), not archived in git.`);
+    continue;
+  }
+  if (!report.file) {
+    errors.push(`${report.year}: needs either "file" or "url"`);
+    continue;
+  }
   if (!pdfs.has(report.file)) {
     errors.push(`${label}: file not found in data/reports`);
     continue;
@@ -59,10 +72,10 @@ for (const report of manifest.reports) {
 
 for (const orphan of pdfs) errors.push(`${orphan}: PDF is not listed in reports.json`);
 
-const latest = manifest.reports[0]?.year;
+const latest = manifest.reports.find((r) => r.file)?.year; // newest archived report
 if (latest && manifest.archive.ref !== `reports-${latest}`) {
   console.warn(
-    `⚠ archive.ref is "${manifest.archive.ref}" but the newest report is ${latest}. ` +
+    `⚠ archive.ref is "${manifest.archive.ref}" but the newest committed report is ${latest}. ` +
       `Tag the release as reports-${latest} and update archive.ref (see data/reports/README.md).`,
   );
 }

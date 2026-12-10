@@ -4,14 +4,22 @@
   "type": "object",
   "required": ["archive", "reports"],
   "properties": {
-    "$schema": { "type": "string" },
+    "$schema": {
+      "type": "string"
+    },
     "archive": {
       "type": "object",
       "description": "Immutable git tag used to build permanent GitHub links to every report.",
       "required": ["repository", "ref"],
       "properties": {
-        "repository": { "type": "string", "pattern": "^[^/]+/[^/]+$" },
-        "ref": { "type": "string", "pattern": "^reports-\\d{4}$" }
+        "repository": {
+          "type": "string",
+          "pattern": "^[^/]+/[^/]+$"
+        },
+        "ref": {
+          "type": "string",
+          "pattern": "^reports-\\d{4}$"
+        }
       },
       "additionalProperties": false
     },
@@ -19,20 +27,66 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["year", "title", "file", "bytes", "pages", "sha256", "accessibleText"],
+        "required": ["year", "title", "accessibleText"],
         "properties": {
-          "year": { "type": "integer", "minimum": 2018 },
-          "title": { "type": "string", "minLength": 1 },
-          "file": { "type": "string", "pattern": "^[a-z0-9-]+\\.pdf$" },
-          "bytes": { "type": "integer", "minimum": 1 },
-          "pages": { "type": "integer", "minimum": 1 },
-          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "year": {
+            "type": "integer",
+            "minimum": 2018
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+\\.pdf$",
+            "description": "Committed PDF in data/reports (the \"hard way\": served by the site and archived under a git tag)."
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Required with \"file\"; optional with \"url\"."
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
           "accessibleText": {
             "type": "boolean",
             "description": "false when the PDF is an image-only scan without a text layer."
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://",
+            "description": "PDF hosted elsewhere (the \"easy way\"): the site only links to it."
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": ["file", "bytes", "pages", "sha256"],
+            "not": {
+              "required": ["url"]
+            }
+          },
+          {
+            "required": ["url"],
+            "not": {
+              "anyOf": [
+                {
+                  "required": ["file"]
+                },
+                {
+                  "required": ["sha256"]
+                }
+              ]
+            }
+          }
+        ]
       }
     }
   },

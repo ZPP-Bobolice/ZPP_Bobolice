@@ -47,4 +47,20 @@ describe('ReportCard', () => {
   it('omits the scan warning for text-based PDFs', async () => {
     expect((await render({ ...report, accessibleText: true })).querySelector('.note')).toBeNull();
   });
+
+  it('links externally hosted reports and omits the archive link', async () => {
+    const el = await render({
+      year: 2022,
+      title: 'Sprawozdanie za rok 2022',
+      accessibleText: true,
+      href: 'https://example.org/2022.pdf',
+      externalHost: 'example.org',
+    });
+    const download = el.querySelector<HTMLAnchorElement>('a.download')!;
+    expect(download.getAttribute('href')).toBe('https://example.org/2022.pdf');
+    expect(download.hasAttribute('download')).toBe(false);
+    expect(download.textContent?.replace(/\s+/g, ' ')).toContain('plik w serwisie example.org');
+    expect(el.querySelector('.meta')?.textContent).toContain('na stronie example.org');
+    expect(el.querySelector('a.archive')).toBeNull();
+  });
 });

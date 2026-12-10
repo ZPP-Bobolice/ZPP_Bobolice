@@ -1,5 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { Card, FileSizePipe, Icon } from '@zpp/ui';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  LOCALE_ID,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
+import { Card, FileSizePipe, Icon, formatFileSize } from '@zpp/ui';
 import { SITE } from '../../core/site';
 import { Report } from './reports';
 
@@ -12,15 +19,22 @@ import { Report } from './reports';
     <article ui-card [attr.aria-labelledby]="headingId()">
       <p class="year" aria-hidden="true">{{ r.year }}</p>
       <h3 class="title" [id]="headingId()">{{ r.title }}</h3>
-      <p class="meta" i18n="@@reports.meta">
-        PDF ·
-        {r.pages, plural,
-          =1 {1 strona}
-          few {{{ r.pages }} strony}
-          many {{{ r.pages }} stron}
-          other {{{ r.pages }} strony}
+      <p class="meta">
+        <span>PDF</span>
+        @if (r.pages) {
+          <span i18n="@@reports.pages">{r.pages, plural,
+            =1 {1 strona}
+            few {{{ r.pages }} strony}
+            many {{{ r.pages }} stron}
+            other {{{ r.pages }} strony}
+          }</span>
         }
-        · {{ r.bytes | fileSize }}
+        @if (r.bytes) {
+          <span>{{ r.bytes | fileSize }}</span>
+        }
+        @if (r.externalHost) {
+          <span i18n="@@reports.externalHost">na stronie {{ r.externalHost }}</span>
+        }
       </p>
 
       @if (!r.accessibleText) {
@@ -34,21 +48,29 @@ import { Report } from './reports';
       }
 
       <div class="actions">
-        <a class="download" [href]="r.href" hreflang="pl" type="application/pdf" download>
+        <a
+          class="download"
+          [href]="r.href"
+          hreflang="pl"
+          type="application/pdf"
+          [attr.download]="r.externalHost ? null : ''"
+        >
           <ui-icon name="download" />
           <span i18n="@@reports.download">
             Pobierz<span class="visually-hidden">
-              sprawozdanie za {{ r.year }} r. (PDF, {{ r.bytes | fileSize }})</span
+              sprawozdanie za {{ r.year }} r. ({{ formatLabel() }})</span
             >
           </span>
         </a>
-        <a class="archive" [href]="r.archiveHref" hreflang="pl">
-          <ui-icon name="archive" />
-          <span i18n="@@reports.archive">
-            Kopia archiwalna<span class="visually-hidden"> sprawozdania za {{ r.year }} r.</span> w
-            GitHub
-          </span>
-        </a>
+        @if (r.archiveHref) {
+          <a class="archive" [href]="r.archiveHref" hreflang="pl">
+            <ui-icon name="archive" />
+            <span i18n="@@reports.archive">
+              Kopia archiwalna<span class="visually-hidden"> sprawozdania za {{ r.year }} r.</span>
+              w GitHub
+            </span>
+          </a>
+        }
       </div>
     </article>
   `,
@@ -73,6 +95,15 @@ import { Report } from './reports';
       font-size: var(--text-md);
       font-weight: 600;
       line-height: var(--leading-tight);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space-2);
+    }
+    .meta > span + span::before {
+      content: '·';
+      margin-inline-end: var(--space-2);
     }
     .meta,
     .note {
@@ -124,7 +155,18 @@ import { Report } from './reports';
 export class ReportCard {
   readonly report = input.required<Report>();
 
+  private readonly locale = inject(LOCALE_ID);
+
   protected readonly headingId = computed(() => `report-${this.report().year}`);
+  /** "PDF, 3,2 MB" / "PDF, plik w serwisie example.org" for the link's accessible name. */
+  protected readonly formatLabel = computed(() => {
+    const { bytes, externalHost } = this.report();
+    const parts = ['PDF'];
+    if (bytes) parts.push(formatFileSize(bytes, this.locale));
+    if (externalHost)
+      parts.push($localize`:@@reports.externalLabel:plik w serwisie ${externalHost}:host:`);
+    return parts.join(', ');
+  });
   protected readonly accessibleCopyHref = computed(() => {
     const subject = $localize`:@@reports.accessibleCopySubject:Prośba o dostępną wersję sprawozdania za ${this.report().year}:year: r.`;
     return `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
