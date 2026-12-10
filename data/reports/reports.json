@@ -1,0 +1,45 @@
+{
+  "$schema": "./reports.schema.json",
+  "archive": {
+    "repository": "ZPP-Bobolice/ZPP_Bobolice",
+    "ref": "reports-2021"
+  },
+  "reports": [
+    {
+      "year": 2021,
+      "title": "Sprawozdanie z działalności fundacji za rok 2021",
+      "file": "2021-sprawozdanie-z-dzialalnosci.pdf",
+      "bytes": 227561,
+      "pages": 6,
+      "sha256": "66fdfdce0afdaa44fbe9a540273e972c9984248222382a55962ef95e167c3b70",
+      "accessibleText": true
+    },
+    {
+      "year": 2020,
+      "title": "Sprawozdanie z działalności fundacji za rok 2020",
+      "file": "2020-sprawozdanie-z-dzialalnosci.pdf",
+      "bytes": 3162021,
+      "pages": 6,
+      "sha256": "40cf8d1b6ee1a48d23da268ec765e48c8136497742fde96046723eea7c00ca43",
+      "accessibleText": false
+    },
+    {
+      "year": 2019,
+      "title": "Sprawozdanie z działalności fundacji za rok 2019",
+      "file": "2019-sprawozdanie-z-dzialalnosci.pdf",
+      "bytes": 287696,
+      "pages": 6,
+      "sha256": "e5a46a04c9702e59dada5e277b6cae8c51b6b4c540a8a00211525fee03acc9e4",
+      "accessibleText": true
+    },
+    {
+      "year": 2018,
+      "title": "Sprawozdanie merytoryczne za rok 2018",
+      "file": "2018-sprawozdanie-merytoryczne.pdf",
+      "bytes": 3028801,
+      "pages": 5,
+      "sha256": "919c9aaab12056c6aeeba52225353c3aa9a237a7540101cd10af795dd30f46b9",
+      "accessibleText": false
+    }
+  ]
+}
