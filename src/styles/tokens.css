@@ -1,0 +1,108 @@
+/*
+ * Design tokens — the single source of truth for colour, type, space and motion.
+ *
+ * Two tiers:
+ *   1. Primitive tokens (--zpp-*) describe the raw brand palette and scales.
+ *      Never use them directly in components.
+ *   2. Semantic tokens (--color-*, --font-*, --space-*, ...) describe intent.
+ *      Components consume only these, so a re-theme touches this file alone.
+ *
+ * Every text/background pair used by the site meets WCAG 2.2 AA (≥ 4.5:1 for
+ * body text, ≥ 3:1 for large text and UI). Ratios are noted next to each pair;
+ * keep them up to date when changing a value. See docs/design-system.md.
+ */
+
+@layer tokens {
+  :root {
+    /* ── Primitive: brand palette ─────────────────────────────────────── */
+    --zpp-cyan-400: #2df1fd; /* signature hero / menu colour */
+    --zpp-cyan-200: #98faff;
+    --zpp-cyan-100: #d4ecee;
+    --zpp-teal-700: #146a6e; /* signature page colour */
+    --zpp-teal-800: #0f5357;
+    --zpp-teal-950: #06292b;
+    --zpp-white: #ffffff;
+    --zpp-black: #000000;
+
+    /* ── Semantic: colour ─────────────────────────────────────────────── */
+    --color-page: var(--zpp-teal-700);
+    --color-surface: var(--zpp-teal-800); /* cards on the page */
+    --color-text: var(--zpp-white); /* 6.33:1 on page, 8.77:1 on surface */
+    --color-text-muted: var(--zpp-cyan-100); /* 5.14:1 on page */
+    --color-link: var(--zpp-cyan-200); /* 5.26:1 on page */
+    --color-link-hover: var(--zpp-white);
+    --color-border: color-mix(in srgb, var(--zpp-white) 35%, transparent);
+
+    --color-accent: var(--zpp-cyan-400);
+    --color-on-accent: var(--zpp-teal-950); /* 11.1:1 on accent */
+
+    --color-media: var(--zpp-black); /* gallery backdrop */
+    --color-on-media: var(--zpp-white); /* 21:1 */
+    --color-scrim: color-mix(in srgb, var(--zpp-black) 70%, transparent);
+
+    /* Two-tone focus ring: visible on cyan, teal, black and white alike. */
+    --focus-ring-inner: var(--zpp-white);
+    --focus-ring-outer: var(--zpp-teal-950);
+    --focus-ring-width: 3px;
+
+    /* ── Typography ───────────────────────────────────────────────────── */
+    --font-display: 'Calistoga', Georgia, 'Times New Roman', serif;
+    --font-body: 'Roboto Variable', Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Fluid type scale in rem, so it always honours the user's font size
+       and browser zoom (WCAG 1.4.4). 360px → 1440px viewport. */
+    --text-xs: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+    --text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+    --text-md: clamp(1rem, 0.96rem + 0.19vw, 1.125rem);
+    --text-lg: clamp(1.25rem, 1.17rem + 0.37vw, 1.5rem);
+    --text-xl: clamp(1.5rem, 1.33rem + 0.74vw, 2rem);
+    --text-2xl: clamp(2rem, 1.67rem + 1.48vw, 3rem);
+
+    --leading-tight: 1.2;
+    --leading-normal: 1.6;
+    --measure: 70ch; /* comfortable line length */
+
+    /* ── Space (4px grid) ─────────────────────────────────────────────── */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+    --space-9: 6rem;
+    --space-section: clamp(var(--space-7), 8vw, var(--space-9));
+
+    /* ── Layout ───────────────────────────────────────────────────────── */
+    --layout-gutter: clamp(var(--space-4), 5vw, var(--space-7));
+    /* Content column starts ~38% from the left on wide screens, as in the
+       original design, leaving room for the pinned logo. */
+    --layout-aside: clamp(0px, 38vw - 6rem, 30rem);
+    --layout-content-max: 52rem;
+    --breakpoint-wide: 64rem; /* documentation only: CSS can't read vars in @media */
+
+    --target-min: 2.75rem; /* 44px minimum touch target (WCAG 2.5.5) */
+
+    /* ── Shape & depth ────────────────────────────────────────────────── */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-pill: 999px;
+    --shadow-raised: 0 0.25rem 1rem color-mix(in srgb, var(--zpp-black) 25%, transparent);
+
+    --z-header: 10;
+    --z-menu: 20;
+
+    /* ── Motion ───────────────────────────────────────────────────────── */
+    --duration-fast: 150ms;
+    --duration-normal: 300ms;
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duration-fast: 0ms;
+      --duration-normal: 0ms;
+    }
+  }
+}

@@ -1,0 +1,7 @@
+dist
+.angular
+.generated
+coverage
+src/app/generated
+src/locale
+package-lock.json

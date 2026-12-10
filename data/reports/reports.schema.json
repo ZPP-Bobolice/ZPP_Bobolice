@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Annual reports manifest",
+  "type": "object",
+  "required": ["archive", "reports"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "archive": {
+      "type": "object",
+      "description": "Immutable git tag used to build permanent GitHub links to every report.",
+      "required": ["repository", "ref"],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^[^/]+/[^/]+$"
+        },
+        "ref": {
+          "type": "string",
+          "pattern": "^reports-\\d{4}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["year", "title", "accessibleText"],
+        "properties": {
+          "year": {
+            "type": "integer",
+            "minimum": 2018
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+\\.pdf$",
+            "description": "Committed PDF in data/reports (the \"hard way\": served by the site and archived under a git tag)."
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Required with \"file\"; optional with \"url\"."
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "accessibleText": {
+            "type": "boolean",
+            "description": "false when the PDF is an image-only scan without a text layer."
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://",
+            "description": "PDF hosted elsewhere (the \"easy way\"): the site only links to it."
+          }
+        },
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": ["file", "bytes", "pages", "sha256"],
+            "not": {
+              "required": ["url"]
+            }
+          },
+          {
+            "required": ["url"],
+            "not": {
+              "anyOf": [
+                {
+                  "required": ["file"]
+                },
+                {
+                  "required": ["sha256"]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,87 @@
+# Design system
+
+The redesign keeps the original look (cyan engraving hero, teal pages, Calistoga
+headings, Roboto text, black full-width gallery) and rebuilds it on design
+tokens and a small component library, with accessibility built in.
+
+## Design tokens
+
+All visual decisions live in [`src/styles/tokens.css`](../src/styles/tokens.css)
+as CSS custom properties, in two tiers:
+
+| Tier      | Prefix                                                                | Use                                   |
+| --------- | --------------------------------------------------------------------- | ------------------------------------- |
+| Primitive | `--zpp-*`                                                             | Raw palette. Never used in components |
+| Semantic  | `--color-*`, `--text-*`, `--space-*`, `--radius-*`, `--duration-*`, … | What components consume               |
+
+Rules:
+
+- Components use **semantic tokens only**. A re-theme means editing
+  `tokens.css`, nothing else.
+- Every text/background pair is documented with its contrast ratio and meets
+  WCAG AA (4.5:1). Check new pairs before adding them.
+- Type sizes are fluid `clamp()` values in `rem`, so they follow the user's
+  font-size setting and zoom. Never size text in `px` or `vw` alone.
+- Motion tokens drop to `0ms` under `prefers-reduced-motion`.
+
+CSS cascade layers (`reset, tokens, base, components, utilities`) keep
+specificity predictable; see [`src/styles.css`](../src/styles.css).
+
+### Palette
+
+| Token                | Value     | Used for                       |
+| -------------------- | --------- | ------------------------------ |
+| `--color-page`       | `#146a6e` | Page background                |
+| `--color-surface`    | `#0f5357` | Cards                          |
+| `--color-text`       | `#ffffff` | Body text (6.3:1 on page)      |
+| `--color-text-muted` | `#d4ecee` | Secondary text (5.1:1 on page) |
+| `--color-link`       | `#98faff` | Links (5.3:1 on page)          |
+| `--color-accent`     | `#2df1fd` | Hero, menu, primary buttons    |
+| `--color-on-accent`  | `#06292b` | Text on accent (11.1:1)        |
+
+The original menu used white text on cyan (1.4:1). It now uses
+`--color-on-accent` on cyan.
+
+## Component library (`@zpp/ui`)
+
+Located in [`src/app/ui`](../src/app/ui) and imported only through the
+`@zpp/ui` path alias, so it can later become a standalone package.
+
+| Component      | Selector                            | Purpose                                                                |
+| -------------- | ----------------------------------- | ---------------------------------------------------------------------- |
+| `Button`       | `a[ui-button]`, `button[ui-button]` | Styles native links/buttons: `primary`, `secondary`, `ghost`, `icon`   |
+| `Section`      | `section[ui-section]`               | Page section with heading + `aria-labelledby`; `column`/`bleed` layout |
+| `Page`         | `ui-page`                           | Standalone page layout with the page's single `<h1>`                   |
+| `Card`         | `[ui-card]`                         | Raised surface                                                         |
+| `Prose`        | `[ui-prose]`                        | Long-form text formatting                                              |
+| `Icon`         | `ui-icon`                           | Inline SVG icons; decorative unless given a `label`                    |
+| `SkipLink`     | `ui-skip-link`                      | "Przejdź do treści" bypass link                                        |
+| `FileSizePipe` | `fileSize`                          | Locale-aware sizes (`2,9 MB`)                                          |
+
+Conventions: standalone, `OnPush`, signal inputs, no business logic, no
+hard-coded colours. Components style native elements via attribute selectors
+instead of wrapping them, so semantics and keyboard behaviour stay native.
+
+## Accessibility checklist
+
+Built in and enforced:
+
+- Semantic landmarks (`header`, `nav`, `main`, `footer`), one `h1` per page,
+  logical heading order, lists for lists.
+- Skip link; focus moved to the new page's `h1` (or to the `#fragment` target)
+  after client-side navigation.
+- Visible two-tone focus ring that works on every background; Windows High
+  Contrast (`forced-colors`) supported.
+- Touch targets at least 44×44 px.
+- Menu: disclosure pattern (`aria-expanded`, Escape closes and returns focus).
+- Gallery: WAI-ARIA carousel pattern, native buttons, live region announcing
+  "Zdjęcie N z M", no auto-rotation, swipe support; lightbox via CDK Dialog
+  (focus trap, Escape, focus restore).
+- Every image has a written description; download links state format and size.
+- Content reflows at 320 px / 400% zoom without horizontal scrolling.
+
+Automated checks: `angular-eslint` template accessibility rules (lint),
+axe-core WCAG 2.2 AA scans of every page, open menu and lightbox, plus keyboard
+flow tests (`e2e/`). Automated tools catch roughly a third of issues, so also
+test manually with a keyboard and a screen reader (NVDA/VoiceOver) after
+significant changes.

@@ -1,0 +1,11 @@
+/* Global stylesheet: layer order, self-hosted fonts, tokens and base styles. */
+@layer reset, tokens, base, components, utilities;
+
+/* Fonts are bundled from npm (no Google Fonts request → no third-party
+   tracking). unicode-range ensures only the latin / latin-ext files that
+   are actually needed for Polish are downloaded. */
+@import '@fontsource/calistoga/400.css';
+@import '@fontsource-variable/roboto/wght.css';
+
+@import './styles/tokens.css';
+@import './styles/base.css';
