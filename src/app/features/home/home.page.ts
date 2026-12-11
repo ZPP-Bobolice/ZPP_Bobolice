@@ -13,23 +13,37 @@ import { MissionSection } from './mission-section';
   imports: [Hero, MissionSection, Section, Gallery, ReportsSection, MapSection],
   template: `
     <app-hero />
-    <app-mission-section />
-    <section
-      ui-section
-      id="galeria"
-      layout="bleed"
-      [hideHeading]="true"
-      heading="Galeria"
-      i18n-heading="@@gallery.heading"
-    >
-      <app-gallery
-        [items]="galleryItems"
-        label="Zdjęcia pałacu i parku"
-        i18n-label="@@gallery.label"
-      />
-    </section>
-    <app-reports-section />
-    <app-map-section />
+    <div class="content">
+      <app-mission-section />
+      <section
+        ui-section
+        id="galeria"
+        layout="bleed"
+        [hideHeading]="true"
+        heading="Galeria"
+        i18n-heading="@@gallery.heading"
+      >
+        <app-gallery
+          [items]="galleryItems"
+          label="Zdjęcia pałacu i parku"
+          i18n-label="@@gallery.label"
+        />
+      </section>
+      <app-reports-section />
+      <app-map-section />
+    </div>
+  `,
+  styles: `
+    :host {
+      display: block;
+    }
+    /* Opaque layer that scrolls over the pinned hero (see Hero). */
+    .content {
+      position: relative;
+      z-index: 1;
+      background: var(--color-page);
+      box-shadow: 0 -0.5rem 2rem color-mix(in srgb, var(--zpp-black) 35%, transparent);
+    }
   `,
 })
 export class HomePage {
