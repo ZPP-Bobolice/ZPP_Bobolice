@@ -438,10 +438,10 @@
     </unit>
     <unit id="hero.alt">
       <notes>
-        <note category="location">src/app/features/home/hero.ts:21,24</note>
+        <note category="location">src/app/features/home/hero.ts:20,23</note>
       </notes>
       <segment>
-        <source>Dawna rycina przedstawiająca pałac w Bobolicach z wieżą zegarową, otoczony drzewami, oraz sąsiednie zabudowania folwarku.</source>
+        <source>Barwna ilustracja: pałac z czerwonym dachem i zieloną wieżyczką z zegarem, widziany z ogrodu. Na pierwszym planie rabaty kwiatowe i piaszczysta ścieżka, po bokach duże drzewa, po lewej niższy budynek gospodarczy.</source>
       </segment>
     </unit>
     <unit id="gallery.heading">

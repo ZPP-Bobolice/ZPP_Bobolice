@@ -11,14 +11,13 @@ import { SITE } from '../../core/site';
     <h1 class="visually-hidden">{{ siteName }}</h1>
     <div class="hero">
       <img
-        ngSrc="hero-rycina"
+        ngSrc="hero-palac"
         [ngSrcset]="srcset"
-        sizes="(orientation: portrait) 180vw, 90vw"
-        width="780"
-        height="519"
+        sizes="100vw"
+        fill
         priority
         i18n-alt="@@hero.alt"
-        alt="Dawna rycina przedstawiająca pałac w Bobolicach z wieżą zegarową, otoczony drzewami, oraz sąsiednie zabudowania folwarku."
+        alt="Barwna ilustracja: pałac z czerwonym dachem i zieloną wieżyczką z zegarem, widziany z ogrodu. Na pierwszym planie rabaty kwiatowe i piaszczysta ścieżka, po bokach duże drzewa, po lewej niższy budynek gospodarczy."
       />
     </div>
   `,
@@ -38,25 +37,22 @@ import { SITE } from '../../core/site';
       }
     }
     .hero {
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-end;
-      min-block-size: calc(100svh - var(--header-height));
-      padding-block-start: var(--space-5);
+      position: relative;
+      /* Exactly one screen below the navigation bar. */
+      block-size: max(calc(100svh - var(--header-height)), 20rem);
       overflow: hidden;
-      background: var(--color-accent);
+      background: var(--color-header);
     }
     img {
-      /* Large like the original: on portrait screens the engraving is cropped
-         from the left so the palace tower stays in view. */
-      flex: none;
-      inline-size: auto;
-      max-inline-size: none;
-      block-size: max(55svh, min(85svh, 61vw));
+      /* The picture fills the area on every screen shape and is cropped,
+         never stretched. The focus point sits on the palace tower, so a
+         narrow phone screen crops the trees at the sides, not the building. */
+      object-fit: cover;
+      object-position: var(--hero-focus-x, 58%) var(--hero-focus-y, 50%);
     }
   `,
 })
 export class Hero {
   protected readonly siteName = SITE.name;
-  protected readonly srcset = imageSrcset('hero-rycina');
+  protected readonly srcset = imageSrcset('hero-palac');
 }
