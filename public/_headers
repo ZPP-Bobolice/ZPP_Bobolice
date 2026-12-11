@@ -1,5 +1,5 @@
-# Cloudflare Pages response headers.
-# https://developers.cloudflare.com/pages/configuration/headers/
+# Netlify response headers.
+# https://docs.netlify.com/manage/routing/headers/
 #
 # The inline-script-hashes placeholder in script-src is replaced at build time
 # by scripts/postbuild.mjs with the hashes of Angular's inline scripts.

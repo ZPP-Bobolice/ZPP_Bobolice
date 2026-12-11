@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zpp-bobolice.pages.dev/sitemap.xml
+Sitemap: https://zpp-bobolice.netlify.app/sitemap.xml

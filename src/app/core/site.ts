@@ -4,7 +4,7 @@
  */
 export const SITE = {
   /** Public origin of the production site, without a trailing slash. */
-  url: 'https://zpp-bobolice.pages.dev',
+  url: 'https://zpp-bobolice.netlify.app',
   name: $localize`:@@site.name:Fundacja Zespół Pałacowo-Parkowy w Bobolicach`,
   shortName: $localize`:@@site.shortName:Fundacja Pałac Bobolice`,
   email: 'zpp.bobolice@gmail.com',
@@ -36,7 +36,7 @@ export const ACCESSIBILITY_STATEMENT = {
   /** First publication of the website. */
   published: '2020-05-23',
   /** Last significant update of the website (this redesign). */
-  updated: '2026-12-10',
+  updated: '2026-12-11',
   /** When the statement was prepared / last reviewed. */
-  prepared: '2026-12-10',
+  prepared: '2026-12-11',
 } as const;

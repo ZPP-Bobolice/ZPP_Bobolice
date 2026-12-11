@@ -132,7 +132,8 @@ import { GalleryState, SWIPE_THRESHOLD } from './gallery-state';
     .nav,
     .expand {
       position: absolute;
-      background: var(--color-scrim);
+      --button-bg: var(--color-scrim);
+      --button-bg-hover: var(--color-media);
       --icon-size: 1.75rem;
     }
     .nav {
@@ -150,10 +151,6 @@ import { GalleryState, SWIPE_THRESHOLD } from './gallery-state';
     .expand {
       inset-block-end: var(--space-3);
       inset-inline-end: var(--space-3);
-    }
-    .nav:hover,
-    .expand:hover {
-      background: var(--color-media);
     }
     .caption {
       max-inline-size: none;
@@ -203,6 +200,14 @@ import { GalleryState, SWIPE_THRESHOLD } from './gallery-state';
     .thumb:focus-visible {
       opacity: 1;
       outline-offset: -3px;
+    }
+    @media (forced-colors: active) {
+      /* Border colours are flattened in forced colours; mark the current
+         photo with a thicker system-highlight outline instead. */
+      .thumb[aria-current='true'] {
+        outline: 4px solid Highlight;
+        outline-offset: -4px;
+      }
     }
   `,
 })

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zpp-bobolice.pages.dev/</loc></url>
-  <url><loc>https://zpp-bobolice.pages.dev/polityka-prywatnosci/</loc></url>
-  <url><loc>https://zpp-bobolice.pages.dev/deklaracja-dostepnosci/</loc></url>
+  <url><loc>https://zpp-bobolice.netlify.app/</loc></url>
+  <url><loc>https://zpp-bobolice.netlify.app/polityka-prywatnosci/</loc></url>
+  <url><loc>https://zpp-bobolice.netlify.app/deklaracja-dostepnosci/</loc></url>
 </urlset>

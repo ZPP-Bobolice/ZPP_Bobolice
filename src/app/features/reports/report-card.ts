@@ -66,8 +66,9 @@ import { Report } from './reports';
           <a class="archive" [href]="r.archiveHref" hreflang="pl">
             <ui-icon name="archive" />
             <span i18n="@@reports.archive">
-              Kopia archiwalna<span class="visually-hidden"> sprawozdania za {{ r.year }} r.</span>
-              w GitHub
+              Kopia archiwalna w GitHub<span class="visually-hidden">
+                – sprawozdanie za {{ r.year }} r.</span
+              >
             </span>
           </a>
         }
@@ -102,7 +103,7 @@ import { Report } from './reports';
       gap: 0 var(--space-2);
     }
     .meta > span + span::before {
-      content: '·';
+      content: '·' / '';
       margin-inline-end: var(--space-2);
     }
     .meta,

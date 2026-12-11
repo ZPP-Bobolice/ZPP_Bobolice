@@ -7,6 +7,13 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'icon';
  * native. Usage: `<a ui-button variant="secondary" href="…">…</a>`.
  * Icon-only buttons must carry an accessible name (`aria-label` or
  * visually hidden text).
+ *
+ * Ghost and icon buttons are themed by the consumer through custom
+ * properties rather than by overriding `background`, so the result does not
+ * depend on stylesheet order: `--button-bg`, `--button-fg`,
+ * `--button-bg-hover`. When the button sits on an image or a colour other
+ * than the page, set `--button-bg` so the icon keeps 3:1 contrast
+ * (WCAG 1.4.11).
  */
 @Component({
   selector: 'a[ui-button], button[ui-button]',
@@ -57,12 +64,12 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'icon';
     }
     :host(.ui-button--ghost),
     :host(.ui-button--icon) {
-      background: transparent;
-      color: inherit;
+      background: var(--button-bg, transparent);
+      color: var(--button-fg, inherit);
     }
     :host(.ui-button--ghost:hover),
     :host(.ui-button--icon:hover) {
-      background: color-mix(in srgb, currentColor 15%, transparent);
+      background: var(--button-bg-hover, color-mix(in srgb, currentColor 15%, transparent));
     }
     :host(.ui-button--icon) {
       padding: var(--space-2);

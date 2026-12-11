@@ -30,11 +30,46 @@ test('menu and lightbox have no violations when open', async ({ page }) => {
   expect((await axe(page).analyze()).violations).toEqual([]);
 });
 
-test('page stays usable when zoomed to 200% / narrow (WCAG 1.4.10 reflow)', async ({ page }) => {
+test('page reflows at 320 CSS px, i.e. 400% zoom (WCAG 1.4.10)', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/');
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test('text spacing overrides do not clip content (WCAG 1.4.12)', async ({ page }) => {
+  await page.goto('/');
+  await page.addStyleTag({
+    content: `* { line-height: 1.5 !important; letter-spacing: 0.12em !important;
+      word-spacing: 0.16em !important; } p { margin-block-end: 2em !important; }`,
+  });
+  const clipped = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>('body *')]
+      .filter((el) => !el.closest('.visually-hidden') && el.textContent?.trim())
+      .filter((el) => {
+        const { overflowX, overflowY } = getComputedStyle(el);
+        const hides = [overflowX, overflowY].includes('hidden');
+        return (
+          hides && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)
+        );
+      })
+      .map((el) => el.className),
+  );
+  expect(clipped).toEqual([]);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test('logo (the home link) stays visible in forced colours', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/');
+  const background = await page
+    .getByRole('link', { name: /strona główna$/ })
+    .evaluate((el) => getComputedStyle(el).backgroundColor);
+  // The logo is drawn in white; it needs a dark backdrop on a forced canvas.
+  expect(background).not.toBe('rgba(0, 0, 0, 0)');
 });

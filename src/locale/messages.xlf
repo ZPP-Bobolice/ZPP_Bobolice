@@ -856,7 +856,7 @@
         <note category="location">src/app/features/legal/privacy.page.ts:28,30</note>
       </notes>
       <segment>
-        <source> Dane techniczne: dostawca hostingu (Cloudflare) automatycznie przetwarza adres IP i informacje o przeglądarce w logach serwera, w celu zapewnienia bezpieczeństwa i działania strony. </source>
+        <source> Dane techniczne: dostawca hostingu (Netlify) automatycznie przetwarza adres IP i informacje o przeglądarce w logach serwera, w celu zapewnienia bezpieczeństwa i działania strony. </source>
       </segment>
     </unit>
     <unit id="privacy.cookies.heading">
@@ -1014,15 +1014,16 @@
     </unit>
     <unit id="reports.archive">
       <notes>
-        <note category="location">src/app/features/reports/report-card.ts:69,71</note>
+        <note category="location">src/app/features/reports/report-card.ts:69,72</note>
       </notes>
       <segment>
-        <source> Kopia archiwalna<pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visually-hidden&quot;&gt;" dispEnd="&lt;/span&gt;"> sprawozdania za <ph id="1" equiv="INTERPOLATION" disp="{{ r.year }}"/> r.</pc> w GitHub </source>
+        <source> Kopia archiwalna w GitHub<pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visually-hidden&quot;&gt;" dispEnd="&lt;/span
+              &gt;"> – sprawozdanie za <ph id="1" equiv="INTERPOLATION" disp="{{ r.year }}"/> r.</pc></source>
       </segment>
     </unit>
     <unit id="reports.externalLabel">
       <notes>
-        <note category="location">src/app/features/reports/report-card.ts:167</note>
+        <note category="location">src/app/features/reports/report-card.ts:168</note>
       </notes>
       <segment>
         <source>plik w serwisie <ph id="0" equiv="host" disp="externalHost"/></source>
@@ -1030,7 +1031,7 @@
     </unit>
     <unit id="reports.accessibleCopySubject">
       <notes>
-        <note category="location">src/app/features/reports/report-card.ts:171</note>
+        <note category="location">src/app/features/reports/report-card.ts:172</note>
       </notes>
       <segment>
         <source>Prośba o dostępną wersję sprawozdania za <ph id="0" equiv="year" disp="this.report().year"/> r.</source>
@@ -1129,12 +1130,12 @@
         <note category="location">src/app/layout/site-footer.ts:79,81</note>
       </notes>
       <segment>
-        <source> Projekt i wykonanie: <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://github.com/Adikko&quot;&gt;" dispEnd="&lt;/a&gt;">Adrian Kulik</pc></source>
+        <source> Projekt i wykonanie: <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://github.com/adriankulik&quot;&gt;" dispEnd="&lt;/a&gt;">Adrian Kulik</pc></source>
       </segment>
     </unit>
     <unit id="nav.label">
       <notes>
-        <note category="location">src/app/layout/site-header.ts:41,42</note>
+        <note category="location">src/app/layout/site-header.ts:46</note>
       </notes>
       <segment>
         <source>Główna</source>
@@ -1142,7 +1143,7 @@
     </unit>
     <unit id="nav.toggle">
       <notes>
-        <note category="location">src/app/layout/site-header.ts:52,53</note>
+        <note category="location">src/app/layout/site-header.ts:59,60</note>
       </notes>
       <segment>
         <source>Menu</source>
@@ -1150,7 +1151,7 @@
     </unit>
     <unit id="nav.logoAlt">
       <notes>
-        <note category="location">src/app/layout/site-header.ts:161</note>
+        <note category="location">src/app/layout/site-header.ts:174</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="name" disp="SITE.name"/> – strona główna</source>
@@ -1158,7 +1159,7 @@
     </unit>
     <unit id="nav.home">
       <notes>
-        <note category="location">src/app/layout/site-header.ts:163</note>
+        <note category="location">src/app/layout/site-header.ts:176</note>
       </notes>
       <segment>
         <source>Strona główna</source>
@@ -1166,7 +1167,7 @@
     </unit>
     <unit id="nav.mission">
       <notes>
-        <note category="location">src/app/layout/site-header.ts:164</note>
+        <note category="location">src/app/layout/site-header.ts:177</note>
       </notes>
       <segment>
         <source>Misja</source>
@@ -1174,7 +1175,7 @@
     </unit>
     <unit id="nav.gallery">
       <notes>
-        <note category="location">src/app/layout/site-header.ts:165</note>
+        <note category="location">src/app/layout/site-header.ts:178</note>
       </notes>
       <segment>
         <source>Galeria</source>
@@ -1182,7 +1183,7 @@
     </unit>
     <unit id="nav.reports">
       <notes>
-        <note category="location">src/app/layout/site-header.ts:166</note>
+        <note category="location">src/app/layout/site-header.ts:179</note>
       </notes>
       <segment>
         <source>Sprawozdania</source>
@@ -1190,7 +1191,7 @@
     </unit>
     <unit id="nav.contact">
       <notes>
-        <note category="location">src/app/layout/site-header.ts:167</note>
+        <note category="location">src/app/layout/site-header.ts:180</note>
       </notes>
       <segment>
         <source>Kontakt</source>
