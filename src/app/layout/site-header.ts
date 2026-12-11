@@ -21,7 +21,9 @@ interface NavLink {
 /**
  * Pinned logo + menu button. The menu is a disclosure (button with
  * aria-expanded controlling a list of links), not an ARIA menu, which is the
- * recommended pattern for site navigation. Escape and clicks outside close it.
+ * recommended pattern for site navigation. Escape, clicks outside and moving
+ * focus out of the navigation close it, so the open panel never covers the
+ * element that has focus (WCAG 2.4.11).
  */
 @Component({
   selector: 'app-site-header',
@@ -37,7 +39,12 @@ interface NavLink {
         <img ngSrc="logo" width="1191" height="549" priority [alt]="logoAlt" />
       </a>
 
-      <nav class="nav" i18n-aria-label="@@nav.label" aria-label="Główna">
+      <nav
+        class="nav"
+        i18n-aria-label="@@nav.label"
+        aria-label="Główna"
+        (focusout)="onFocusOut($event)"
+      >
         <button
           #toggle
           ui-button
@@ -98,14 +105,13 @@ interface NavLink {
       position: relative;
     }
     .toggle {
-      background: var(--color-on-accent);
-      color: var(--color-text);
+      /* A solid disc keeps the icon readable over the bright hero (1.4.11). */
+      --button-bg: var(--color-on-accent);
+      --button-fg: var(--color-text);
+      --button-bg-hover: var(--color-surface);
       --icon-size: 1.75rem;
       min-inline-size: 3rem;
       min-block-size: 3rem;
-    }
-    .toggle:hover {
-      background: var(--color-surface);
     }
     .menu {
       position: absolute;
@@ -153,6 +159,13 @@ interface NavLink {
       .menu {
         border: 1px solid CanvasText;
       }
+      /* The logo is a white drawing; on a forced light canvas it would
+         vanish, taking the home link with it. Keep it on the brand teal. */
+      .logo {
+        forced-color-adjust: none;
+        background: var(--color-page);
+        padding: var(--space-2);
+      }
     }
   `,
 })
@@ -183,6 +196,13 @@ export class SiteHeader {
     if (!this.open()) return;
     this.open.set(false);
     this.toggle().nativeElement.focus();
+  }
+
+  protected onFocusOut(event: FocusEvent): void {
+    const next = event.relatedTarget as Node | null;
+    if (this.open() && next && !(event.currentTarget as HTMLElement).contains(next)) {
+      this.open.set(false);
+    }
   }
 
   protected onDocumentClick(event: MouseEvent): void {

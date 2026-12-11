@@ -39,6 +39,24 @@ test.describe('home page', () => {
     await expect(page.locator('#sprawozdania')).toBeFocused();
   });
 
+  test('menu closes when focus leaves it, so it never covers focused content', async ({ page }) => {
+    const toggle = page.getByRole('button', { name: 'Menu' });
+    await toggle.click();
+    const links = page.getByRole('navigation').getByRole('link');
+    await links.last().focus();
+    await page.keyboard.press('Tab');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#site-menu')).toBeHidden();
+  });
+
+  test('menu button stays visible over the hero (non-text contrast)', async ({ page }) => {
+    const bg = await page
+      .getByRole('button', { name: 'Menu' })
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+    // A transparent button would leave a white icon on the bright cyan hero.
+    expect(bg).not.toBe('rgba(0, 0, 0, 0)');
+  });
+
   test('every report links to a local PDF and a permanent GitHub copy', async ({
     page,
     request,
@@ -52,7 +70,8 @@ test.describe('home page', () => {
       const response = await request.get(pdf!);
       expect(response.status()).toBe(200);
       expect(response.headers()['content-type']).toBe('application/pdf');
-      await expect(card.getByRole('link', { name: /Kopia archiwalna/ })).toHaveAttribute(
+      // Visible label first in the accessible name, for voice control (2.5.3).
+      await expect(card.getByRole('link', { name: /^Kopia archiwalna w GitHub/ })).toHaveAttribute(
         'href',
         /^https:\/\/github\.com\/ZPP-Bobolice\/ZPP_Bobolice\/blob\/reports-\d{4}\/data\/reports\/.+\.pdf$/,
       );

@@ -54,12 +54,25 @@ Located in [`src/app/ui`](../src/app/ui) and imported only through the
 | `Page`         | `ui-page`                           | Standalone page layout with the page's single `<h1>`                   |
 | `Card`         | `[ui-card]`                         | Raised surface                                                         |
 | `Prose`        | `[ui-prose]`                        | Long-form text formatting                                              |
-| `Icon`         | `ui-icon`                           | Inline SVG icons; decorative unless given a `label`                    |
+| `Icon`         | `ui-icon`                           | Lucide icons by name; decorative unless given a `label`                |
 | `SkipLink`     | `ui-skip-link`                      | "Przejdź do treści" bypass link                                        |
 | `FileSizePipe` | `fileSize`                          | Locale-aware sizes (`2,9 MB`)                                          |
 
 Conventions: standalone, `OnPush`, signal inputs, no business logic, no
-hard-coded colours. Components style native elements via attribute selectors
+hard-coded colours. Components expose custom properties for theming instead of
+expecting consumers to override their styles (for example `--button-bg`,
+`--button-fg`, `--button-bg-hover` on ghost and icon buttons).
+
+### Icons
+
+Icons come from [Lucide](https://lucide.dev) (ISC licence). `ui-icon` maps the
+site's icon names to Lucide shapes in one place,
+[`src/app/ui/icon.ts`](../src/app/ui/icon.ts); to add or swap an icon, import
+it from `lucide` and add a line there. Shapes are imported from the `lucide`
+package (plain data, one module per icon) and drawn by `@lucide/angular`'s
+single `svg[lucideIcon]` component, so the bundle holds only the icons in use
+and one copy of the renderer. Lucide does not ship brand logos, so the
+Facebook mark is defined locally in the same file. Components style native elements via attribute selectors
 instead of wrapping them, so semantics and keyboard behaviour stay native.
 
 ## Accessibility checklist
@@ -73,15 +86,24 @@ Built in and enforced:
 - Visible two-tone focus ring that works on every background; Windows High
   Contrast (`forced-colors`) supported.
 - Touch targets at least 44×44 px.
-- Menu: disclosure pattern (`aria-expanded`, Escape closes and returns focus).
+- Menu: disclosure pattern (`aria-expanded`, Escape closes and returns focus;
+  it also closes when focus leaves it, so it never covers the focused element).
+- Controls drawn over images or colour keep 3:1 contrast against what is
+  behind them (WCAG 1.4.11), e.g. the menu button is a dark disc on the cyan
+  hero.
+- Link text starts with the visible label, so voice-control users can say what
+  they see (WCAG 2.5.3); extra context for screen readers is appended.
 - Gallery: WAI-ARIA carousel pattern, native buttons, live region announcing
   "Zdjęcie N z M", no auto-rotation, swipe support; lightbox via CDK Dialog
   (focus trap, Escape, focus restore).
 - Every image has a written description; download links state format and size.
-- Content reflows at 320 px / 400% zoom without horizontal scrolling.
+- Content reflows at 320 px / 400% zoom without horizontal scrolling and
+  survives the WCAG 1.4.12 text-spacing overrides.
+- In forced colours the white logo keeps its teal backdrop and the current
+  gallery thumbnail is outlined in the system highlight colour.
 
 Automated checks: `angular-eslint` template accessibility rules (lint),
-axe-core WCAG 2.2 AA scans of every page, open menu and lightbox, plus keyboard
-flow tests (`e2e/`). Automated tools catch roughly a third of issues, so also
+axe-core WCAG 2.2 AA scans of every page, open menu and lightbox, plus keyboard,
+reflow, text-spacing, forced-colours and contrast tests (`e2e/`). Automated tools catch roughly a third of issues, so also
 test manually with a keyboard and a screen reader (NVDA/VoiceOver) after
 significant changes.
