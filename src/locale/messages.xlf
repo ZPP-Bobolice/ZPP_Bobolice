@@ -441,7 +441,7 @@
         <note category="location">src/app/features/home/hero.ts:20,23</note>
       </notes>
       <segment>
-        <source>Barwna ilustracja: pałac z czerwonym dachem i zieloną wieżyczką z zegarem, widziany z ogrodu. Na pierwszym planie rabaty kwiatowe i piaszczysta ścieżka, po bokach duże drzewa, po lewej niższy budynek gospodarczy.</source>
+        <source>Ilustracja wygenerowana z użyciem AI na podstawie dawnej ryciny: pałac z czerwonym dachem i zieloną wieżyczką z zegarem, widziany z ogrodu. Na pierwszym planie rabaty kwiatowe i piaszczysta ścieżka, po bokach duże drzewa, po lewej niższy budynek gospodarczy.</source>
       </segment>
     </unit>
     <unit id="gallery.heading">
@@ -1125,9 +1125,17 @@
         <source>Kod źródłowy strony</source>
       </segment>
     </unit>
+    <unit id="footer.aiImage">
+      <notes>
+        <note category="location">src/app/layout/site-footer.ts:79,84</note>
+      </notes>
+      <segment>
+        <source> Ilustracja pałacu na górze strony głównej została wygenerowana z użyciem sztucznej inteligencji (AI) na podstawie <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/&quot; fragment=&quot;galeria&quot;&gt;" dispEnd="&lt;/a&gt;">dawnej ryciny z naszej galerii</pc>. </source>
+      </segment>
+    </unit>
     <unit id="footer.credit">
       <notes>
-        <note category="location">src/app/layout/site-footer.ts:79,81</note>
+        <note category="location">src/app/layout/site-footer.ts:85,87</note>
       </notes>
       <segment>
         <source> Projekt i wykonanie: <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a href=&quot;https://github.com/adriankulik&quot;&gt;" dispEnd="&lt;/a&gt;">Adrian Kulik</pc></source>

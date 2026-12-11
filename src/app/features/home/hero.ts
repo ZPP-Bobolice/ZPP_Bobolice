@@ -17,7 +17,7 @@ import { SITE } from '../../core/site';
         fill
         priority
         i18n-alt="@@hero.alt"
-        alt="Barwna ilustracja: pałac z czerwonym dachem i zieloną wieżyczką z zegarem, widziany z ogrodu. Na pierwszym planie rabaty kwiatowe i piaszczysta ścieżka, po bokach duże drzewa, po lewej niższy budynek gospodarczy."
+        alt="Ilustracja wygenerowana z użyciem AI na podstawie dawnej ryciny: pałac z czerwonym dachem i zieloną wieżyczką z zegarem, widziany z ogrodu. Na pierwszym planie rabaty kwiatowe i piaszczysta ścieżka, po bokach duże drzewa, po lewej niższy budynek gospodarczy."
       />
     </div>
   `,

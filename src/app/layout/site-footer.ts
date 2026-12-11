@@ -75,6 +75,12 @@ import { SITE } from '../core/site';
           </li>
         </ul>
 
+        <p class="ai-note" i18n="@@footer.aiImage">
+          Ilustracja pałacu na górze strony głównej została wygenerowana z użyciem sztucznej
+          inteligencji (AI) na podstawie
+          <a routerLink="/" fragment="galeria">dawnej ryciny z naszej galerii</a>.
+        </p>
+
         <p class="credit" i18n="@@footer.credit">
           Projekt i wykonanie: <a href="https://github.com/adriankulik">Adrian Kulik</a>
         </p>
@@ -149,6 +155,13 @@ import { SITE } from '../core/site';
       display: inline-flex;
       align-items: center;
       min-block-size: var(--target-min);
+    }
+    /* Disclosure that the top image is AI-generated: plain words, normal
+       reading size, not hidden in fine print. */
+    .ai-note {
+      margin: 0 0 var(--space-3);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
     }
     .credit {
       margin: 0;
