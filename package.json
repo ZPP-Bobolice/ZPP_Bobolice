@@ -1,7 +1,7 @@
 {
   "name": "zpp-bobolice",
   "version": "2.0.0",
-  "description": "Website of Fundacja Zesp\u00f3\u0142 Pa\u0142acowo-Parkowy w Bobolicach",
+  "description": "Website of Fundacja Zespół Pałacowo-Parkowy w Bobolicach",
   "private": true,
   "engines": {
     "node": ">=22.12.0"
@@ -35,6 +35,8 @@
     "@angular/ssr": "^22.3.1",
     "@fontsource-variable/roboto": "^5.3.1",
     "@fontsource/calistoga": "^5.3.1",
+    "@lucide/angular": "^1.89.0",
+    "lucide": "^1.89.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

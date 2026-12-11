@@ -76,7 +76,7 @@ import { SITE } from '../core/site';
         </ul>
 
         <p class="credit" i18n="@@footer.credit">
-          Projekt i wykonanie: <a href="https://github.com/Adikko">Adrian Kulik</a>
+          Projekt i wykonanie: <a href="https://github.com/adriankulik">Adrian Kulik</a>
         </p>
       </div>
     </footer>
