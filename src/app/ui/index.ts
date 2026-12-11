@@ -14,3 +14,4 @@ export { Page } from './page';
 export { Prose } from './prose';
 export { Section, type SectionLayout } from './section';
 export { SkipLink } from './skip-link';
+export { Splash } from './splash';

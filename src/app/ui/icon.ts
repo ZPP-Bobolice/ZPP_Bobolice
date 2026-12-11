@@ -3,6 +3,7 @@ import { LucideDynamicIcon, type LucideIconData } from '@lucide/angular';
 import {
   Archive,
   ArrowLeft,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Download,
@@ -35,6 +36,7 @@ const ICONS = {
   download: Download,
   mail: Mail,
   facebook: FACEBOOK,
+  'chevron-down': ChevronDown,
   'chevron-left': ChevronLeft,
   'chevron-right': ChevronRight,
   close: X,

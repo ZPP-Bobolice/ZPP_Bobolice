@@ -29,6 +29,9 @@
     --color-page: var(--zpp-teal-700);
     --color-surface: var(--zpp-teal-800); /* cards on the page */
     --color-header: var(--zpp-teal-900); /* navigation bar: 11.8:1 for white text and logo */
+    /* Translucent surface for controls over pictures. Even over pure white the
+       mix is dark enough for white text at 6.5:1. */
+    --color-glass: color-mix(in srgb, var(--zpp-teal-900) 80%, transparent);
     --color-text: var(--zpp-white); /* 6.33:1 on page, 8.77:1 on surface */
     --color-text-muted: var(--zpp-cyan-100); /* 5.14:1 on page */
     --color-link: var(--zpp-cyan-200); /* 5.26:1 on page */
@@ -91,21 +94,31 @@
     --radius-sm: 0.25rem;
     --radius-md: 0.5rem;
     --radius-pill: 999px;
+    --blur-glass: 0.5rem;
     --shadow-raised: 0 0.25rem 1rem color-mix(in srgb, var(--zpp-black) 25%, transparent);
 
     --z-header: 10;
     --z-menu: 20;
+    --z-splash: 30;
 
     /* ── Motion ───────────────────────────────────────────────────────── */
     --duration-fast: 150ms;
     --duration-normal: 300ms;
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* Splash screen (ui-splash): how the logo appears and the screen fades
+       away. It leaves 1 s after the page is ready (set in the component);
+       --splash-timeout is only the fallback when JavaScript does not run. */
+    --splash-reveal: 500ms;
+    --splash-fade: 500ms;
+    --splash-timeout: 8s;
   }
 
   @media (prefers-reduced-motion: reduce) {
     :root {
       --duration-fast: 0ms;
       --duration-normal: 0ms;
+      --splash-reveal: 0ms;
+      --splash-fade: 0ms;
     }
   }
 }
