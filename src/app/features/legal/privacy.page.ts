@@ -25,7 +25,7 @@ import { SITE } from '../../core/site';
             RODO). Podanie danych jest dobrowolne, ale niezbędne do kontaktu.
           </li>
           <li i18n="@@privacy.scope.logs">
-            Dane techniczne: dostawca hostingu (Cloudflare) automatycznie przetwarza adres IP i
+            Dane techniczne: dostawca hostingu (Netlify) automatycznie przetwarza adres IP i
             informacje o przeglądarce w logach serwera, w celu zapewnienia bezpieczeństwa i
             działania strony.
           </li>

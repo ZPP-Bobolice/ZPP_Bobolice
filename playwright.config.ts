@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * End-to-end and accessibility tests against the production build, served
- * the way Cloudflare Pages serves it (scripts/serve-dist.mjs).
+ * the way Netlify serves it (scripts/serve-dist.mjs).
  * Run `npm run build` first; CI does this automatically.
  */
 const port = 4300;

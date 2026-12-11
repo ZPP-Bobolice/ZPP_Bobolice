@@ -1,5 +1,5 @@
 // Minimal static server for the production build, used by the end-to-end and
-// accessibility tests. Mirrors Cloudflare Pages: /path → /path/index.html,
+// accessibility tests. Mirrors Netlify: /path → /path/index.html,
 // unknown paths → /404.html with status 404, and the global (/*) headers from
 // _headers are applied so CSP violations surface in tests. Not for production.
 import { createServer } from 'node:http';
@@ -20,7 +20,7 @@ const types = {
   '.txt': 'text/plain',
 };
 
-/** Headers declared for `/*` in Cloudflare's _headers file. */
+/** Headers declared for `/*` in the _headers file. */
 async function globalHeaders() {
   const text = await readFile(join(root, '_headers'), 'utf8').catch(() => '');
   const block = /^\/\*\n((?:[ \t]+.+\n?)+)/m.exec(text)?.[1] ?? '';

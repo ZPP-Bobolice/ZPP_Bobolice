@@ -1,10 +1,10 @@
 # ZPP Bobolice
 
 Strona internetowa **Fundacji Zespół Pałacowo-Parkowy w Bobolicach**.
-Website of the Bobolice Palace and Park Foundation: <https://zpp-bobolice.pages.dev>.
+Website of the Bobolice Palace and Park Foundation: <https://zpp-bobolice.netlify.app>.
 
 A static, prerendered, accessible (WCAG 2.2 AA) site built with **Angular 22**
-and hosted on **Cloudflare Pages**.
+and hosted on **Netlify**.
 
 - [Quick start](#quick-start)
 - [Adding an annual report](#adding-an-annual-report)
@@ -32,7 +32,7 @@ npm start              # dev server on http://localhost:4200
 | `npm run images`         | Regenerate responsive WebP images and `image-manifest.ts`             |
 | `npm run i18n:extract`   | Update `src/locale/messages.xlf` after changing any text              |
 | `npm run reports:verify` | Check `data/reports/reports.json` against the PDF files               |
-| `npm run serve:dist`     | Serve the production build locally, as Cloudflare Pages would         |
+| `npm run serve:dist`     | Serve the production build locally, as Netlify would                  |
 
 ## Adding an annual report
 
@@ -161,12 +161,15 @@ every PDF a permanent, versioned address on GitHub, independent of the
 website's hosting and domain. Links in old e-mails and grant applications
 keep working, and a checksum in CI makes silent replacement visible.
 
-**Cloudflare Pages with CI deployment.** Free hosting with a global CDN,
-HTTPS, custom headers and redirects. Deployment happens from GitHub Actions
-only after linting, tests and accessibility checks pass, and every pull
-request gets its own preview URL to review changes before they go live. Old
-URLs (`index.htm`, the old report file names) redirect permanently. See
-[docs/deployment.md](docs/deployment.md).
+**Netlify, with CI as the gatekeeper.** Free static hosting with a global
+CDN, HTTPS, custom headers and redirects. Netlify builds every pull request
+into its own preview URL, so changes can be seen before they go live, and
+publishes `master` to production. GitHub Actions runs lint, unit, build and
+accessibility tests on the same commits; protect `master` so a pull request
+can only be merged when they pass. All build settings live in
+[`netlify.toml`](netlify.toml), not in the Netlify dashboard, so they are
+reviewed like code. Old URLs (`index.htm`, the old report file names)
+redirect permanently. See [docs/deployment.md](docs/deployment.md).
 
 **A strict Content-Security-Policy.** The site tells browsers to run only its
 own scripts. The few inline scripts Angular generates are allowed by
@@ -184,7 +187,7 @@ written description for people who cannot see it.
 data/reports/          Annual report PDFs + reports.json (see "Adding an annual report")
 docs/                  Design system, content editing and deployment guides
 e2e/                   Playwright end-to-end and accessibility tests
-public/                Copied as-is: favicon, robots.txt, Cloudflare _headers/_redirects
+public/                Copied as-is: favicon, robots.txt, Netlify _headers/_redirects
 scripts/               Image pipeline, report verification, post-build, local static server
 src/
   images/              Original photos and graphics (renditions are generated)
@@ -202,7 +205,7 @@ src/
 
 - [Editing content](docs/content.md): gallery photos, texts, contact details and translations
 - [Design system](docs/design-system.md): tokens, components, accessibility checklist
-- [Deployment](docs/deployment.md): Cloudflare Pages setup, CI, custom domain
+- [Deployment](docs/deployment.md): Netlify setup, CI, custom domain
 
 The previous jQuery/Galleria site (including the Potree 3D point-cloud viewer
 and its data) is preserved at the git tag

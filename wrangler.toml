@@ -1,5 +1,0 @@
-# Cloudflare Pages project configuration (used by `wrangler pages deploy` and
-# `npm run preview:cf`). See docs/deployment.md.
-name = "zpp-bobolice"
-pages_build_output_dir = "dist/zpp-bobolice/browser"
-compatibility_date = "2026-12-01"

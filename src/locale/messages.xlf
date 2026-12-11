@@ -856,7 +856,7 @@
         <note category="location">src/app/features/legal/privacy.page.ts:28,30</note>
       </notes>
       <segment>
-        <source> Dane techniczne: dostawca hostingu (Cloudflare) automatycznie przetwarza adres IP i informacje o przeglądarce w logach serwera, w celu zapewnienia bezpieczeństwa i działania strony. </source>
+        <source> Dane techniczne: dostawca hostingu (Netlify) automatycznie przetwarza adres IP i informacje o przeglądarce w logach serwera, w celu zapewnienia bezpieczeństwa i działania strony. </source>
       </segment>
     </unit>
     <unit id="privacy.cookies.heading">

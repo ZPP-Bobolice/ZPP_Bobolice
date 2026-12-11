@@ -1,44 +1,56 @@
-# Deployment (Cloudflare Pages)
+# Deployment (Netlify)
 
-The site is a static build (`dist/zpp-bobolice/browser`) deployed to
-Cloudflare Pages by GitHub Actions ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)):
+The site is a static, prerendered build (`dist/zpp-bobolice/browser`) hosted
+on Netlify through its GitHub integration:
 
-- every pull request from this repository gets a **preview** deployment
-  (`https://<branch>.zpp-bobolice.pages.dev`), linked from the PR's
-  "Deployments" section;
-- every push to `master` deploys to **production**
-  (`https://zpp-bobolice.pages.dev`).
+- every pull request gets a **Deploy Preview**
+  (`https://deploy-preview-<number>--zpp-bobolice.netlify.app`), linked from
+  the PR's checks;
+- every push to `master` is published to **production**
+  (<https://zpp-bobolice.netlify.app>).
 
-Deployment only runs after lint, unit, build and accessibility tests pass.
+Netlify builds the site itself. GitHub Actions
+([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) runs lint, unit
+tests, the build and the end-to-end/accessibility tests on the same commits
+but does not deploy.
 
-## One-time setup
+## Build settings
 
-1. **Create the Pages project** (Cloudflare dashboard → Workers & Pages →
-   Create → Pages → _Direct Upload_, name it `zpp-bobolice`), or from a
-   terminal:
-   ```sh
-   npx wrangler pages project create zpp-bobolice --production-branch master
-   ```
-   Use direct upload, not Cloudflare's Git integration, so the build runs in
-   CI where the tests are.
-2. **Create an API token**: My Profile → API Tokens → Create Token →
-   _Custom token_ with permission **Account → Cloudflare Pages → Edit**.
-3. **Add repository secrets** (GitHub → Settings → Secrets and variables →
-   Actions):
-   - `CLOUDFLARE_API_TOKEN` – the token above
-   - `CLOUDFLARE_ACCOUNT_ID` – shown in the dashboard sidebar
-4. Optional: in GitHub → Settings → Environments, add protection rules to
-   `production`.
-5. **Retire GitHub Pages** (Settings → Pages → Source: _None_) once the new
-   site is live; the repository root no longer contains a website.
+All settings are in [`netlify.toml`](../netlify.toml), so they are versioned
+and reviewed like code. Leave the fields in the Netlify UI (Site configuration
+→ Build & deploy) empty or identical to this table:
+
+| Setting           | Value                       |
+| ----------------- | --------------------------- |
+| Build command     | `npm run build`             |
+| Publish directory | `dist/zpp-bobolice/browser` |
+| Node.js version   | 22                          |
+
+- Use `npm run build`, not a bare `ng build`: the script also generates the
+  images, the `404.html` page and the CSP hashes.
+- Netlify's automatic Angular plugin **fails the build** if the publish
+  directory is anything else (for example `/`, left over from the old static
+  site).
+
+## Recommended one-time setup
+
+1. **Protect `master`** (GitHub → Settings → Branches or Rules): require the
+   **Lint, test & build** check to pass before merging. Netlify publishes
+   whatever lands on `master`, so this is what keeps a failing build or an
+   accessibility regression off the live site.
+2. **Retire GitHub Pages** (Settings → Pages → Source: _None_); the
+   repository root no longer contains a website.
+3. Optional: in Netlify, turn on deploy notifications (Site configuration →
+   Notifications) so failed production deploys are e-mailed.
 
 ## Custom domain
 
-Add it in the Pages project → Custom domains, then update `SITE.url` in
-`src/app/core/site.ts`, the `og:image` URL in `src/index.html`, and
-`public/robots.txt` and `public/sitemap.xml`.
+Add it in Netlify (Domain management → Add a domain), then update
+`SITE.url` in `src/app/core/site.ts`, the `og:image` URL in `src/index.html`,
+and `public/robots.txt` and `public/sitemap.xml`. These must match the address
+people actually use, because search engines take canonical URLs from them.
 
-## What Cloudflare serves
+## What Netlify serves
 
 | File                | Purpose                                                               |
 | ------------------- | --------------------------------------------------------------------- |
@@ -48,42 +60,21 @@ Add it in the Pages project → Custom domains, then update `SITE.url` in
 
 The Content-Security-Policy allows no inline scripts except the exact ones
 Angular emits: `scripts/postbuild.mjs` hashes them into `_headers` on every
-build.
+build. After a deploy, the Netlify checks "Header rules" and "Redirect rules"
+on the pull request show how many rules were applied.
+
+The `_headers` and `_redirects` formats are also understood by Cloudflare
+Pages, so moving hosts later needs no changes to these files.
 
 ## Local preview
 
 ```sh
 npm run build && npm run serve:dist     # http://localhost:4300
-# or with Cloudflare's runtime (applies _headers/_redirects exactly):
-npx wrangler pages dev dist/zpp-bobolice/browser
+# or with Netlify's own runtime (applies _headers/_redirects exactly):
+npx netlify-cli serve
 ```
 
-## Hosting through the host's own Git integration (Netlify, Cloudflare)
-
-Instead of deploying from GitHub Actions, you can connect the repository
-directly in Netlify or Cloudflare Pages. Pick **one** deployment path per
-site; running both against the same project causes confusing double deploys.
-
-The build is the same everywhere:
-
-| Setting           | Value                       |
-| ----------------- | --------------------------- |
-| Build command     | `npm run build`             |
-| Publish directory | `dist/zpp-bobolice/browser` |
-| Node.js version   | 22 (read from `.nvmrc`)     |
-
-- **Netlify** reads [`netlify.toml`](../netlify.toml), so nothing needs to be
-  set in its UI. Leave the UI fields empty or identical to the table.
-  Netlify's automatic Angular plugin **fails the build** if the publish
-  directory is anything else (for example `/` left over from the old static
-  site). Use `npm run build`, not a bare `ng build`: the script also
-  generates the images, the `404.html` page and the CSP hashes.
-  `_headers` and `_redirects` work on Netlify unchanged.
-- **Cloudflare Pages** takes the build command and output directory from the
-  dashboard (Settings → Builds); `wrangler.toml` only supplies the output
-  directory.
-
-### Dependency updates fail to install
+## Dependency updates fail to install
 
 Angular supports exactly one TypeScript minor version at a time (see
 `typescript` in the peer dependencies of `@angular/build`). Dependabot is told

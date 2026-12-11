@@ -1,5 +1,5 @@
-# Cloudflare Pages redirects: keep every URL of the previous site working.
-# https://developers.cloudflare.com/pages/configuration/redirects/
+# Netlify redirects: keep every URL of the previous site working.
+# https://docs.netlify.com/manage/routing/redirects/overview/
 
 /index.htm                    /                          301
 /example.htm                  /#sprawozdania             301

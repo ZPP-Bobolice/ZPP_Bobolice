@@ -1,6 +1,6 @@
-// Finalises the static build for Cloudflare Pages:
+// Finalises the static build for Netlify:
 //
-// 1. Publishes the prerendered not-found page as /404.html, which Pages serves
+// 1. Publishes the prerendered not-found page as /404.html, which Netlify serves
 //    with a 404 status for unknown URLs.
 // 2. Fills the Content-Security-Policy in _headers with the SHA-256 hashes of
 //    every inline <script> Angular emitted, so `script-src` needs neither
