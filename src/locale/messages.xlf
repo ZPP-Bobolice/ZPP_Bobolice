@@ -446,7 +446,7 @@
     </unit>
     <unit id="gallery.heading">
       <notes>
-        <note category="location">src/app/features/home/home.page.ts:23</note>
+        <note category="location">src/app/features/home/home.page.ts:24</note>
       </notes>
       <segment>
         <source>Galeria</source>
@@ -454,7 +454,7 @@
     </unit>
     <unit id="gallery.label">
       <notes>
-        <note category="location">src/app/features/home/home.page.ts:27,28</note>
+        <note category="location">src/app/features/home/home.page.ts:28,29</note>
       </notes>
       <segment>
         <source>Zdjęcia pałacu i parku</source>

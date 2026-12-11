@@ -16,6 +16,38 @@ test.describe('home page', () => {
     );
   });
 
+  test('the palace stays pinned while the sections scroll over it', async ({ page }) => {
+    const hero = page.locator('app-hero');
+    const mission = page.locator('#misja');
+    const viewport = page.viewportSize()!;
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    const missionStart = (await mission.boundingBox())!.y;
+
+    await page.evaluate(
+      (y) => window.scrollTo({ top: y, behavior: 'instant' }),
+      viewport.height / 2,
+    );
+    await expect.poll(async () => Math.round((await hero.boundingBox())!.y)).toBe(0);
+    const missionNow = (await mission.boundingBox())!.y;
+    expect(missionNow).toBeLessThan(missionStart - viewport.height / 2 + 2); // moved with the page
+    // The page background covers the pinned picture: what is at the point
+    // where the section starts belongs to the content layer, not the hero.
+    const topmost = await page.evaluate(
+      (y) => document.elementFromPoint(window.innerWidth / 2, y + 40)?.closest('app-hero') !== null,
+      missionNow,
+    );
+    expect(topmost).toBe(false);
+  });
+
+  test('the palace scrolls normally when reduced motion is requested', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
+    await expect
+      .poll(async () => Math.round((await page.locator('app-hero').boundingBox())!.y))
+      .toBe(-300);
+  });
+
   test('skip link moves focus to the main content', async ({ page }) => {
     await page.keyboard.press('Tab');
     const skip = page.getByRole('link', { name: 'Przejdź do treści' });

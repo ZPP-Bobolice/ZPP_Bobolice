@@ -97,6 +97,11 @@ Built in and enforced:
   "Zdjęcie N z M", no auto-rotation, swipe support; lightbox via CDK Dialog
   (focus trap, Escape, focus restore).
 - Every image has a written description; download links state format and size.
+- The home page's palace picture stays pinned while the sections scroll over
+  it (as on the original site). It is a CSS-only effect (`position: sticky`,
+  no scroll listeners) that switches itself off when the user prefers reduced
+  motion and on very short viewports such as 400% zoom, where an ordinary
+  scrolling page is used instead.
 - Content reflows at 320 px / 400% zoom without horizontal scrolling and
   survives the WCAG 1.4.12 text-spacing overrides.
 - In forced colours the white logo keeps its teal backdrop and the current

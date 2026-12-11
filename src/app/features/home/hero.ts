@@ -23,6 +23,20 @@ import { SITE } from '../../core/site';
     </div>
   `,
   styles: `
+    :host {
+      display: block;
+    }
+    /* The palace stays put while the page scrolls over it (like the original
+       site). Pinning only makes sense when the whole picture fits on screen,
+       so it is skipped on very short viewports (e.g. 400% zoom), and it is
+       skipped for people who ask for less motion, who get an ordinary
+       scrolling page. HomePage supplies the opaque layer that slides over. */
+    @media (min-height: 30rem) and (prefers-reduced-motion: no-preference) {
+      :host {
+        position: sticky;
+        inset-block-start: 0;
+      }
+    }
     .hero {
       display: flex;
       align-items: flex-end;
