@@ -52,7 +52,7 @@
     </unit>
     <unit id="app.skipToContent">
       <notes>
-        <note category="location">src/app/app.ts:12,13</note>
+        <note category="location">src/app/app.ts:24,25</note>
       </notes>
       <segment>
         <source>Przejdź do treści</source>
@@ -444,9 +444,17 @@
         <source>Ilustracja wygenerowana z użyciem AI na podstawie dawnej ryciny: pałac z czerwonym dachem i zieloną wieżyczką z zegarem, widziany z ogrodu. Na pierwszym planie rabaty kwiatowe i piaszczysta ścieżka, po bokach duże drzewa, po lewej niższy budynek gospodarczy.</source>
       </segment>
     </unit>
+    <unit id="hero.more">
+      <notes>
+        <note category="location">src/app/features/home/home.page.ts:34,36</note>
+      </notes>
+      <segment>
+        <source>Pokaż więcej<pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;visually-hidden&quot;&gt;" dispEnd="&lt;/span&gt;"> o misji fundacji</pc></source>
+      </segment>
+    </unit>
     <unit id="gallery.heading">
       <notes>
-        <note category="location">src/app/features/home/home.page.ts:24</note>
+        <note category="location">src/app/features/home/home.page.ts:45</note>
       </notes>
       <segment>
         <source>Galeria</source>
@@ -454,7 +462,7 @@
     </unit>
     <unit id="gallery.label">
       <notes>
-        <note category="location">src/app/features/home/home.page.ts:28,29</note>
+        <note category="location">src/app/features/home/home.page.ts:49,50</note>
       </notes>
       <segment>
         <source>Zdjęcia pałacu i parku</source>

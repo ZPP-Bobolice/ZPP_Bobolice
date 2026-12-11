@@ -209,3 +209,84 @@ test.describe('AI-generated image disclosure', () => {
     );
   });
 });
+
+test.describe('splash screen', () => {
+  test('is in the prerendered page, hidden from assistive technology', async ({ request }) => {
+    const html = await (await request.get('/')).text();
+    expect(html).toMatch(/<ui-splash[^>]*aria-hidden="true"/);
+  });
+
+  test('shows the logo until the page has loaded, plus about a second', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    const splash = page.locator('ui-splash');
+    await expect(splash.locator('img')).toHaveAttribute('alt', '');
+    // Still there right after the load event: the logo gets its extra second.
+    await page.waitForTimeout(400);
+    await expect(splash).toBeVisible();
+    await expect(splash).toBeHidden({ timeout: 3000 });
+  });
+
+  test('any key press dismisses it at once, so focus is never hidden', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('link', { name: 'Przejdź do treści' })).toBeFocused();
+    await expect(page.locator('ui-splash')).toBeHidden({ timeout: 800 });
+  });
+
+  test('never blocks clicks while it is showing', async ({ page }) => {
+    await page.goto('/');
+    const toggle = page.getByRole('button', { name: 'Menu' });
+    await toggle.click({ timeout: 500 });
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  test('appears without animation when reduced motion is requested', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/', { waitUntil: 'load' });
+    const animation = await page
+      .locator('ui-splash .ui-splash__content')
+      .evaluate((el) => getComputedStyle(el).animationName);
+    expect(animation).toBe('none');
+    await expect(page.locator('ui-splash')).toBeHidden({ timeout: 3000 });
+  });
+});
+
+test.describe('"Pokaż więcej" button', () => {
+  test('sits at the bottom of the picture and leads to the mission', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    await expect(page.locator('ui-splash')).toBeHidden({ timeout: 3000 });
+    const more = page.getByRole('link', { name: 'Pokaż więcej o misji fundacji' });
+    const box = (await more.boundingBox())!;
+    const hero = (await page.locator('app-hero').boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(hero.y + hero.height);
+    expect(box.y).toBeGreaterThan(hero.y + hero.height / 2);
+    expect(Math.abs(box.x + box.width / 2 - page.viewportSize()!.width / 2)).toBeLessThan(2);
+
+    await more.click();
+    await expect(page).toHaveURL(/#misja$/);
+    await expect(page.locator('#misja')).toBeFocused();
+    await expect(page.locator('#misja h2')).toBeInViewport();
+  });
+
+  test('keeps text contrast even over the lightest part of the picture', async ({ page }) => {
+    await page.goto('/');
+    const ratio = await page
+      .getByRole('link', { name: 'Pokaż więcej o misji fundacji' })
+      .evaluate((el) => {
+        const style = getComputedStyle(el);
+        const nums = (css: string) => css.match(/[\d.]+/g)!.map(Number);
+        const channel = (v: number) => {
+          const c = v / 255;
+          return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        };
+        const lum = ([r, g, b]: number[]) =>
+          0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+        // Worst case: the translucent background composited over pure white.
+        const [r, g, b, a = 1] = nums(style.backgroundColor);
+        const over = [r, g, b].map((c) => c * a + 255 * (1 - a));
+        const [hi, lo] = [lum(nums(style.color)), lum(over)].sort((x, y) => y - x);
+        return (hi + 0.05) / (lo + 0.05);
+      });
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+  });
+});

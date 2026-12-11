@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'icon';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'icon' | 'glass';
 
 /**
  * Styles a native `<a>` or `<button>`; semantics and keyboard behaviour stay
@@ -70,6 +70,17 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'icon';
     :host(.ui-button--ghost:hover),
     :host(.ui-button--icon:hover) {
       background: var(--button-bg-hover, color-mix(in srgb, currentColor 15%, transparent));
+    }
+    /* For controls placed on a picture: translucent, blurred, light text. */
+    :host(.ui-button--glass) {
+      border-color: var(--color-border);
+      background: var(--color-glass);
+      color: var(--color-text);
+      backdrop-filter: blur(var(--blur-glass));
+      box-shadow: var(--shadow-raised);
+    }
+    :host(.ui-button--glass:hover) {
+      background: var(--color-header);
     }
     :host(.ui-button--icon) {
       padding: var(--space-2);

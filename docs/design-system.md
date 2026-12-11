@@ -47,16 +47,17 @@ The original menu used white text on cyan (1.4:1). It now uses
 Located in [`src/app/ui`](../src/app/ui) and imported only through the
 `@zpp/ui` path alias, so it can later become a standalone package.
 
-| Component      | Selector                            | Purpose                                                                |
-| -------------- | ----------------------------------- | ---------------------------------------------------------------------- |
-| `Button`       | `a[ui-button]`, `button[ui-button]` | Styles native links/buttons: `primary`, `secondary`, `ghost`, `icon`   |
-| `Section`      | `section[ui-section]`               | Page section with heading + `aria-labelledby`; `column`/`bleed` layout |
-| `Page`         | `ui-page`                           | Standalone page layout with the page's single `<h1>`                   |
-| `Card`         | `[ui-card]`                         | Raised surface                                                         |
-| `Prose`        | `[ui-prose]`                        | Long-form text formatting                                              |
-| `Icon`         | `ui-icon`                           | Lucide icons by name; decorative unless given a `label`                |
-| `SkipLink`     | `ui-skip-link`                      | "Przejdź do treści" bypass link                                        |
-| `FileSizePipe` | `fileSize`                          | Locale-aware sizes (`2,9 MB`)                                          |
+| Component      | Selector                            | Purpose                                                                                                                                                            |
+| -------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Button`       | `a[ui-button]`, `button[ui-button]` | Styles native links/buttons: `primary`, `secondary`, `ghost`, `icon`, `glass` (translucent, for controls on pictures)                                              |
+| `Section`      | `section[ui-section]`               | Page section with heading + `aria-labelledby`; `column`/`bleed` layout                                                                                             |
+| `Page`         | `ui-page`                           | Standalone page layout with the page's single `<h1>`                                                                                                               |
+| `Card`         | `[ui-card]`                         | Raised surface                                                                                                                                                     |
+| `Prose`        | `[ui-prose]`                        | Long-form text formatting                                                                                                                                          |
+| `Icon`         | `ui-icon`                           | Lucide icons by name; decorative unless given a `label`                                                                                                            |
+| `SkipLink`     | `ui-skip-link`                      | "Przejdź do treści" bypass link                                                                                                                                    |
+| `Splash`       | `ui-splash`                         | Logo screen until the page has loaded, plus `linger` ms (default 1 s); dismissed by any key, click or scroll; capped by `maxWait`; CSS fallback without JavaScript |
+| `FileSizePipe` | `fileSize`                          | Locale-aware sizes (`2,9 MB`)                                                                                                                                      |
 
 Conventions: standalone, `OnPush`, signal inputs, no business logic, no
 hard-coded colours. Components expose custom properties for theming instead of
