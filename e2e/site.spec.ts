@@ -20,6 +20,7 @@ test.describe('home page', () => {
     const hero = page.locator('app-hero');
     const mission = page.locator('#misja');
     const viewport = page.viewportSize()!;
+    const barHeight = (await page.locator('app-site-header').boundingBox())!.height;
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     const missionStart = (await mission.boundingBox())!.y;
 
@@ -27,7 +28,8 @@ test.describe('home page', () => {
       (y) => window.scrollTo({ top: y, behavior: 'instant' }),
       viewport.height / 2,
     );
-    await expect.poll(async () => Math.round((await hero.boundingBox())!.y)).toBe(0);
+    // Pinned just below the navigation bar.
+    await expect.poll(async () => Math.round((await hero.boundingBox())!.y)).toBe(barHeight);
     const missionNow = (await mission.boundingBox())!.y;
     expect(missionNow).toBeLessThan(missionStart - viewport.height / 2 + 2); // moved with the page
     // The page background covers the pinned picture: what is at the point
@@ -42,10 +44,11 @@ test.describe('home page', () => {
   test('the palace scrolls normally when reduced motion is requested', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
+    const barHeight = (await page.locator('app-site-header').boundingBox())!.height;
     await page.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
     await expect
       .poll(async () => Math.round((await page.locator('app-hero').boundingBox())!.y))
-      .toBe(-300);
+      .toBe(barHeight - 300);
   });
 
   test('skip link moves focus to the main content', async ({ page }) => {
@@ -81,12 +84,27 @@ test.describe('home page', () => {
     await expect(page.locator('#site-menu')).toBeHidden();
   });
 
-  test('menu button stays visible over the hero (non-text contrast)', async ({ page }) => {
-    const bg = await page
-      .getByRole('button', { name: 'Menu' })
-      .evaluate((el) => getComputedStyle(el).backgroundColor);
-    // A transparent button would leave a white icon on the bright cyan hero.
-    expect(bg).not.toBe('rgba(0, 0, 0, 0)');
+  test('menu icon and logo have strong contrast on the navigation bar (1.4.11)', async ({
+    page,
+  }) => {
+    const ratio = await page.evaluate(() => {
+      const channel = (v: number) => {
+        const c = v / 255;
+        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      };
+      const luminance = (css: string) => {
+        const [r, g, b] = css.match(/[\d.]+/g)!.map(Number);
+        return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+      };
+      const bar = document.querySelector('.header') as HTMLElement;
+      const icon = document.querySelector('.toggle') as HTMLElement;
+      const [a, b] = [
+        luminance(getComputedStyle(icon).color),
+        luminance(getComputedStyle(bar).backgroundColor),
+      ].sort((x, y) => y - x);
+      return (a + 0.05) / (b + 0.05);
+    });
+    expect(ratio).toBeGreaterThanOrEqual(7);
   });
 
   test('every report links to a local PDF and a permanent GitHub copy', async ({

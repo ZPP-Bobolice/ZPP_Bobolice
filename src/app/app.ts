@@ -17,6 +17,9 @@ import { SiteHeader } from './layout/site-header';
     <app-site-footer />
   `,
   styles: `
+    :host {
+      display: block;
+    }
     main:focus {
       outline: none;
     }

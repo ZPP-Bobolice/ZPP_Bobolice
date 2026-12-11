@@ -11,7 +11,22 @@
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scroll-padding-top: var(--space-6);
+    /* Anchors and focused elements must not end up under the sticky bar
+       (WCAG 2.4.11). */
+    scroll-padding-top: var(--sticky-offset);
+  }
+
+  :root {
+    /* Height of the sticky navigation bar, or 0 where it is not sticky: on
+       very short viewports (e.g. 400% zoom) a pinned bar would swallow the
+       screen, so it scrolls away like any other content. */
+    --sticky-offset: 0px;
+  }
+
+  @media (min-height: 30rem) {
+    :root {
+      --sticky-offset: var(--header-height);
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

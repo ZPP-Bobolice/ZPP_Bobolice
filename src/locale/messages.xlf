@@ -1151,7 +1151,7 @@
     </unit>
     <unit id="nav.logoAlt">
       <notes>
-        <note category="location">src/app/layout/site-header.ts:174</note>
+        <note category="location">src/app/layout/site-header.ts:177</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="name" disp="SITE.name"/> – strona główna</source>
@@ -1159,7 +1159,7 @@
     </unit>
     <unit id="nav.home">
       <notes>
-        <note category="location">src/app/layout/site-header.ts:176</note>
+        <note category="location">src/app/layout/site-header.ts:179</note>
       </notes>
       <segment>
         <source>Strona główna</source>
@@ -1167,7 +1167,7 @@
     </unit>
     <unit id="nav.mission">
       <notes>
-        <note category="location">src/app/layout/site-header.ts:177</note>
+        <note category="location">src/app/layout/site-header.ts:180</note>
       </notes>
       <segment>
         <source>Misja</source>
@@ -1175,7 +1175,7 @@
     </unit>
     <unit id="nav.gallery">
       <notes>
-        <note category="location">src/app/layout/site-header.ts:178</note>
+        <note category="location">src/app/layout/site-header.ts:181</note>
       </notes>
       <segment>
         <source>Galeria</source>
@@ -1183,7 +1183,7 @@
     </unit>
     <unit id="nav.reports">
       <notes>
-        <note category="location">src/app/layout/site-header.ts:179</note>
+        <note category="location">src/app/layout/site-header.ts:182</note>
       </notes>
       <segment>
         <source>Sprawozdania</source>
@@ -1191,7 +1191,7 @@
     </unit>
     <unit id="nav.contact">
       <notes>
-        <note category="location">src/app/layout/site-header.ts:180</note>
+        <note category="location">src/app/layout/site-header.ts:183</note>
       </notes>
       <segment>
         <source>Kontakt</source>

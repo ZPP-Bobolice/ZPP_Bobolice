@@ -20,6 +20,7 @@
     --zpp-cyan-100: #d4ecee;
     --zpp-teal-700: #146a6e; /* signature page colour */
     --zpp-teal-800: #0f5357;
+    --zpp-teal-900: #0a3e41;
     --zpp-teal-950: #06292b;
     --zpp-white: #ffffff;
     --zpp-black: #000000;
@@ -27,6 +28,7 @@
     /* ── Semantic: colour ─────────────────────────────────────────────── */
     --color-page: var(--zpp-teal-700);
     --color-surface: var(--zpp-teal-800); /* cards on the page */
+    --color-header: var(--zpp-teal-900); /* navigation bar: 11.8:1 for white text and logo */
     --color-text: var(--zpp-white); /* 6.33:1 on page, 8.77:1 on surface */
     --color-text-muted: var(--zpp-cyan-100); /* 5.14:1 on page */
     --color-link: var(--zpp-cyan-200); /* 5.26:1 on page */
@@ -77,9 +79,10 @@
     /* ── Layout ───────────────────────────────────────────────────────── */
     --layout-gutter: clamp(var(--space-4), 5vw, var(--space-7));
     /* Content column starts ~38% from the left on wide screens, as in the
-       original design, leaving room for the pinned logo. */
+       original design. */
     --layout-aside: clamp(0px, 38vw - 6rem, 30rem);
     --layout-content-max: 52rem;
+    --header-height: 5rem; /* sticky navigation bar */
     --breakpoint-wide: 64rem; /* documentation only: CSS can't read vars in @media */
 
     --target-min: 2.75rem; /* 44px minimum touch target (WCAG 2.5.5) */

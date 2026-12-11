@@ -19,7 +19,7 @@ interface NavLink {
 }
 
 /**
- * Pinned logo + menu button. The menu is a disclosure (button with
+ * Sticky navigation bar: logo on the left, menu button on the right. The menu is a disclosure (button with
  * aria-expanded controlling a list of links), not an ARIA menu, which is the
  * recommended pattern for site navigation. Escape, clicks outside and moving
  * focus out of the navigation close it, so the open panel never covers the
@@ -74,41 +74,40 @@ interface NavLink {
     </header>
   `,
   styles: `
-    .header {
-      position: absolute;
-      inset-block-start: 0;
-      inset-inline: 0;
+    /* Sticky only where there is room for it (see --sticky-offset in
+       base.css); otherwise the bar scrolls away with the page. */
+    :host {
+      position: relative;
       z-index: var(--z-header);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      padding: var(--space-6) var(--layout-gutter);
-      pointer-events: none;
+      display: block;
     }
-    .header > * {
-      pointer-events: auto;
-    }
-    @media (min-width: 64rem) {
-      /* Wide screens: logo and menu stay pinned in the margin, as before. */
-      .header {
-        position: fixed;
+    @media (min-height: 30rem) {
+      :host {
+        position: sticky;
+        inset-block-start: 0;
       }
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      block-size: var(--header-height);
+      padding-inline: var(--layout-gutter);
+      background: var(--color-header);
+      color: var(--color-text);
+      box-shadow: var(--shadow-raised);
     }
     .logo {
       display: block;
       border-radius: var(--radius-sm);
     }
     .logo img {
-      inline-size: clamp(9rem, 12vw, 13rem);
-    }
-    .nav {
-      position: relative;
+      display: block;
+      inline-size: auto;
+      block-size: 3.5rem;
     }
     .toggle {
-      /* A solid disc keeps the icon readable over the bright hero (1.4.11). */
-      --button-bg: var(--color-on-accent);
-      --button-fg: var(--color-text);
-      --button-bg-hover: var(--color-surface);
       --icon-size: 1.75rem;
       min-inline-size: 3rem;
       min-block-size: 3rem;
@@ -116,9 +115,10 @@ interface NavLink {
     .menu {
       position: absolute;
       inset-block-start: calc(100% + var(--space-2));
-      inset-inline-end: 0;
+      inset-inline-end: var(--layout-gutter);
       z-index: var(--z-menu);
       min-inline-size: 14rem;
+      max-inline-size: calc(100vw - 2 * var(--layout-gutter));
       padding: var(--space-3);
       border-radius: var(--radius-md);
       background: var(--color-accent);
@@ -156,6 +156,9 @@ interface NavLink {
       text-decoration: underline;
     }
     @media (forced-colors: active) {
+      .header {
+        border-block-end: 1px solid CanvasText;
+      }
       .menu {
         border: 1px solid CanvasText;
       }
@@ -163,8 +166,8 @@ interface NavLink {
          vanish, taking the home link with it. Keep it on the brand teal. */
       .logo {
         forced-color-adjust: none;
-        background: var(--color-page);
-        padding: var(--space-2);
+        background: var(--color-header);
+        padding: var(--space-1);
       }
     }
   `,

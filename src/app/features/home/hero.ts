@@ -34,15 +34,15 @@ import { SITE } from '../../core/site';
     @media (min-height: 30rem) and (prefers-reduced-motion: no-preference) {
       :host {
         position: sticky;
-        inset-block-start: 0;
+        inset-block-start: var(--sticky-offset); /* just below the nav bar */
       }
     }
     .hero {
       display: flex;
       align-items: flex-end;
       justify-content: flex-end;
-      min-block-size: 100svh;
-      padding-block-start: 8rem;
+      min-block-size: calc(100svh - var(--header-height));
+      padding-block-start: var(--space-5);
       overflow: hidden;
       background: var(--color-accent);
     }

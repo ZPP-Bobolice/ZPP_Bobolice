@@ -86,11 +86,16 @@ Built in and enforced:
 - Visible two-tone focus ring that works on every background; Windows High
   Contrast (`forced-colors`) supported.
 - Touch targets at least 44×44 px.
+- Navigation: a dark, sticky bar (`--color-header`, 11.8:1 against the white
+  logo and menu icon, so the icon needs no backing disc). Its height is the
+  `--header-height` token; anchors and focused elements are kept clear of it
+  with `scroll-padding-top` (`--sticky-offset`, WCAG 2.4.11). On very short
+  viewports such as 400% zoom the bar is not sticky, so it cannot swallow the
+  screen.
 - Menu: disclosure pattern (`aria-expanded`, Escape closes and returns focus;
   it also closes when focus leaves it, so it never covers the focused element).
 - Controls drawn over images or colour keep 3:1 contrast against what is
-  behind them (WCAG 1.4.11), e.g. the menu button is a dark disc on the cyan
-  hero.
+  behind them (WCAG 1.4.11), e.g. the gallery buttons sit on a dark scrim.
 - Link text starts with the visible label, so voice-control users can say what
   they see (WCAG 2.5.3); extra context for screen readers is appended.
 - Gallery: WAI-ARIA carousel pattern, native buttons, live region announcing
