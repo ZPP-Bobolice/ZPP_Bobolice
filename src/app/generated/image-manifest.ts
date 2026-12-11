@@ -29,7 +29,7 @@ export const IMAGE_MANIFEST = {
   'gallery/18': { width: 639, height: 479, widths: [320, 639] },
   'gallery/19': { width: 982, height: 632, widths: [320, 640, 960, 982] },
   'gallery/20': { width: 209, height: 231, widths: [209] },
-  'hero-rycina': { width: 780, height: 519, widths: [320, 640, 780] },
+  'hero-palac': { width: 1152, height: 885, widths: [320, 640, 960, 1152] },
   'logo': { width: 1191, height: 549, widths: [320, 640, 960, 1191] },
   'signature': { width: 682, height: 140, widths: [320, 640, 682] },
 } as const satisfies Record<string, ImageMeta>;

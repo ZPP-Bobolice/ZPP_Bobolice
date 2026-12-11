@@ -186,3 +186,26 @@ test('unknown URLs return the 404 page', async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nie znaleziono strony');
 });
+
+test.describe('AI-generated image disclosure', () => {
+  for (const path of ['/', '/deklaracja-dostepnosci']) {
+    test(`footer says the top image was generated with AI on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const note = page
+        .locator('footer')
+        .getByText(/wygenerowana z użyciem sztucznej inteligencji/);
+      await expect(note).toBeVisible();
+      await expect(
+        note.getByRole('link', { name: 'dawnej ryciny z naszej galerii' }),
+      ).toHaveAttribute('href', /#galeria$/);
+    });
+  }
+
+  test('the top image itself is described as AI-generated', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('app-hero img')).toHaveAttribute(
+      'alt',
+      /^Ilustracja wygenerowana z użyciem AI/,
+    );
+  });
+});

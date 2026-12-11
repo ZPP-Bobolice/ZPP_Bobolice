@@ -110,6 +110,11 @@ In a sandbox without a Playwright browser, set
   `npm run verify` (`npm run reports:verify -- --fix` fills in size, pages and
   checksum for committed PDFs). Never edit a published report's PDF in place:
   add a new file and a new tag.
+- **AI-generated or AI-edited images must be disclosed**, in words a visitor
+  understands: start the alt text with it ("Ilustracja wygenerowana z użyciem
+  AI …") and add a line to the footer note (`@@footer.aiImage` in
+  `src/app/layout/site-footer.ts`) saying which picture it is. Never describe
+  such an image as a historical original.
 - **Images:** keep originals in `src/images`; WebP renditions are generated
   into `.generated/` (git-ignored). `src/app/generated/image-manifest.ts` is
   generated and committed: run `npm run images` after adding or changing an
