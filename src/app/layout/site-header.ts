@@ -152,9 +152,11 @@ interface NavLink {
       font-weight: 600;
       text-decoration: none;
     }
-    a:not(.logo):hover {
-      background: color-mix(in srgb, var(--color-text) 15%, transparent);
-      text-decoration: underline;
+    @media (hover: hover) {
+      a:not(.logo):hover {
+        background: color-mix(in srgb, var(--color-text) 15%, transparent);
+        text-decoration: underline;
+      }
     }
     @media (forced-colors: active) {
       .header {

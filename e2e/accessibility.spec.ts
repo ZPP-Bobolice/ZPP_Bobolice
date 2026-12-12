@@ -150,6 +150,25 @@ test.describe('sticky navigation bar', () => {
       .toBeGreaterThanOrEqual(bottom - 1);
   });
 
+  test('the menu button does not stay highlighted after opening and closing', async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    await expect(page.locator('ui-splash')).toBeHidden({ timeout: 3000 });
+    const toggle = page.getByRole('button', { name: 'Menu' });
+    // On a phone this is a tap, which is what leaves :hover stuck.
+    for (let i = 0; i < 2; i++) {
+      if (isMobile) await toggle.tap();
+      else await toggle.click();
+    }
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    if (!isMobile) await page.mouse.move(400, 300); // pointer leaves the button
+    await expect
+      .poll(() => toggle.evaluate((el) => getComputedStyle(el).backgroundColor))
+      .toBe('rgba(0, 0, 0, 0)');
+  });
+
   test('the open menu panel hangs below the bar, inside the viewport', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Menu' }).click();

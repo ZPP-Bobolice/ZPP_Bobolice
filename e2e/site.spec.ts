@@ -268,6 +268,24 @@ test.describe('"Pokaż więcej" button', () => {
     await expect(page.locator('#misja h2')).toBeInViewport();
   });
 
+  test('scrolls so the "Misja" heading is visible below the navigation bar', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    await expect(page.locator('ui-splash')).toBeHidden({ timeout: 3000 });
+    await page.getByRole('link', { name: 'Pokaż więcej o misji fundacji' }).click();
+    await expect(page).toHaveURL(/#misja$/);
+    // Smooth scrolling: wait until the page stops moving.
+    await expect
+      .poll(async () => {
+        const first = await page.evaluate(() => scrollY);
+        await page.waitForTimeout(150);
+        return first === (await page.evaluate(() => scrollY));
+      })
+      .toBe(true);
+    const bar = (await page.locator('app-site-header').boundingBox())!;
+    const heading = (await page.locator('#misja h2').boundingBox())!;
+    expect(heading.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+  });
+
   test('keeps text contrast even over the lightest part of the picture', async ({ page }) => {
     // Measure what visitors see: after the splash, and after the colour
     // transitions that run once while the app starts have finished.

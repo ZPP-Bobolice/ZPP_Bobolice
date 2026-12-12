@@ -50,26 +50,15 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'icon' | 'glass'
       background: var(--color-accent);
       color: var(--color-on-accent);
     }
-    :host(.ui-button--primary:hover) {
-      background: var(--color-text);
-      color: var(--color-on-accent);
-    }
     :host(.ui-button--secondary) {
       border-color: currentColor;
       background: transparent;
       color: var(--color-link);
     }
-    :host(.ui-button--secondary:hover) {
-      color: var(--color-link-hover);
-    }
     :host(.ui-button--ghost),
     :host(.ui-button--icon) {
       background: var(--button-bg, transparent);
       color: var(--button-fg, inherit);
-    }
-    :host(.ui-button--ghost:hover),
-    :host(.ui-button--icon:hover) {
-      background: var(--button-bg-hover, color-mix(in srgb, currentColor 15%, transparent));
     }
     /* For controls placed on a picture: translucent, blurred, light text. */
     :host(.ui-button--glass) {
@@ -79,8 +68,23 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'icon' | 'glass'
       backdrop-filter: blur(var(--blur-glass));
       box-shadow: var(--shadow-raised);
     }
-    :host(.ui-button--glass:hover) {
-      background: var(--color-header);
+    /* Hover only where there is a real pointer: on touch screens :hover
+       sticks after a tap and would leave the button looking pressed. */
+    @media (hover: hover) {
+      :host(.ui-button--primary:hover) {
+        background: var(--color-text);
+        color: var(--color-on-accent);
+      }
+      :host(.ui-button--secondary:hover) {
+        color: var(--color-link-hover);
+      }
+      :host(.ui-button--ghost:hover),
+      :host(.ui-button--icon:hover) {
+        background: var(--button-bg-hover, color-mix(in srgb, currentColor 15%, transparent));
+      }
+      :host(.ui-button--glass:hover) {
+        background: var(--color-header);
+      }
     }
     :host(.ui-button--icon) {
       padding: var(--space-2);

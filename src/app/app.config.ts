@@ -3,6 +3,7 @@ import { provideClientHydration, withEventReplay } from '@angular/platform-brows
 import { TitleStrategy, provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideImageLoader } from './core/image-loader';
 import { provideRouteFocus } from './core/route-focus';
+import { provideScrollOffset } from './core/scroll-offset';
 import { SiteTitleStrategy } from './core/title-strategy';
 import { routes } from './app.routes';
 
@@ -16,6 +17,7 @@ export const appConfig: ApplicationConfig = {
     ),
     { provide: TitleStrategy, useClass: SiteTitleStrategy },
     provideRouteFocus(),
+    provideScrollOffset(),
     provideClientHydration(withEventReplay()),
     provideImageLoader(),
   ],
