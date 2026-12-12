@@ -31,7 +31,6 @@ export type SectionLayout = 'column' | 'bleed';
   styles: `
     :host {
       display: block;
-      scroll-margin-top: var(--space-4);
     }
     :host(.ui-section--column) {
       padding-block: var(--space-section);

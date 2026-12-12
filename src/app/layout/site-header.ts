@@ -53,7 +53,7 @@ interface NavLink {
           class="toggle"
           aria-controls="site-menu"
           [attr.aria-expanded]="open()"
-          (click)="open.set(!open())"
+          (click)="toggleMenu($event)"
         >
           <ui-icon [name]="open() ? 'close' : 'menu'" />
           <span class="visually-hidden" i18n="@@nav.toggle">Menu</span>
@@ -108,6 +108,10 @@ interface NavLink {
       block-size: 3.5rem;
     }
     .toggle {
+      /* The icon swaps between menu and close, which says enough; a lit-up
+         circle under a resting pointer (or a tap on touch screens) reads as a
+         button that is still pressed. Pressing and the focus ring still show. */
+      --button-bg-hover: transparent;
       --icon-size: 1.75rem;
       min-inline-size: 3rem;
       min-block-size: 3rem;
@@ -196,6 +200,17 @@ export class SiteHeader {
         takeUntilDestroyed(),
       )
       .subscribe(() => this.open.set(false));
+  }
+
+  /**
+   * Opens or closes the menu. After closing with a pointer the button is
+   * blurred so it does not keep a focused look; keyboard users (click events
+   * with `detail` 0) keep focus where they were.
+   */
+  protected toggleMenu(event: MouseEvent): void {
+    const next = !this.open();
+    this.open.set(next);
+    if (!next && event.detail > 0) (event.currentTarget as HTMLElement).blur();
   }
 
   protected closeAndRestoreFocus(): void {

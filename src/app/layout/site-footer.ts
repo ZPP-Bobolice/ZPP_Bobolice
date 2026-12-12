@@ -90,7 +90,6 @@ import { SITE } from '../core/site';
   styles: `
     .footer {
       padding: var(--space-section) var(--layout-gutter) var(--space-7);
-      scroll-margin-top: var(--space-4);
     }
     @media (min-width: 64rem) {
       .footer {

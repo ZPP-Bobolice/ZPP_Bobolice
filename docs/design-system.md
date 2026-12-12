@@ -90,7 +90,7 @@ Built in and enforced:
 - Navigation: a dark, sticky bar (`--color-header`, 11.8:1 against the white
   logo and menu icon, so the icon needs no backing disc). Its height is the
   `--header-height` token; anchors and focused elements are kept clear of it
-  with `scroll-padding-top` (`--sticky-offset`, WCAG 2.4.11). On very short
+  with `scroll-padding-top` (`--anchor-offset` = `--sticky-offset` + `--anchor-gap`, WCAG 2.4.11; the router reads the same value in `core/scroll-offset.ts`). On very short
   viewports such as 400% zoom the bar is not sticky, so it cannot swallow the
   screen.
 - Menu: disclosure pattern (`aria-expanded`, Escape closes and returns focus;

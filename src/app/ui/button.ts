@@ -86,6 +86,10 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'icon' | 'glass'
         background: var(--color-header);
       }
     }
+    :host(.ui-button--ghost:active),
+    :host(.ui-button--icon:active) {
+      background: var(--button-bg-active, color-mix(in srgb, currentColor 25%, transparent));
+    }
     :host(.ui-button--icon) {
       padding: var(--space-2);
       border-radius: var(--radius-pill);

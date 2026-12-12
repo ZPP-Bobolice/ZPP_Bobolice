@@ -12,8 +12,9 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     /* Anchors and focused elements must not end up under the sticky bar
-       (WCAG 2.4.11). */
-    scroll-padding-top: var(--sticky-offset);
+       (WCAG 2.4.11). The router's anchor scrolling reads this same value
+       (see core/scroll-offset.ts), so there is one place to tune it. */
+    scroll-padding-top: var(--anchor-offset);
   }
 
   :root {
@@ -21,6 +22,8 @@
        very short viewports (e.g. 400% zoom) a pinned bar would swallow the
        screen, so it scrolls away like any other content. */
     --sticky-offset: 0px;
+    /* Where a scroll target's top edge (or, for sections, its heading) stops. */
+    --anchor-offset: calc(var(--sticky-offset) + var(--anchor-gap));
   }
 
   @media (min-height: 30rem) {

@@ -281,9 +281,18 @@ test.describe('"Pokaż więcej" button', () => {
         return first === (await page.evaluate(() => scrollY));
       })
       .toBe(true);
+    // The heading stops --anchor-gap below the bar: visible, but not scrolled past.
+    const gap = await page.evaluate(() => {
+      const probe = document.createElement('div');
+      probe.style.blockSize = 'var(--anchor-gap)';
+      document.body.append(probe);
+      const px = probe.getBoundingClientRect().height;
+      probe.remove();
+      return px;
+    });
     const bar = (await page.locator('app-site-header').boundingBox())!;
     const heading = (await page.locator('#misja h2').boundingBox())!;
-    expect(heading.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+    expect(Math.abs(heading.y - (bar.y + bar.height + gap))).toBeLessThanOrEqual(2);
   });
 
   test('keeps text contrast even over the lightest part of the picture', async ({ page }) => {

@@ -78,6 +78,9 @@
     --space-8: 4rem;
     --space-9: 6rem;
     --space-section: clamp(var(--space-7), 8vw, var(--space-9));
+    /* Breathing room between the navigation bar and the heading an in-page
+       link scrolls to. */
+    --anchor-gap: var(--space-4);
 
     /* ── Layout ───────────────────────────────────────────────────────── */
     --layout-gutter: clamp(var(--space-4), 5vw, var(--space-7));

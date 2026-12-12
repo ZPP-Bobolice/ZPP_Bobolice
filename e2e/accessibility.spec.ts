@@ -163,7 +163,8 @@ test.describe('sticky navigation bar', () => {
       else await toggle.click();
     }
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    if (!isMobile) await page.mouse.move(400, 300); // pointer leaves the button
+    // The pointer is still resting on the button, and it is no longer focused.
+    await expect(toggle).not.toBeFocused();
     await expect
       .poll(() => toggle.evaluate((el) => getComputedStyle(el).backgroundColor))
       .toBe('rgba(0, 0, 0, 0)');
