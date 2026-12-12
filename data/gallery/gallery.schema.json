@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gallery photos",
+  "description": "Photos shown in the home-page gallery, in display order. See README.md › Updating the content.",
+  "type": "object",
+  "required": ["photos"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "photos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["file", "title", "alt"],
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "File name in data/gallery/photos: lowercase letters, digits and hyphens, .jpg or .png.",
+            "pattern": "^[a-z0-9][a-z0-9-]*\\.(jpg|jpeg|png)$"
+          },
+          "title": {
+            "type": "string",
+            "description": "Short visible caption, e.g. \"Wieża zegarowa pałacu\".",
+            "minLength": 1
+          },
+          "alt": {
+            "type": "string",
+            "description": "What the picture shows, for people who cannot see it. One or two sentences; longer than the title and different from it.",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "description": "Optional. When the photo was taken or the picture made, as free text: \"2019\", \"ok. 1910\", \"lato 2023\".",
+            "minLength": 1
+          },
+          "credit": {
+            "type": "string",
+            "description": "Optional. Author or source, shown after the caption: \"fot. Jan Kowalski\", \"zbiory Muzeum w Ząbkowicach Śląskich\".",
+            "minLength": 1
+          },
+          "aiGenerated": {
+            "type": "boolean",
+            "description": "Optional. true if the picture was generated or substantially edited with AI. The site then discloses it in the caption and the text alternative. Never present such a picture as a historical original."
+          },
+          "translations": {
+            "type": "object",
+            "description": "Optional. Texts for other languages, keyed by locale (e.g. \"en\"). Missing texts fall back to Polish.",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string", "minLength": 1 },
+                "alt": { "type": "string", "minLength": 1 },
+                "date": { "type": "string", "minLength": 1 },
+                "credit": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

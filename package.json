@@ -21,7 +21,8 @@
     "format": "prettier --write .",
     "i18n:extract": "ng extract-i18n",
     "reports:verify": "node scripts/verify-reports.mjs",
-    "verify": "npm run reports:verify && node scripts/build-images.mjs --check",
+    "gallery:verify": "node scripts/verify-gallery.mjs",
+    "verify": "npm run reports:verify && npm run gallery:verify && node scripts/build-images.mjs --check",
     "serve:dist": "node scripts/serve-dist.mjs"
   },
   "dependencies": {

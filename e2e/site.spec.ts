@@ -269,10 +269,14 @@ test.describe('"Pokaż więcej" button', () => {
   });
 
   test('keeps text contrast even over the lightest part of the picture', async ({ page }) => {
-    await page.goto('/');
+    // Measure what visitors see: after the splash, and after the colour
+    // transitions that run once while the app starts have finished.
+    await page.goto('/', { waitUntil: 'load' });
+    await expect(page.locator('ui-splash')).toBeHidden({ timeout: 3000 });
     const ratio = await page
       .getByRole('link', { name: 'Pokaż więcej o misji fundacji' })
-      .evaluate((el) => {
+      .evaluate(async (el) => {
+        await Promise.all(el.getAnimations().map((animation) => animation.finished));
         const style = getComputedStyle(el);
         const nums = (css: string) => css.match(/[\d.]+/g)!.map(Number);
         const channel = (v: number) => {

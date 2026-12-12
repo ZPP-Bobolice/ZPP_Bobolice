@@ -1,0 +1,95 @@
+{
+  "$schema": "./gallery.schema.json",
+  "photos": [
+    {
+      "file": "03.jpg",
+      "title": "Wieża zegarowa pałacu",
+      "alt": "Wieża pałacu z zegarem i baniastym hełmem, widziana z dziedzińca na tle błękitnego nieba."
+    },
+    {
+      "file": "04.jpg",
+      "title": "Dawne napisy na ścianie",
+      "alt": "Fragment spękanego tynku z napisami wykonanymi zieloną farbą, wśród nich data 1914."
+    },
+    {
+      "file": "05.jpg",
+      "title": "Tarcza zegara",
+      "alt": "Drewniana tarcza zegara z rzymskimi cyframi i złoconymi wskazówkami."
+    },
+    {
+      "file": "06.jpg",
+      "title": "Park pałacowy latem",
+      "alt": "Rozłożyste drzewa liściaste i trawnik w parku pałacowym w słoneczny dzień."
+    },
+    {
+      "file": "07.jpg",
+      "title": "Figura w parku",
+      "alt": "Kamienna kolumna zwieńczona rzeźbą, stojąca pośród starych drzew w parku."
+    },
+    {
+      "file": "08.jpg",
+      "title": "Park jesienią",
+      "alt": "Park pałacowy jesienią – drzewa o pomarańczowych i czerwonych liściach, w tle mgła."
+    },
+    {
+      "file": "09.jpg",
+      "title": "Aleja starych drzew",
+      "alt": "Wąska ścieżka biegnąca aleją starych drzew o grubych, rozgałęzionych pniach."
+    },
+    {
+      "file": "10.jpg",
+      "title": "Dachy i wieża pałacu",
+      "alt": "Dachy pałacu kryte czerwoną dachówką i fragment jasnej wieży, widok z bliska."
+    },
+    {
+      "file": "11.jpg",
+      "title": "Pałac od strony drogi",
+      "alt": "Pałac z wieżą widziany zza kamiennego muru przy drodze, otoczony jesiennymi drzewami."
+    },
+    {
+      "file": "13.jpg",
+      "title": "Pałac na archiwalnej fotografii",
+      "alt": "Czarno-biała fotografia fasady pałacu z wieżą; na pierwszym planie dwie kamienne kolumny z figurami."
+    },
+    {
+      "file": "14.jpg",
+      "title": "Pocztówka „Schräbsdorf bei Frankenstein”",
+      "alt": "Archiwalna czarno-biała pocztówka z frontem pałacu i podjazdem, podpisana po niemiecku „Schräbsdorf bei Frankenstein – Schloß”."
+    },
+    {
+      "file": "15.jpg",
+      "title": "Pocztówka „Gruss aus Schräbsdorf” z 1899 r.",
+      "alt": "Kolorowa litografia pocztowa z widokami pałacu, zabudowań folwarku i kościoła oraz odręcznym pozdrowieniem w języku niemieckim."
+    },
+    {
+      "file": "16.jpg",
+      "title": "Pocztówka „Kaubitz – Schloß Schrebsdorf”",
+      "alt": "Kolorowa pocztówka z fasadą pałacu o trzech szczytach i czerwonym dachu."
+    },
+    {
+      "file": "17.jpg",
+      "title": "Rycina z widokiem pałacu i ogrodu",
+      "alt": "Kolorowa rycina: pałac z wieżą, zabudowania gospodarcze i ogród z kwitnącymi rabatami, w ramie z gałęzi drzew."
+    },
+    {
+      "file": "18.jpg",
+      "title": "Pocztówka „Schloss Schräbsdorf”",
+      "alt": "Czarno-biała pocztówka z pałacem widocznym zza drzew, podpisana „Schloss Schräbsdorf”."
+    },
+    {
+      "file": "19.jpg",
+      "title": "Zespół pałacowy z lotu ptaka",
+      "alt": "Barwna rycina z lotu ptaka przedstawiająca pałac, ogrody, zabudowania folwarku i okoliczne pola."
+    },
+    {
+      "file": "20.jpg",
+      "title": "Archiwalne zdjęcie pałacu",
+      "alt": "Mała, wyblakła fotografia pałacu z wieżą, podpisana „Schräbsdorf”."
+    },
+    {
+      "file": "02.jpg",
+      "title": "Europejskie Dni Dziedzictwa – pokaz dokumentacji cyfrowej",
+      "alt": "Stół w sali pałacu z dronem, laptopem, projektorem i skanerem; obok plansza Europejskich Dni Dziedzictwa."
+    }
+  ]
+}

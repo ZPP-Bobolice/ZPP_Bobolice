@@ -7,16 +7,16 @@ _why_ things are built this way; this file says _what to do_.
 
 ## Commands
 
-| Command                | When                                                           |
-| ---------------------- | -------------------------------------------------------------- |
-| `npm start`            | Dev server on <http://localhost:4200>                          |
-| `npm run lint`         | ESLint (incl. template accessibility rules) + Prettier check   |
-| `npm run format`       | Fix formatting                                                 |
-| `npm test`             | Unit tests (Vitest)                                            |
-| `npm run build`        | Production build; must be run before the e2e tests             |
-| `npm run test:e2e`     | Playwright + axe against the production build                  |
-| `npm run i18n:extract` | Refresh `src/locale/messages.xlf` after any text/template edit |
-| `npm run verify`       | Report manifest + generated-image manifest are consistent      |
+| Command                | When                                                              |
+| ---------------------- | ----------------------------------------------------------------- |
+| `npm start`            | Dev server on <http://localhost:4200>                             |
+| `npm run lint`         | ESLint (incl. template accessibility rules) + Prettier check      |
+| `npm run format`       | Fix formatting                                                    |
+| `npm test`             | Unit tests (Vitest)                                               |
+| `npm run build`        | Production build; must be run before the e2e tests                |
+| `npm run test:e2e`     | Playwright + axe against the production build                     |
+| `npm run i18n:extract` | Refresh `src/locale/messages.xlf` after any text/template edit    |
+| `npm run verify`       | Gallery + report data and generated-image manifest are consistent |
 
 Use `npm run build`, never a bare `ng build`: the script also generates the
 images, the `404.html` page and the Content-Security-Policy hashes.
@@ -103,23 +103,33 @@ In a sandbox without a Playwright browser, set
 - Legal texts (privacy policy, accessibility statement) are drafts for
   review by the foundation: do not state facts you cannot verify.
 
-## Content: reports and images
+## Content: gallery, reports and images
 
+- **Content edited by non-developers lives in `data/` as JSON**, documented in
+  [README.md](README.md#updating-the-content) and
+  [README.pl.md](README.pl.md#aktualizacja-treści). Keep both READMEs in
+  step: a change to one needs the same change in the other.
+- **Gallery:** photos in `data/gallery/photos`, captions and text
+  alternatives in `data/gallery/gallery.json` (schema next to it, checked by
+  `npm run verify`). Do not move gallery text back into templates or
+  `messages.xlf`; translations go into the entry's `translations` field.
 - **Reports:** the manifest is `data/reports/reports.json`; ways to add one
-  are in [README.md](README.md#adding-an-annual-report). After touching it run
+  are in [README.md](README.md#annual-reports). After touching it run
   `npm run verify` (`npm run reports:verify -- --fix` fills in size, pages and
   checksum for committed PDFs). Never edit a published report's PDF in place:
   add a new file and a new tag.
 - **AI-generated or AI-edited images must be disclosed**, in words a visitor
-  understands: start the alt text with it ("Ilustracja wygenerowana z użyciem
-  AI …") and add a line to the footer note (`@@footer.aiImage` in
-  `src/app/layout/site-footer.ts`) saying which picture it is. Never describe
-  such an image as a historical original.
-- **Images:** keep originals in `src/images`; WebP renditions are generated
-  into `.generated/` (git-ignored). `src/app/generated/image-manifest.ts` is
+  understands. In the gallery, set `"aiGenerated": true` on the photo (the
+  caption and alt text then say so). Anywhere else, start the alt text with
+  "Ilustracja wygenerowana z użyciem AI …" and add a line to the footer note
+  (`@@footer.aiImage` in `src/app/layout/site-footer.ts`) saying which picture
+  it is. Never describe such an image as a historical original.
+- **Images:** keep originals in `data/gallery/photos` (gallery) or
+  `src/images` (everything else); WebP renditions are generated into
+  `.generated/` (git-ignored). `src/app/generated/image-manifest.ts` is
   generated and committed: run `npm run images` after adding or changing an
-  image, and commit it. Write alt text in `gallery-items.ts` (or where the
-  image is used).
+  image, and commit it. Write alt text in `gallery.json` or where the image
+  is used.
 
 ## Security and hosting
 
