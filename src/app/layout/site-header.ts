@@ -121,7 +121,8 @@ interface NavLink {
       max-inline-size: calc(100vw - 2 * var(--layout-gutter));
       padding: var(--space-3);
       border-radius: var(--radius-md);
-      background: var(--color-accent);
+      border: 1px solid var(--color-border);
+      background: var(--color-header);
       box-shadow: var(--shadow-raised);
       transition:
         opacity var(--duration-normal) var(--ease-out),
@@ -147,12 +148,12 @@ interface NavLink {
       min-block-size: var(--target-min);
       padding-inline: var(--space-3);
       border-radius: var(--radius-sm);
-      color: var(--color-on-accent);
+      color: var(--color-text);
       font-weight: 600;
       text-decoration: none;
     }
     a:not(.logo):hover {
-      background: color-mix(in srgb, var(--color-on-accent) 12%, transparent);
+      background: color-mix(in srgb, var(--color-text) 15%, transparent);
       text-decoration: underline;
     }
     @media (forced-colors: active) {
