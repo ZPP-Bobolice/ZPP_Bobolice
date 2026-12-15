@@ -9,7 +9,7 @@ describe('REPORTS', () => {
 
   it('serves committed PDFs locally and links a copy pinned to an immutable tag', () => {
     for (const report of REPORTS.filter((r) => !r.externalHost)) {
-      expect(report.href).toMatch(/^\/sprawozdania\/[a-z0-9-]+\.pdf$/);
+      expect(report.href).toMatch(/^sprawozdania\/[a-z0-9-]+\.pdf$/);
       expect(report.archiveHref).toMatch(
         /^https:\/\/github\.com\/ZPP-Bobolice\/ZPP_Bobolice\/blob\/reports-\d{4}\/data\/reports\/[a-z0-9-]+\.pdf$/,
       );

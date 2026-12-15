@@ -8,7 +8,7 @@ const report: Report = {
   bytes: 3_162_021,
   pages: 6,
   accessibleText: false,
-  href: '/sprawozdania/2020-sprawozdanie-z-dzialalnosci.pdf',
+  href: 'sprawozdania/2020-sprawozdanie-z-dzialalnosci.pdf',
   archiveHref: 'https://github.com/ZPP-Bobolice/ZPP_Bobolice/blob/reports-2021/data/reports/x.pdf',
 };
 

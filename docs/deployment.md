@@ -38,10 +38,32 @@ and reviewed like code. Leave the fields in the Netlify UI (Site configuration
    **Lint, test & build** check to pass before merging. Netlify publishes
    whatever lands on `master`, so this is what keeps a failing build or an
    accessibility regression off the live site.
-2. **Retire GitHub Pages** (Settings → Pages → Source: _None_); the
-   repository root no longer contains a website.
+2. **Turn on GitHub Pages from Actions** (Settings → Pages → Build and
+   deployment → Source: _GitHub Actions_). See
+   [GitHub Pages copy](#github-pages-copy) below.
 3. Optional: in Netlify, turn on deploy notifications (Site configuration →
    Notifications) so failed production deploys are e-mailed.
+
+## GitHub Pages copy
+
+[`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml)
+also publishes the site to GitHub Pages at
+<https://zpp-bobolice.github.io/ZPP_Bobolice/>. Netlify remains production.
+
+- **When:** on every push to `master`, every 6 hours, on a
+  `design-system-updated` repository dispatch, and by hand (Actions → Deploy
+  to GitHub Pages → Run workflow).
+- **Design system:** the public `kmd-labs/design-system` repository is checked
+  out on each run into `.design-system/`, an ephemeral, git-ignored folder.
+  Nothing is committed back, so no bot account, token or sync pull request is
+  needed; the scheduled run picks up design-system changes.
+- **Sub-path:** the site is served under `/ZPP_Bobolice/`, so the workflow
+  builds with `--base-href /ZPP_Bobolice/`. Image and report URLs are relative
+  (`images/…`, `sprawozdania/…`) so they follow the base href on both hosts.
+- **Limits:** GitHub Pages ignores `_headers` and `_redirects`, so the copy has
+  no Content-Security-Policy or security headers and the old-URL 301s do not
+  apply. Canonical URLs and the sitemap still point to Netlify (`SITE.url`),
+  so search engines keep treating Netlify as the real site.
 
 ## Custom domain
 

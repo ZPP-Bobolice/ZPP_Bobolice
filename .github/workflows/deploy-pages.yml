@@ -1,0 +1,88 @@
+name: Deploy to GitHub Pages
+
+# Builds the prerendered site and publishes it to GitHub Pages at
+# https://<owner>.github.io/<repo>/. Netlify stays the production host
+# (see docs/deployment.md); this is an additional, GitHub-hosted copy.
+#
+# kmd-labs/design-system is public, so it is checked out with the default
+# token into an ephemeral, git-ignored folder (.design-system/). Nothing from
+# it is committed here: every run gets the latest `main`, and the scheduled run
+# picks up design-system changes without sync pull requests or a bot account.
+
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: '17 */6 * * *'
+  repository_dispatch:
+    types: [design-system-updated]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build for GitHub Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check out kmd-labs/design-system (ephemeral)
+        uses: actions/checkout@v7
+        with:
+          repository: kmd-labs/design-system
+          ref: main
+          path: .design-system
+          persist-credentials: false
+
+      - name: Record design-system revision
+        run: |
+          echo "Design system: kmd-labs/design-system@$(git -C .design-system rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      # Same steps as `npm run build` (images, ng build, 404.html + CSP hashes),
+      # spelled out because `npm run build -- --base-href` would hand the flag
+      # to postbuild.mjs instead of ng build. The base href makes every URL
+      # resolve under the repository's Pages path, e.g. /ZPP_Bobolice/.
+      - name: Build (prerendered static site)
+        env:
+          BASE_HREF: ${{ steps.pages.outputs.base_path }}/
+        run: |
+          npm run images
+          npx ng build --base-href "$BASE_HREF"
+          node scripts/postbuild.mjs
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/zpp-bobolice/browser
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
