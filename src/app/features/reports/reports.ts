@@ -41,8 +41,11 @@ export interface Report {
   readonly archiveHref?: string;
 }
 
-/** Public URL prefix of committed PDFs (see the `assets` entry in angular.json). */
-export const REPORTS_BASE_PATH = '/sprawozdania';
+/**
+ * URL prefix of committed PDFs (see the `assets` entry in angular.json).
+ * Relative, so it resolves against <base href> on any host path.
+ */
+export const REPORTS_BASE_PATH = 'sprawozdania';
 
 export function toReport(entry: ReportEntry, archive: ReportsManifest['archive']): Report {
   const { year, title, bytes, pages, accessibleText } = entry;

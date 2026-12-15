@@ -45,3 +45,6 @@ Thumbs.db
 .generated
 /playwright-report
 /test-results
+
+# Ephemeral checkout of kmd-labs/design-system (CI only, never committed)
+/.design-system
