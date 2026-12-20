@@ -5,12 +5,12 @@
 Website of the **Fundacja Zespół Pałacowo-Parkowy w Bobolicach** (Bobolice
 Palace and Park Foundation), a non-profit that works to restore, protect and
 promote the listed palace and park in Bobolice near Ząbkowice Śląskie, Lower
-Silesia: <https://zpp-bobolice.netlify.app>.
+Silesia: <https://zpp-bobolice.github.io/ZPP_Bobolice/>.
 
 The site presents the foundation's mission, a photo gallery of the palace and
 its history, the foundation's annual reports, contact details, a privacy
 policy and an accessibility statement. It is a static, prerendered site
-built with **Angular 22**, hosted on **Netlify**, in Polish (ready for more
+built with **Angular 22**, hosted on **GitHub Pages**, in Polish (ready for more
 languages), and accessible to **WCAG 2.2 AA**, which CI checks on every
 change.
 
@@ -40,10 +40,10 @@ request) checks the data against the files and says exactly what to fix.
 The workflow is the same for both:
 
 1. Create a branch, make the change, and run `npm run verify`.
-2. Open a pull request. Netlify builds a **preview** of the site with your
-   change; its link appears in the pull request.
-3. Check the preview, then merge. Netlify publishes `master` within a few
-   minutes.
+2. Open a pull request. CI runs the checks (including accessibility tests)
+   and shows what to fix, if anything.
+3. When the checks are green, merge. GitHub Pages publishes `master` within a
+   few minutes.
 
 Changing only text (a caption, a description, a report title) works in the
 GitHub web editor too: open the JSON file, click the pencil icon, and choose
@@ -213,7 +213,7 @@ npm start              # dev server on http://localhost:4200
 | `npm run verify`       | Check the gallery and report data and the image manifest              |
 | `npm run images`       | Regenerate responsive WebP images and `image-manifest.ts`             |
 | `npm run i18n:extract` | Update `src/locale/messages.xlf` after changing any text              |
-| `npm run serve:dist`   | Serve the production build locally, as Netlify would                  |
+| `npm run serve:dist`   | Serve the production build locally, as GitHub Pages would             |
 
 Rules for contributors (human or AI) are in [AGENTS.md](AGENTS.md).
 
@@ -225,7 +225,7 @@ data/
   reports/             reports.json + report PDFs (see "Annual reports")
 docs/                  Architecture, design system, content and deployment guides
 e2e/                   Playwright end-to-end and accessibility tests
-public/                Copied as-is: favicon, robots.txt, Netlify _headers/_redirects
+public/                Copied as-is: favicon, robots.txt, legacy-redirects.js
 scripts/               Image pipeline, data checks, post-build, local static server
 src/
   images/              Other images: top picture, logo, signature
@@ -247,7 +247,7 @@ src/
   translations
 - [Design system](docs/design-system.md): tokens, components, accessibility
   checklist
-- [Deployment](docs/deployment.md): Netlify setup, CI, custom domain
+- [Deployment](docs/deployment.md): GitHub Pages setup, CI, custom domain
 
 The previous jQuery/Galleria site (including the Potree 3D point-cloud viewer
 and its data) is preserved at the git tag

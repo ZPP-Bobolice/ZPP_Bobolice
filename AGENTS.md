@@ -133,23 +133,29 @@ In a sandbox without a Playwright browser, set
 
 ## Security and hosting
 
-- Hosted on **Netlify** (build settings in `netlify.toml`, headers in
-  `public/_headers`, redirects in `public/_redirects`).
+- Hosted on **GitHub Pages**, deployed by
+  `.github/workflows/deploy-pages.yml` on every push to `master`. Pages
+  cannot set response headers or send 301s (see docs/deployment.md), so the
+  Content-Security-Policy is a `<meta>` tag that `scripts/postbuild.mjs` adds
+  to every page, and old URLs are handled by `public/legacy-redirects.js` on
+  the 404 page.
 - The Content-Security-Policy forbids inline scripts except those hashed at
   build time by `scripts/postbuild.mjs`. Do not add inline `<script>`,
   third-party scripts, tracking, cookies, web fonts from CDNs or `eval`. If an
-  external origin is truly needed, extend the CSP in `public/_headers`
-  deliberately and say why in the PR.
+  external origin is truly needed, extend the `CSP` list in
+  `scripts/postbuild.mjs` deliberately and say why in the PR.
+- The site is served under `/ZPP_Bobolice/`: use relative URLs (`images/…`),
+  never root-absolute ones (`/images/…`), so it works on any base path.
 - No analytics or cookies: the privacy policy says so. Changing that means
   changing the policy and the accessibility/legal pages too.
-- Old URLs must keep working: add a 301 to `public/_redirects` when a path
-  changes.
+- Old URLs must keep working: add a line to `public/legacy-redirects.js`
+  when a path changes.
 
 ## Git and dependencies
 
 - Work on a branch and open a pull request; never push to `master`.
-  Netlify deploys `master` as soon as it changes, so merge only when the
-  "Lint, test & build" check is green.
+  GitHub Pages publishes `master` as soon as it changes, so merge only when
+  the "Lint, test & build" check is green.
 - Commit messages follow Conventional Commits (`feat(ui): …`, `fix(a11y): …`,
   `docs: …`). Explain the _why_ in the body.
 - Do not bump `typescript` or `@types/node` on their own: Angular supports one

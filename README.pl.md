@@ -5,12 +5,12 @@
 Strona internetowa **Fundacji Zespół Pałacowo-Parkowy w Bobolicach**,
 organizacji non-profit, która działa na rzecz renowacji, ochrony i promocji
 zabytkowego zespołu pałacowo-parkowego w Bobolicach koło Ząbkowic Śląskich
-(województwo dolnośląskie): <https://zpp-bobolice.netlify.app>.
+(województwo dolnośląskie): <https://zpp-bobolice.github.io/ZPP_Bobolice/>.
 
 Strona przedstawia misję fundacji, galerię zdjęć pałacu i jego historii,
 sprawozdania roczne fundacji, dane kontaktowe, politykę prywatności i
 deklarację dostępności. To statyczna, prerenderowana strona zbudowana w
-**Angular 22**, hostowana na **Netlify**, po polsku (gotowa na kolejne języki)
+**Angular 22**, hostowana na **GitHub Pages**, po polsku (gotowa na kolejne języki)
 i dostępna zgodnie z **WCAG 2.2 AA**, co CI sprawdza przy każdej zmianie.
 
 **Spis treści**
@@ -40,10 +40,10 @@ dokładnie, co poprawić.
 W obu przypadkach postępowanie jest takie samo:
 
 1. Utwórz gałąź, wprowadź zmianę i uruchom `npm run verify`.
-2. Otwórz pull request. Netlify zbuduje **podgląd** strony z Twoją zmianą;
-   link pojawi się w pull requeście.
-3. Sprawdź podgląd i scal zmiany. Netlify opublikuje `master` w ciągu kilku
-   minut.
+2. Otwórz pull request. CI uruchomi kontrole (także testy dostępności) i
+   pokaże, co ewentualnie poprawić.
+3. Gdy kontrole są zielone, scal zmiany. GitHub Pages opublikuje `master` w
+   ciągu kilku minut.
 
 Samą zmianę tekstu (podpisu, opisu, tytułu sprawozdania) można zrobić także
 w edytorze na stronie GitHuba: otwórz plik JSON, kliknij ikonę ołówka i
@@ -201,18 +201,18 @@ npm ci
 npm start              # serwer deweloperski na http://localhost:4200
 ```
 
-| Polecenie              | Co robi                                                            |
-| ---------------------- | ------------------------------------------------------------------ |
-| `npm start`            | Serwer deweloperski z odświeżaniem (najpierw generuje obrazy)      |
-| `npm run build`        | Build produkcyjny → `dist/zpp-bobolice/browser` (statyczny HTML)   |
-| `npm test`             | Testy jednostkowe (Vitest)                                         |
-| `npm run test:e2e`     | Testy end-to-end i dostępności (axe-core) na buildzie produkcyjnym |
-| `npm run lint`         | ESLint (z regułami dostępności szablonów) i sprawdzenie Prettiera  |
-| `npm run format`       | Formatowanie wszystkiego Prettierem                                |
-| `npm run verify`       | Sprawdzenie danych galerii i sprawozdań oraz manifestu obrazów     |
-| `npm run images`       | Ponowne wygenerowanie obrazów WebP i `image-manifest.ts`           |
-| `npm run i18n:extract` | Aktualizacja `src/locale/messages.xlf` po zmianie tekstów          |
-| `npm run serve:dist`   | Lokalny podgląd buildu produkcyjnego, tak jak serwuje go Netlify   |
+| Polecenie              | Co robi                                                               |
+| ---------------------- | --------------------------------------------------------------------- |
+| `npm start`            | Serwer deweloperski z odświeżaniem (najpierw generuje obrazy)         |
+| `npm run build`        | Build produkcyjny → `dist/zpp-bobolice/browser` (statyczny HTML)      |
+| `npm test`             | Testy jednostkowe (Vitest)                                            |
+| `npm run test:e2e`     | Testy end-to-end i dostępności (axe-core) na buildzie produkcyjnym    |
+| `npm run lint`         | ESLint (z regułami dostępności szablonów) i sprawdzenie Prettiera     |
+| `npm run format`       | Formatowanie wszystkiego Prettierem                                   |
+| `npm run verify`       | Sprawdzenie danych galerii i sprawozdań oraz manifestu obrazów        |
+| `npm run images`       | Ponowne wygenerowanie obrazów WebP i `image-manifest.ts`              |
+| `npm run i18n:extract` | Aktualizacja `src/locale/messages.xlf` po zmianie tekstów             |
+| `npm run serve:dist`   | Lokalny podgląd buildu produkcyjnego, tak jak serwuje go GitHub Pages |
 
 Zasady dla osób i agentów AI wprowadzających zmiany są w [AGENTS.md](AGENTS.md)
 (po angielsku).
@@ -225,7 +225,7 @@ data/
   reports/             reports.json + pliki PDF (zob. „Sprawozdania roczne”)
 docs/                  Architektura, system projektowy, treści, wdrożenie
 e2e/                   Testy end-to-end i dostępności (Playwright)
-public/                Kopiowane bez zmian: favicon, robots.txt, _headers/_redirects Netlify
+public/                Kopiowane bez zmian: favicon, robots.txt, legacy-redirects.js
 scripts/               Obrazy, sprawdzanie danych, post-build, lokalny serwer
 src/
   images/              Pozostałe obrazy: ilustracja na górze strony, logo, podpis
@@ -249,7 +249,7 @@ Szczegółowa dokumentacja techniczna jest po angielsku:
   tłumaczenia
 - [Design system](docs/design-system.md): tokeny, komponenty, lista kontrolna
   dostępności
-- [Deployment](docs/deployment.md): konfiguracja Netlify, CI, własna domena
+- [Deployment](docs/deployment.md): konfiguracja GitHub Pages, CI, własna domena
 
 Poprzednia wersja strony (jQuery/Galleria, wraz z przeglądarką chmur punktów
 3D Potree i jej danymi) jest zachowana pod tagiem git

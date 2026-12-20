@@ -54,15 +54,16 @@ every PDF a permanent, versioned address on GitHub, independent of the
 website's hosting and domain. Links in old e-mails and grant applications
 keep working, and a checksum in CI makes silent replacement visible.
 
-**Netlify, with CI as the gatekeeper.** Free static hosting with a global
-CDN, HTTPS, custom headers and redirects. Netlify builds every pull request
-into its own preview URL, so changes can be seen before they go live, and
-publishes `master` to production. GitHub Actions runs lint, unit, build and
-accessibility tests on the same commits; protect `master` so a pull request
-can only be merged when they pass. All build settings live in
-[`netlify.toml`](../netlify.toml), not in the Netlify dashboard, so they are
-reviewed like code. Old URLs (`index.htm`, the old report file names)
-redirect permanently. See [deployment.md](deployment.md).
+**GitHub Pages, with CI as the gatekeeper.** Free static hosting on a CDN
+with HTTPS, in the same place as the code, so there is no extra account, no
+third-party service to depend on, and visitors' data goes to one provider
+only (named in the privacy policy). A GitHub Actions workflow builds and
+publishes `master`; another runs lint, unit, build and accessibility tests on
+every pull request, and `master` should be protected so a change can only be
+merged when they pass. The trade-off is that Pages cannot set response headers
+or send redirects, so the Content-Security-Policy travels in a `<meta>` tag
+and old URLs are redirected by a small script on the 404 page. See
+[deployment.md](deployment.md).
 
 **A strict Content-Security-Policy.** The site tells browsers to run only its
 own scripts. The few inline scripts Angular generates are allowed by

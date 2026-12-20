@@ -12,7 +12,7 @@ test.describe('home page', () => {
     await expect(page).toHaveTitle('Fundacja Zespół Pałacowo-Parkowy w Bobolicach');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
-      'https://zpp-bobolice.netlify.app/',
+      'https://zpp-bobolice.github.io/ZPP_Bobolice/',
     );
   });
 
@@ -292,5 +292,52 @@ test.describe('"Pokaż więcej" button', () => {
         return (hi + 0.05) / (lo + 0.05);
       });
     expect(ratio).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+test.describe('GitHub Pages hosting', () => {
+  test('every page carries its own Content-Security-Policy in a <meta> tag', async ({
+    request,
+  }) => {
+    for (const path of ['/', '/polityka-prywatnosci/', '/deklaracja-dostepnosci/', '/404.html']) {
+      const html = await (await request.get(path)).text();
+      const csp = /<meta http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(html)?.[1];
+      expect(csp, path).toBeTruthy();
+      expect(csp, path).toContain("default-src 'self'");
+      expect(csp, path).not.toContain("unsafe-inline' '"); // scripts are allowed by hash only
+      expect(/script-src[^;]*'unsafe-inline'/.test(csp!), path).toBe(false);
+      // The policy comes before any script or stylesheet.
+      expect(html.indexOf('Content-Security-Policy'), path).toBeLessThan(html.indexOf('<script'));
+    }
+  });
+
+  test('old addresses of the previous site lead to the new ones', async ({ page }) => {
+    for (const [old, expected] of [
+      ['/index.htm', /\/$/],
+      ['/polityka-prywatnosci.html', /\/polityka-prywatnosci\/?$/],
+      ['/deklaracja-dostepnosci.html', /\/deklaracja-dostepnosci\/?$/],
+      ['/example.htm', /\/#sprawozdania$/],
+    ] as const) {
+      await page.goto(old);
+      await expect(page, old).toHaveURL(expected);
+    }
+  });
+
+  test('the old report file names lead to the archived PDFs', async ({ page }) => {
+    // Opening a PDF may end as a download or in the viewer; either way the
+    // browser must ask for the new file name.
+    const archived = page.waitForRequest((request) =>
+      request.url().endsWith('/sprawozdania/2021-sprawozdanie-z-dzialalnosci.pdf'),
+    );
+    await page
+      .goto('/sprawozdania/2021_Roczne_sprawozdanie_z_dzialalnosci_fundacji.pdf')
+      .catch(() => undefined);
+    await archived;
+  });
+
+  test('an unknown address still shows the "not found" page', async ({ page }) => {
+    const response = await page.goto('/nie-istnieje/');
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   });
 });

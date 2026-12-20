@@ -4,7 +4,7 @@
  */
 export const SITE = {
   /** Public origin of the production site, without a trailing slash. */
-  url: 'https://zpp-bobolice.netlify.app',
+  url: 'https://zpp-bobolice.github.io/ZPP_Bobolice',
   name: $localize`:@@site.name:Fundacja Zespół Pałacowo-Parkowy w Bobolicach`,
   shortName: $localize`:@@site.shortName:Fundacja Pałac Bobolice`,
   email: 'zpp.bobolice@gmail.com',

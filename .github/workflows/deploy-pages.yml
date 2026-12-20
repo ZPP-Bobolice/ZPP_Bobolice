@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
 # Builds the prerendered site and publishes it to GitHub Pages at
-# https://<owner>.github.io/<repo>/. Netlify stays the production host
-# (see docs/deployment.md); this is an additional, GitHub-hosted copy.
+# https://<owner>.github.io/<repo>/. This is the production deployment
+# (see docs/deployment.md).
 #
 # kmd-labs/design-system is public, so it is checked out with the default
 # token into an ephemeral, git-ignored folder (.design-system/). Nothing from

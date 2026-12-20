@@ -1,100 +1,74 @@
-# Deployment (Netlify)
+# Deployment (GitHub Pages)
 
-The site is a static, prerendered build (`dist/zpp-bobolice/browser`) hosted
-on Netlify through its GitHub integration:
-
-- every pull request gets a **Deploy Preview**
-  (`https://deploy-preview-<number>--zpp-bobolice.netlify.app`), linked from
-  the PR's checks;
-- every push to `master` is published to **production**
-  (<https://zpp-bobolice.netlify.app>).
-
-Netlify builds the site itself. GitHub Actions
-([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) runs lint, unit
-tests, the build and the end-to-end/accessibility tests on the same commits
-but does not deploy.
-
-## Build settings
-
-All settings are in [`netlify.toml`](../netlify.toml), so they are versioned
-and reviewed like code. Leave the fields in the Netlify UI (Site configuration
-→ Build & deploy) empty or identical to this table:
-
-| Setting           | Value                       |
-| ----------------- | --------------------------- |
-| Build command     | `npm run build`             |
-| Publish directory | `dist/zpp-bobolice/browser` |
-| Node.js version   | 22                          |
-
-- Use `npm run build`, not a bare `ng build`: the script also generates the
-  images, the `404.html` page and the CSP hashes.
-- Netlify's automatic Angular plugin **fails the build** if the publish
-  directory is anything else (for example `/`, left over from the old static
-  site).
-
-## Recommended one-time setup
-
-1. **Protect `master`** (GitHub → Settings → Branches or Rules): require the
-   **Lint, test & build** check to pass before merging. Netlify publishes
-   whatever lands on `master`, so this is what keeps a failing build or an
-   accessibility regression off the live site.
-2. **Turn on GitHub Pages from Actions** (Settings → Pages → Build and
-   deployment → Source: _GitHub Actions_). See
-   [GitHub Pages copy](#github-pages-copy) below.
-3. Optional: in Netlify, turn on deploy notifications (Site configuration →
-   Notifications) so failed production deploys are e-mailed.
-
-## GitHub Pages copy
+The site is a static, prerendered build (`dist/zpp-bobolice/browser`) published
+to **GitHub Pages** at <https://zpp-bobolice.github.io/ZPP_Bobolice/>.
 
 [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml)
-also publishes the site to GitHub Pages at
-<https://zpp-bobolice.github.io/ZPP_Bobolice/>. Netlify remains production.
+builds and deploys it:
 
-- **When:** on every push to `master`, every 6 hours, on a
-  `design-system-updated` repository dispatch, and by hand (Actions → Deploy
-  to GitHub Pages → Run workflow).
-- **Design system:** the public `kmd-labs/design-system` repository is checked
-  out on each run into `.design-system/`, an ephemeral, git-ignored folder.
-  Nothing is committed back, so no bot account, token or sync pull request is
-  needed; the scheduled run picks up design-system changes.
-- **Sub-path:** the site is served under `/ZPP_Bobolice/`, so the workflow
-  builds with `--base-href /ZPP_Bobolice/`. Image and report URLs are relative
-  (`images/…`, `sprawozdania/…`) so they follow the base href on both hosts.
-- **Limits:** GitHub Pages ignores `_headers` and `_redirects`, so the copy has
-  no Content-Security-Policy or security headers and the old-URL 301s do not
-  apply. Canonical URLs and the sitemap still point to Netlify (`SITE.url`),
-  so search engines keep treating Netlify as the real site.
+- on every push to `master`;
+- every 6 hours, and on a `design-system-updated` repository dispatch, to pick
+  up changes in the shared design system;
+- by hand (Actions → Deploy to GitHub Pages → Run workflow).
+
+[`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs lint, unit
+tests, the build and the end-to-end/accessibility tests on every pull request
+and on `master`. It does not deploy.
+
+## One-time setup
+
+1. **Turn on Pages from Actions**: Settings → Pages → Build and deployment →
+   Source: _GitHub Actions_.
+2. **Protect `master`** (Settings → Rules or Branches): require the
+   **Lint, test & build** check to pass before merging. The deploy workflow
+   publishes whatever lands on `master`, so this is what keeps a failing build
+   or an accessibility regression off the live site.
+
+## How the build differs from a normal host
+
+GitHub Pages serves static files and nothing else. That shapes a few things:
+
+| Need                        | How it is done here                                                                                                                                                                                                                             |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Site under `/ZPP_Bobolice/` | The workflow builds with `--base-href` from `actions/configure-pages`. Use **relative** URLs (`images/…`), never root-absolute ones (`/images/…`).                                                                                              |
+| Security headers            | Pages cannot set headers. `scripts/postbuild.mjs` puts the Content-Security-Policy (inline scripts allowed by hash only) and the referrer policy in a `<meta>` tag in every page.                                                               |
+| Old URLs                    | Pages cannot send 301s. It serves `404.html` for unknown addresses, and `public/legacy-redirects.js` (added to that page only) sends the old `index.htm`, `*.html` and report file names to the new ones. Add a line there when a path changes. |
+| Not-found page              | `404.html`, prerendered (created by `scripts/postbuild.mjs`), served with status 404.                                                                                                                                                           |
+
+What this costs compared with a host that can set headers:
+
+- **No `frame-ancestors`, `Permissions-Policy` or `Cross-Origin-Opener-Policy`.**
+  Browsers ignore `frame-ancestors` in a `<meta>` tag, so another site could
+  show this one inside a frame. The site has no forms or logins, so the risk
+  is low. GitHub sends HTTPS and HSTS itself.
+- **No per-pull-request preview.** Check a change with `npm run build &&
+npm run serve:dist` (below), or download the `dist` artifact from the CI run.
+- **Redirects happen in the browser**, not as 301s, so search engines learn
+  about moved pages more slowly.
+- **`robots.txt` is only read at the root of a host.** On a project site it
+  sits at `/ZPP_Bobolice/robots.txt`, where crawlers ignore it. The site
+  allows all crawlers anyway; the file becomes effective with a custom domain.
 
 ## Custom domain
 
-Add it in Netlify (Domain management → Add a domain), then update
-`SITE.url` in `src/app/core/site.ts`, the `og:image` URL in `src/index.html`,
-and `public/robots.txt` and `public/sitemap.xml`. These must match the address
-people actually use, because search engines take canonical URLs from them.
-
-## What Netlify serves
-
-| File                | Purpose                                                               |
-| ------------------- | --------------------------------------------------------------------- |
-| `public/_headers`   | Security headers (CSP, HSTS, …) and caching rules                     |
-| `public/_redirects` | 301s from the old URLs (`index.htm`, `*.html`, old report file names) |
-| `404.html`          | Prerendered "not found" page (created by `scripts/postbuild.mjs`)     |
-
-The Content-Security-Policy allows no inline scripts except the exact ones
-Angular emits: `scripts/postbuild.mjs` hashes them into `_headers` on every
-build. After a deploy, the Netlify checks "Header rules" and "Redirect rules"
-on the pull request show how many rules were applied.
-
-The `_headers` and `_redirects` formats are also understood by Cloudflare
-Pages, so moving hosts later needs no changes to these files.
+1. Settings → Pages → Custom domain, and add the DNS record GitHub shows.
+2. Update the address in `SITE.url` (`src/app/core/site.ts`), the `og:image`
+   URL in `src/index.html`, and `public/robots.txt` and `public/sitemap.xml`.
+   They must match the address people use, because search engines take
+   canonical URLs from them.
+3. Nothing else changes: the workflow reads the base path from
+   `actions/configure-pages`, which becomes `/` on a custom domain.
 
 ## Local preview
 
 ```sh
 npm run build && npm run serve:dist     # http://localhost:4300
-# or with Netlify's own runtime (applies _headers/_redirects exactly):
-npx netlify-cli serve
 ```
+
+`serve:dist` serves the build like Pages does (`/path` → `/path/index.html`,
+unknown addresses → `404.html`). It serves the site at `/`, while Pages uses
+`/ZPP_Bobolice/`; to try the sub-path build, run
+`npx ng build --base-href /ZPP_Bobolice/ && node scripts/postbuild.mjs`.
 
 ## Dependency updates fail to install
 
