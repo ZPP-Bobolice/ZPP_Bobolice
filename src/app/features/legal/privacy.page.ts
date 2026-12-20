@@ -24,10 +24,16 @@ import { SITE } from '../../core/site';
             udzielenia odpowiedzi i realizacji celów statutowych fundacji (art. 6 ust. 1 lit. f
             RODO). Podanie danych jest dobrowolne, ale niezbędne do kontaktu.
           </li>
-          <li i18n="@@privacy.scope.logs">
-            Dane techniczne: dostawca hostingu (Netlify) automatycznie przetwarza adres IP i
-            informacje o przeglądarce w logach serwera, w celu zapewnienia bezpieczeństwa i
-            działania strony.
+          <li i18n="@@privacy.scope.hosting">
+            Dane techniczne: stronę udostępnia GitHub Pages, usługa hostingu GitHub, Inc. Podczas
+            odwiedzin GitHub automatycznie przetwarza adres IP i informacje o przeglądarce w logach
+            serwera, w celu zapewnienia bezpieczeństwa i działania strony. Dane mogą być
+            przetwarzane poza Europejskim Obszarem Gospodarczym, w tym w Stanach Zjednoczonych;
+            zasady ich przetwarzania opisuje
+            <a
+              href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+              >Oświadczenie o ochronie prywatności GitHub (po angielsku)</a
+            >.
           </li>
         </ul>
 
