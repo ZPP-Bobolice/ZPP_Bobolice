@@ -587,17 +587,20 @@
         <source> Korespondencja e-mail: adres e-mail i treść wiadomości, które nam wysyłasz – w celu udzielenia odpowiedzi i realizacji celów statutowych fundacji (art. 6 ust. 1 lit. f RODO). Podanie danych jest dobrowolne, ale niezbędne do kontaktu. </source>
       </segment>
     </unit>
-    <unit id="privacy.scope.logs">
+    <unit id="privacy.scope.hosting">
       <notes>
-        <note category="location">src/app/features/legal/privacy.page.ts:28,30</note>
+        <note category="location">src/app/features/legal/privacy.page.ts:28,37</note>
       </notes>
       <segment>
-        <source> Dane techniczne: dostawca hostingu (Netlify) automatycznie przetwarza adres IP i informacje o przeglądarce w logach serwera, w celu zapewnienia bezpieczeństwa i działania strony. </source>
+        <source> Dane techniczne: stronę udostępnia GitHub Pages, usługa hostingu GitHub, Inc. Podczas odwiedzin GitHub automatycznie przetwarza adres IP i informacje o przeglądarce w logach serwera, w celu zapewnienia bezpieczeństwa i działania strony. Dane mogą być przetwarzane poza Europejskim Obszarem Gospodarczym, w tym w Stanach Zjednoczonych; zasady ich przetwarzania opisuje <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a
+              href=&quot;https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement&quot;
+              &gt;" dispEnd="&lt;/a
+            &gt;">Oświadczenie o ochronie prywatności GitHub (po angielsku)</pc>. </source>
       </segment>
     </unit>
     <unit id="privacy.cookies.heading">
       <notes>
-        <note category="location">src/app/features/legal/privacy.page.ts:34,35</note>
+        <note category="location">src/app/features/legal/privacy.page.ts:40,41</note>
       </notes>
       <segment>
         <source>Pliki cookies i narzędzia analityczne</source>
@@ -605,7 +608,7 @@
     </unit>
     <unit id="privacy.cookies.body">
       <notes>
-        <note category="location">src/app/features/legal/privacy.page.ts:36,40</note>
+        <note category="location">src/app/features/legal/privacy.page.ts:42,46</note>
       </notes>
       <segment>
         <source> Strona nie używa plików cookies, narzędzi analitycznych ani reklamowych. Czcionki są serwowane bezpośrednio z naszego serwera. </source>
@@ -613,7 +616,7 @@
     </unit>
     <unit id="privacy.thirdParty.heading">
       <notes>
-        <note category="location">src/app/features/legal/privacy.page.ts:40,41</note>
+        <note category="location">src/app/features/legal/privacy.page.ts:46,47</note>
       </notes>
       <segment>
         <source>Treści zewnętrzne</source>
@@ -621,7 +624,7 @@
     </unit>
     <unit id="privacy.thirdParty.body">
       <notes>
-        <note category="location">src/app/features/legal/privacy.page.ts:42,45</note>
+        <note category="location">src/app/features/legal/privacy.page.ts:48,51</note>
       </notes>
       <segment>
         <source> Na stronie głównej osadzona jest mapa z serwisu OpenStreetMap. Podczas jej wyświetlania Twoja przeglądarka łączy się z serwerami OpenStreetMap Foundation, która przetwarza adres IP zgodnie z własną polityką prywatności. Odnośnik do profilu na Facebooku jest zwykłym linkiem i nie przekazuje danych przed jego kliknięciem. </source>
@@ -629,7 +632,7 @@
     </unit>
     <unit id="privacy.rights.heading">
       <notes>
-        <note category="location">src/app/features/legal/privacy.page.ts:48,49</note>
+        <note category="location">src/app/features/legal/privacy.page.ts:54,55</note>
       </notes>
       <segment>
         <source>Twoje prawa</source>
@@ -637,7 +640,7 @@
     </unit>
     <unit id="privacy.rights.intro">
       <notes>
-        <note category="location">src/app/features/legal/privacy.page.ts:49,51</note>
+        <note category="location">src/app/features/legal/privacy.page.ts:55,57</note>
       </notes>
       <segment>
         <source>Każda osoba, której dane dotyczą, ma prawo do:</source>
@@ -645,7 +648,7 @@
     </unit>
     <unit id="privacy.rights.access">
       <notes>
-        <note category="location">src/app/features/legal/privacy.page.ts:51,52</note>
+        <note category="location">src/app/features/legal/privacy.page.ts:57,58</note>
       </notes>
       <segment>
         <source>dostępu do swoich danych,</source>
@@ -653,7 +656,7 @@
     </unit>
     <unit id="privacy.rights.rectify">
       <notes>
-        <note category="location">src/app/features/legal/privacy.page.ts:52,53</note>
+        <note category="location">src/app/features/legal/privacy.page.ts:58,59</note>
       </notes>
       <segment>
         <source>ich sprostowania,</source>
@@ -661,7 +664,7 @@
     </unit>
     <unit id="privacy.rights.erase">
       <notes>
-        <note category="location">src/app/features/legal/privacy.page.ts:53,54</note>
+        <note category="location">src/app/features/legal/privacy.page.ts:59,60</note>
       </notes>
       <segment>
         <source>żądania ich usunięcia,</source>
@@ -669,7 +672,7 @@
     </unit>
     <unit id="privacy.rights.restrict">
       <notes>
-        <note category="location">src/app/features/legal/privacy.page.ts:54,55</note>
+        <note category="location">src/app/features/legal/privacy.page.ts:60,61</note>
       </notes>
       <segment>
         <source>ograniczenia przetwarzania,</source>
@@ -677,7 +680,7 @@
     </unit>
     <unit id="privacy.rights.object">
       <notes>
-        <note category="location">src/app/features/legal/privacy.page.ts:55,56</note>
+        <note category="location">src/app/features/legal/privacy.page.ts:61,62</note>
       </notes>
       <segment>
         <source>wniesienia sprzeciwu wobec przetwarzania,</source>
@@ -685,7 +688,7 @@
     </unit>
     <unit id="privacy.rights.complaint">
       <notes>
-        <note category="location">src/app/features/legal/privacy.page.ts:57,59</note>
+        <note category="location">src/app/features/legal/privacy.page.ts:63,65</note>
       </notes>
       <segment>
         <source> wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych. </source>
@@ -693,7 +696,7 @@
     </unit>
     <unit id="privacy.retention">
       <notes>
-        <note category="location">src/app/features/legal/privacy.page.ts:61,63</note>
+        <note category="location">src/app/features/legal/privacy.page.ts:67,69</note>
       </notes>
       <segment>
         <source> Korespondencję przechowujemy tak długo, jak jest to potrzebne do załatwienia sprawy lub wymagają tego przepisy prawa. </source>
