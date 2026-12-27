@@ -9,3 +9,6 @@
 
 @import './styles/tokens.css';
 @import './styles/base.css';
+
+@import 'leaflet/dist/leaflet.css' layer(components);
+@import './styles/map.css';

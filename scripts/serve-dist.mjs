@@ -1,7 +1,7 @@
 // Minimal static server for the production build, used by the end-to-end and
-// accessibility tests. Mirrors Netlify: /path → /path/index.html,
-// unknown paths → /404.html with status 404, and the global (/*) headers from
-// _headers are applied so CSP violations surface in tests. Not for production.
+// accessibility tests. Like GitHub Pages: /path → /path/index.html,
+// unknown paths → /404.html with status 404, but the global (/*) headers
+// from _headers are applied too, so CSP violations surface in tests. Not for production.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';

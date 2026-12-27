@@ -104,6 +104,8 @@
     /* ── Motion ───────────────────────────────────────────────────────── */
     --duration-fast: 150ms;
     --duration-normal: 300ms;
+    --spinner-turn: 900ms; /* one turn of the loading ring */
+    --spinner-delay: 200ms; /* quick loads show no indicator at all */
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
     /* Splash screen (ui-splash): how the logo appears and the screen fades
        away. It leaves 1 s after the page is ready (set in the component);

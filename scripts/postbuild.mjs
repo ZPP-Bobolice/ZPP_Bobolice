@@ -1,6 +1,6 @@
-// Finalises the static build for Netlify:
+// Finalises the static build:
 //
-// 1. Publishes the prerendered not-found page as /404.html, which Netlify serves
+// 1. Publishes the prerendered not-found page as /404.html, which GitHub Pages serves
 //    with a 404 status for unknown URLs.
 // 2. Fills the Content-Security-Policy in _headers with the SHA-256 hashes of
 //    every inline <script> Angular emitted, so `script-src` needs neither

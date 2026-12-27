@@ -30,7 +30,9 @@ the site and avoids depending on a library's release schedule.
 **Almost no third-party code.** The old site shipped jQuery, Galleria, the
 Potree 3D viewer and a dozen bundled libraries. Several had known
 vulnerabilities and could not be updated easily. Now the runtime
-dependencies are Angular itself, `@angular/cdk` and the Lucide icons; the
+dependencies are Angular itself, `@angular/cdk`, the Lucide icons and
+Leaflet, which draws the map (an embedded iframe would swallow one-finger
+scrolling on phones) and is downloaded only when the map is nearly in view. The
 gallery is our own code on top of the CDK, fonts are self-hosted from npm, and
 nothing loads from a CDN.
 Every dependency is installed from `package-lock.json`, `npm audit` runs in CI
@@ -39,7 +41,7 @@ and Dependabot proposes updates.
 **No tracking, no third-party requests.** Fonts are served from our own
 domain (not Google Fonts) and there are no analytics or cookies. Visitors'
 data is not shared without their knowledge, and there is no cookie banner. The
-only external content is the OpenStreetMap embed.
+only external content is the map tiles from OpenStreetMap.
 
 **i18n from day one, with one language.** All texts go through
 `@angular/localize` with Polish as the source language and stable message IDs.
@@ -54,20 +56,19 @@ every PDF a permanent, versioned address on GitHub, independent of the
 website's hosting and domain. Links in old e-mails and grant applications
 keep working, and a checksum in CI makes silent replacement visible.
 
-**Netlify, with CI as the gatekeeper.** Free static hosting with a global
-CDN, HTTPS, custom headers and redirects. Netlify builds every pull request
-into its own preview URL, so changes can be seen before they go live, and
-publishes `master` to production. GitHub Actions runs lint, unit, build and
-accessibility tests on the same commits; protect `master` so a pull request
-can only be merged when they pass. All build settings live in
-[`netlify.toml`](../netlify.toml), not in the Netlify dashboard, so they are
-reviewed like code. Old URLs (`index.htm`, the old report file names)
-redirect permanently. See [deployment.md](deployment.md).
+**GitHub Pages, with CI as the gatekeeper.** Free static hosting with HTTPS, in
+the same place as the code. GitHub Actions runs lint, unit, build and
+accessibility tests on every pull request, and a second workflow publishes
+`master`; protect `master` so a pull request can only be merged when the checks
+pass. The site used to be on Netlify. GitHub Pages has no pull request
+previews, custom response headers or redirects; see
+[deployment.md](deployment.md) for what that means.
 
-**A strict Content-Security-Policy.** The site tells browsers to run only its
-own scripts. The few inline scripts Angular generates are allowed by
-checksum, computed during every build. This blocks a whole class of injection
-attacks at no cost.
+**A Content-Security-Policy, checked in tests.** The policy in `public/_headers`
+allows only the site's own scripts; the few inline scripts Angular generates
+are allowed by checksum, computed during every build. The end-to-end tests run
+with it, so nothing that would break it gets in. GitHub Pages does not send it
+to visitors.
 
 **Generated, responsive images.** Original photos stay untouched in
 `data/gallery/photos` and `src/images`. The build produces WebP versions in

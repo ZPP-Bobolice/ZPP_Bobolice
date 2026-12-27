@@ -5,18 +5,19 @@ import { Button, Icon } from '@zpp/ui';
 import { imageSrcset } from '../../core/image-loader';
 import { GalleryItem } from './gallery-items';
 import { GalleryLightbox, LIGHTBOX_TITLE_ID } from './gallery-lightbox';
-import { GalleryState, SWIPE_THRESHOLD } from './gallery-state';
+import { GallerySlides } from './gallery-slides';
+import { GalleryState } from './gallery-state';
 
 /**
  * Accessible image carousel following the WAI-ARIA APG carousel pattern:
  * native buttons for every control, no auto-rotation (WCAG 2.2.2), a polite
  * live region announcing the current picture, a thumbnail list that doubles
- * as slide picker, swipe on touch screens, and a full-screen lightbox.
+ * as slide picker, swiping on touch screens, and a full-screen lightbox.
  */
 @Component({
   selector: 'app-gallery',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgOptimizedImage, Button, Icon],
+  imports: [NgOptimizedImage, GallerySlides, Button, Icon],
   template: `
     @let carousel = state();
     <div
@@ -26,25 +27,7 @@ import { GalleryState, SWIPE_THRESHOLD } from './gallery-state';
       i18n-aria-roledescription="@@gallery.roledescription"
       [attr.aria-label]="label()"
     >
-      <div class="stage" (pointerdown)="onPointerDown($event)" (pointerup)="onPointerUp($event)">
-        @for (item of [carousel.current()]; track item.image) {
-          <figure
-            class="slide"
-            role="group"
-            aria-roledescription="slajd"
-            i18n-aria-roledescription="@@gallery.slideRoledescription"
-            [attr.aria-label]="carousel.position()"
-          >
-            <img
-              [ngSrc]="item.image"
-              [ngSrcset]="srcset(item.image)"
-              sizes="100vw"
-              fill
-              [alt]="item.alt"
-            />
-          </figure>
-        }
-
+      <app-gallery-slides class="stage" [state]="carousel">
         <button
           ui-button
           variant="icon"
@@ -78,7 +61,7 @@ import { GalleryState, SWIPE_THRESHOLD } from './gallery-state';
         >
           <ui-icon name="expand" />
         </button>
-      </div>
+      </app-gallery-slides>
 
       <p class="caption" aria-live="polite" aria-atomic="true">
         <span class="counter" aria-hidden="true"
@@ -117,17 +100,7 @@ import { GalleryState, SWIPE_THRESHOLD } from './gallery-state';
       color: var(--color-on-media);
     }
     .stage {
-      position: relative;
       block-size: clamp(16rem, 62vw, min(80svh, 56rem));
-      touch-action: pan-y;
-    }
-    .slide {
-      position: absolute;
-      inset: 0;
-      margin: 0;
-    }
-    .slide img {
-      object-fit: contain;
     }
     .nav,
     .expand {
@@ -216,7 +189,6 @@ export class Gallery {
   readonly label = input.required<string>();
 
   private readonly dialog = inject(Dialog);
-  private pointerStartX: number | null = null;
 
   protected readonly srcset = imageSrcset;
   protected readonly state = computed(() => new GalleryState(this.items()));
@@ -231,18 +203,5 @@ export class Gallery {
       panelClass: 'gallery-lightbox-panel',
       backdropClass: 'gallery-lightbox-backdrop',
     });
-  }
-
-  protected onPointerDown(event: PointerEvent): void {
-    this.pointerStartX = event.pointerType === 'mouse' ? null : event.clientX;
-  }
-
-  protected onPointerUp(event: PointerEvent): void {
-    if (this.pointerStartX === null) return;
-    const dx = event.clientX - this.pointerStartX;
-    this.pointerStartX = null;
-    if (Math.abs(dx) < SWIPE_THRESHOLD) return;
-    if (dx < 0) this.state().next();
-    else this.state().previous();
   }
 }

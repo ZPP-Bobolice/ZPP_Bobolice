@@ -1,0 +1,37 @@
+/* Theme for the parts of the map that Leaflet draws itself (see
+   src/app/features/home/location-map.ts). Leaflet's own stylesheet is in the
+   same cascade layer, imported just before this file. */
+@layer components {
+  .leaflet-container {
+    background: var(--color-surface);
+    font: inherit;
+    /* One finger always scrolls the page, whatever Leaflet has enabled. */
+    touch-action: pan-x pan-y;
+  }
+
+  .leaflet-container:focus-visible {
+    /* The map is clipped and full width: draw the ring inside it. */
+    outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+
+  .leaflet-container .leaflet-control-attribution {
+    padding: var(--space-1) var(--space-2);
+    background: var(--color-header);
+    color: var(--color-text);
+    font-size: var(--text-xs);
+  }
+
+  .leaflet-container .leaflet-control-attribution a {
+    color: var(--color-link);
+    text-decoration: underline;
+  }
+
+  .map-pin {
+    --icon-size: 3rem;
+    color: var(--color-on-accent);
+  }
+
+  .map-pin svg {
+    fill: var(--color-accent);
+  }
+}

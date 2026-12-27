@@ -53,9 +53,10 @@ import { REPORTS } from '../reports/reports';
             Archiwalne pocztówki i ryciny w galerii zawierają napisy w języku niemieckim utrwalone
             na obrazie; ich treść opisaliśmy w tekstach alternatywnych.
           </li>
-          <li i18n="@@a11y.issues.map">
-            Mapa pochodzi z zewnętrznego serwisu OpenStreetMap, na którego dostępność nie mamy
-            wpływu. Adres i opis lokalizacji są dostępne w formie tekstu pod mapą.
+          <li i18n="@@a11y.issues.mapImage">
+            Obraz mapy pochodzi z zewnętrznego serwisu OpenStreetMap i nie ma pełnego opisu
+            tekstowego, a przesunięcie mapy bez klawiatury wymaga gestu przeciągania. Lokalizację
+            opisuje tekst pod mapą, w którym jest też odnośnik do większej mapy.
           </li>
         </ul>
 
