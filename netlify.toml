@@ -1,3 +1,6 @@
+# Not used by production, which is GitHub Pages (see docs/deployment.md). Kept
+# so the site can be built on Netlify again without rediscovering its settings.
+#
 # Netlify build settings. Declared here so the site builds the same way
 # regardless of what is configured in the Netlify UI (which may still hold
 # settings from the previous static site). See docs/deployment.md.

@@ -1,5 +1,6 @@
-# Netlify redirects: keep every URL of the previous site working.
-# https://docs.netlify.com/manage/routing/redirects/overview/
+# Redirects from the URLs of the previous site, in the format Netlify and
+# Cloudflare Pages read. GitHub Pages, the production host, ignores this file.
+# See docs/deployment.md.
 
 /index.htm                    /                          301
 /example.htm                  /#sprawozdania             301

@@ -1,5 +1,7 @@
-# Netlify response headers.
-# https://docs.netlify.com/manage/routing/headers/
+# Response headers, in the format Netlify and Cloudflare Pages read.
+# GitHub Pages, the production host, ignores this file. The local test server
+# (scripts/serve-dist.mjs) applies it, so the tests catch CSP violations.
+# See docs/deployment.md.
 #
 # The inline-script-hashes placeholder in script-src is replaced at build time
 # by scripts/postbuild.mjs with the hashes of Angular's inline scripts.

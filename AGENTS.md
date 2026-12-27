@@ -133,8 +133,12 @@ In a sandbox without a Playwright browser, set
 
 ## Security and hosting
 
-- Hosted on **Netlify** (build settings in `netlify.toml`, headers in
-  `public/_headers`, redirects in `public/_redirects`).
+- Hosted on **GitHub Pages** under `/ZPP_Bobolice/`, deployed by
+  `.github/workflows/deploy-pages.yml`. Keep URLs to our own files relative
+  (`images/…`), so they follow the base href.
+- GitHub Pages cannot set response headers or redirects: it ignores
+  `public/_headers` and `public/_redirects`. The headers are applied by the
+  test server only (see `docs/deployment.md`).
 - The Content-Security-Policy forbids inline scripts except those hashed at
   build time by `scripts/postbuild.mjs`. Do not add inline `<script>`,
   third-party scripts, tracking, cookies, web fonts from CDNs or `eval`. If an
@@ -142,13 +146,14 @@ In a sandbox without a Playwright browser, set
   deliberately and say why in the PR.
 - No analytics or cookies: the privacy policy says so. Changing that means
   changing the policy and the accessibility/legal pages too.
-- Old URLs must keep working: add a 301 to `public/_redirects` when a path
-  changes.
+- Old URLs must keep working, and the host cannot redirect: avoid changing
+  paths. If one must change, leave a page at the old address that leads to the
+  new one, and add a 301 to `public/_redirects` too.
 
 ## Git and dependencies
 
 - Work on a branch and open a pull request; never push to `master`.
-  Netlify deploys `master` as soon as it changes, so merge only when the
+  GitHub Actions deploys `master` as soon as it changes, so merge only when the
   "Lint, test & build" check is green.
 - Commit messages follow Conventional Commits (`feat(ui): …`, `fix(a11y): …`,
   `docs: …`). Explain the _why_ in the body.
