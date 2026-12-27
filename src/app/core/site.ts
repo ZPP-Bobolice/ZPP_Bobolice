@@ -35,8 +35,8 @@ export const SITE = {
 export const ACCESSIBILITY_STATEMENT = {
   /** First publication of the website. */
   published: '2020-05-23',
-  /** Last significant update of the website (this redesign). */
-  updated: '2026-12-11',
+  /** Last significant update of the website (gallery and map). */
+  updated: '2026-12-27',
   /** When the statement was prepared / last reviewed. */
-  prepared: '2026-12-11',
+  prepared: '2026-12-27',
 } as const;

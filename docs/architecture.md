@@ -30,7 +30,9 @@ the site and avoids depending on a library's release schedule.
 **Almost no third-party code.** The old site shipped jQuery, Galleria, the
 Potree 3D viewer and a dozen bundled libraries. Several had known
 vulnerabilities and could not be updated easily. Now the runtime
-dependencies are Angular itself, `@angular/cdk` and the Lucide icons; the
+dependencies are Angular itself, `@angular/cdk`, the Lucide icons and
+Leaflet, which draws the map (an embedded iframe would swallow one-finger
+scrolling on phones) and is downloaded only when the map is nearly in view. The
 gallery is our own code on top of the CDK, fonts are self-hosted from npm, and
 nothing loads from a CDN.
 Every dependency is installed from `package-lock.json`, `npm audit` runs in CI
@@ -39,7 +41,7 @@ and Dependabot proposes updates.
 **No tracking, no third-party requests.** Fonts are served from our own
 domain (not Google Fonts) and there are no analytics or cookies. Visitors'
 data is not shared without their knowledge, and there is no cookie banner. The
-only external content is the OpenStreetMap embed.
+only external content is the map tiles from OpenStreetMap.
 
 **i18n from day one, with one language.** All texts go through
 `@angular/localize` with Polish as the source language and stable message IDs.

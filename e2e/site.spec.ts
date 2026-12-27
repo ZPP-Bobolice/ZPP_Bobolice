@@ -169,7 +169,7 @@ test.describe('home page', () => {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto('/');
     await page.goto('/deklaracja-dostepnosci');
-    // The OpenStreetMap embed may be unreachable in sandboxed CI networks.
+    // OpenStreetMap tiles may be unreachable in sandboxed CI networks.
     expect(errors.filter((e) => !e.includes('openstreetmap'))).toEqual([]);
   });
 });

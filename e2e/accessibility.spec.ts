@@ -3,11 +3,15 @@ import { expect, test } from '@playwright/test';
 
 const PAGES = ['/', '/polityka-prywatnosci', '/deklaracja-dostepnosci', '/nie-istnieje'];
 
-// Third-party content we don't control (the OpenStreetMap embed) is excluded.
 const axe = (page: import('@playwright/test').Page) =>
-  new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-    .exclude('iframe');
+  new AxeBuilder({ page }).withTags([
+    'wcag2a',
+    'wcag2aa',
+    'wcag21a',
+    'wcag21aa',
+    'wcag22aa',
+    'best-practice',
+  ]);
 
 for (const path of PAGES) {
   test(`${path} has no detectable WCAG 2.2 AA violations`, async ({ page }) => {
@@ -27,6 +31,14 @@ test('menu and lightbox have no violations when open', async ({ page }) => {
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Powiększ zdjęcie' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
+  expect((await axe(page).analyze()).violations).toEqual([]);
+});
+
+test('the loaded map has no violations', async ({ page }) => {
+  await page.route('https://tile.openstreetmap.org/**', (route) => route.abort());
+  await page.goto('/');
+  await page.locator('app-location-map').scrollIntoViewIfNeeded();
+  await expect(page.getByRole('button', { name: 'Powiększ mapę' })).toBeVisible();
   expect((await axe(page).analyze()).violations).toEqual([]);
 });
 

@@ -13,6 +13,8 @@ import {
   MapPin,
   Maximize2,
   Menu,
+  Minus,
+  Plus,
   X,
   type IconNode,
 } from 'lucide';
@@ -42,6 +44,8 @@ const ICONS = {
   close: X,
   expand: Maximize2,
   menu: Menu,
+  minus: Minus,
+  plus: Plus,
   file: FileText,
   archive: Archive,
   'map-pin': MapPin,

@@ -1,8 +1,7 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Button, Icon } from '@zpp/ui';
-import { imageSrcset } from '../../core/image-loader';
+import { GallerySlides } from './gallery-slides';
 import { GalleryState } from './gallery-state';
 
 export const LIGHTBOX_TITLE_ID = 'gallery-lightbox-title';
@@ -15,7 +14,7 @@ export const LIGHTBOX_TITLE_ID = 'gallery-lightbox-title';
 @Component({
   selector: 'app-gallery-lightbox',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgOptimizedImage, Button, Icon],
+  imports: [GallerySlides, Button, Icon],
   host: {
     '(keydown.arrowLeft)': 'state.previous()',
     '(keydown.arrowRight)': 'state.next()',
@@ -25,18 +24,7 @@ export const LIGHTBOX_TITLE_ID = 'gallery-lightbox-title';
       Galeria – powiększenie
     </h2>
 
-    <div class="image">
-      @for (item of [state.current()]; track item.image) {
-        <img
-          [ngSrc]="item.image"
-          [ngSrcset]="srcset(item.image)"
-          sizes="100vw"
-          fill
-          priority
-          [alt]="item.alt"
-        />
-      }
-    </div>
+    <app-gallery-slides class="image" [state]="state" [eager]="true" />
 
     <div class="bar">
       <button
@@ -89,11 +77,7 @@ export const LIGHTBOX_TITLE_ID = 'gallery-lightbox-title';
       color: var(--color-on-media);
     }
     .image {
-      position: relative;
-      margin: var(--space-4);
-    }
-    .image img {
-      object-fit: contain;
+      margin-block: var(--space-4);
     }
     .bar {
       display: flex;
@@ -118,5 +102,4 @@ export class GalleryLightbox {
   protected readonly state = inject<GalleryState>(DIALOG_DATA);
   protected readonly dialogRef = inject(DialogRef);
   protected readonly titleId = LIGHTBOX_TITLE_ID;
-  protected readonly srcset = imageSrcset;
 }

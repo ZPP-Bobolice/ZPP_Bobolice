@@ -57,6 +57,7 @@ Located in [`src/app/ui`](../src/app/ui) and imported only through the
 | `Icon`         | `ui-icon`                           | Lucide icons by name; decorative unless given a `label`                                                                                                            |
 | `SkipLink`     | `ui-skip-link`                      | "Przejdź do treści" bypass link                                                                                                                                    |
 | `Splash`       | `ui-splash`                         | Logo screen until the page has loaded, plus `linger` ms (default 1 s); dismissed by any key, click or scroll; capped by `maxWait`; CSS fallback without JavaScript |
+| `Spinner`      | `ui-spinner`                        | Loading ring with a short text; stands still with reduced motion                                                                                                   |
 | `FileSizePipe` | `fileSize`                          | Locale-aware sizes (`2,9 MB`)                                                                                                                                      |
 
 Conventions: standalone, `OnPush`, signal inputs, no business logic, no
@@ -100,8 +101,12 @@ Built in and enforced:
 - Link text starts with the visible label, so voice-control users can say what
   they see (WCAG 2.5.3); extra context for screen readers is appended.
 - Gallery: WAI-ARIA carousel pattern, native buttons, live region announcing
-  "Zdjęcie N z M", no auto-rotation, swipe support; lightbox via CDK Dialog
-  (focus trap, Escape, focus restore).
+  "Zdjęcie N z M", no auto-rotation, slides that follow the finger; the previous
+  and next pictures are fetched ahead, and `ui-spinner` shows until a picture
+  has loaded; lightbox via CDK Dialog (focus trap, Escape, focus restore).
+- Map: one finger or the mouse wheel scrolls the page; two fingers or
+  Ctrl/⌘ + wheel work the map. Zoom buttons, arrow keys, + and − work too, and
+  the address and a link to openstreetmap.org are given as text below it.
 - Every image has a written description; download links state format and size.
 - The home page's palace picture stays pinned while the sections scroll over
   it (as on the original site). It is a CSS-only effect (`position: sticky`,

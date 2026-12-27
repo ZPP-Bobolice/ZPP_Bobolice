@@ -1,17 +1,15 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Icon, Section } from '@zpp/ui';
 import { SITE } from '../../core/site';
+import { LocationMap } from './location-map';
 
 const { lat, lon } = SITE.location;
-const BBOX = [lon - 0.0105, lat - 0.0043, lon + 0.0105, lat + 0.0043].join(',');
-const EMBED_URL = `https://www.openstreetmap.org/export/embed.html?bbox=${BBOX}&layer=mapnik&marker=${lat},${lon}`;
 const MAP_URL = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}`;
 
 @Component({
   selector: 'app-map-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Section, Icon],
+  imports: [Section, Icon, LocationMap],
   template: `
     <section
       ui-section
@@ -21,13 +19,7 @@ const MAP_URL = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/$
       heading="Lokalizacja"
       i18n-heading="@@map.heading"
     >
-      <iframe
-        [src]="embedUrl"
-        loading="lazy"
-        referrerpolicy="no-referrer"
-        i18n-title="@@map.iframeTitle"
-        title="Mapa OpenStreetMap z lokalizacją zespołu pałacowo-parkowego w Bobolicach"
-      ></iframe>
+      <app-location-map />
       <p class="link">
         <ui-icon name="map-pin" />
         <a [href]="mapUrl" i18n="@@map.open">
@@ -37,10 +29,8 @@ const MAP_URL = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/$
     </section>
   `,
   styles: `
-    iframe {
-      inline-size: 100%;
+    app-location-map {
       block-size: min(70svh, 40rem);
-      border: 0;
     }
     .link {
       display: flex;
@@ -53,7 +43,5 @@ const MAP_URL = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/$
   `,
 })
 export class MapSection {
-  // A constant, hard-coded OpenStreetMap URL; also allowed by the CSP frame-src.
-  protected readonly embedUrl = inject(DomSanitizer).bypassSecurityTrustResourceUrl(EMBED_URL);
   protected readonly mapUrl = MAP_URL;
 }
