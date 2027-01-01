@@ -36,7 +36,7 @@
     "@angular/router": "^22.3.4",
     "@angular/ssr": "^22.3.2",
     "@fontsource-variable/roboto": "^5.3.1",
-    "@fontsource/calistoga": "^5.3.1",
+    "@fontsource/calistoga": "^6.0.1",
     "@lucide/angular": "^1.96.0",
     "leaflet": "^1.9.4",
     "lucide": "^1.94.0",
